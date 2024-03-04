@@ -2,6 +2,7 @@ package com.dam.feign;
 
 import com.dam.config.feign.FeignConfig;
 import com.dam.model.result.R;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -9,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.Map;
 
-@FeignClient(value = "shift-scheduling-calculate-service",configuration = FeignConfig.class)
+@FeignClient(value = "shift-scheduling-calculate-service", configuration = FeignConfig.class, url = "${aggregation.remote-url:}")
 public interface ShiftSchedulingCalculateFeignService {
 
     /**

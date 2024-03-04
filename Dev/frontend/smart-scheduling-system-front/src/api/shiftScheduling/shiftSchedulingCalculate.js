@@ -3,14 +3,14 @@ import request from '@/utils/request'
 /*
 菜单管理相关的API请求函数
 */
-const api_name = '/shift-scheduling-calculate-service/calculate'
+const api_name = '/scheduling/calculate'
 
 export default {
 
     /**
      * 多线程计算多个任务
-     * @param {任务id集合} taskIdList 
-     * @returns 
+     * @param {任务id集合} taskIdList
+     * @returns
      */
     solve(taskIdList) {
         return request({
@@ -22,8 +22,8 @@ export default {
 
     /**
      * 同时使用全部算法来计算同一个任务
-     * @param {参数} params 
-     * @returns 
+     * @param {参数} params
+     * @returns
      */
     multiAlgorithmSolve(params) {
         return request({
@@ -35,8 +35,8 @@ export default {
 
     /**
      * 获取所有算法组合
-     * @param {*} params 
-     * @returns 
+     * @param {*} params
+     * @returns
      */
     listMultiAlgorithmResult(params) {
         return request({
@@ -57,7 +57,7 @@ export default {
         })
     },
 
-   
+
 
     /**
      * 用虚拟任务的结果覆盖任务结果

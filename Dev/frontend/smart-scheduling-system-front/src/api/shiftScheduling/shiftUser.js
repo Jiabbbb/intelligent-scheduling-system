@@ -3,7 +3,7 @@ import request from '@/utils/request'
 /*
 菜单管理相关的API请求函数
 */
-const api_name = '/shift-scheduling-calculate-service/shiftuser'
+const api_name = '/scheduling/shiftuser'
 
 export default {
 
@@ -60,7 +60,7 @@ export default {
 
     /**
      * 为班次替换人员或者追加人员
-     * @returns 
+     * @returns
      */
     replaceOrAddMembersForShift(params){
         return request({

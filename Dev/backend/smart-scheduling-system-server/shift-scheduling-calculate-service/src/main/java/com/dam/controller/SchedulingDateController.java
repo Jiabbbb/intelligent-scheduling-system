@@ -34,7 +34,7 @@ import javax.servlet.http.HttpServletRequest;
  * @date 2023-03-04 14:30:17
  */
 @RestController
-@RequestMapping("/shift-scheduling-calculate-service/schedulingdate")
+@RequestMapping("/scheduling/schedulingdate")
 public class SchedulingDateController {
     @Autowired
     private SchedulingDateService schedulingDateService;

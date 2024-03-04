@@ -36,7 +36,7 @@ import javax.servlet.http.HttpServletRequest;
  * @date 2023-03-04 14:30:17
  */
 @RestController
-@RequestMapping("shift-scheduling-calculate-service/shiftuser")
+@RequestMapping("/scheduling/shiftuser")
 public class ShiftUserController {
     @Autowired
     private ShiftUserService shiftUserService;

@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.Map;
 
-@FeignClient(value = "sss-system",configuration = FeignConfig.class)
+@FeignClient(value = "sss-system", configuration = FeignConfig.class, url = "${aggregation.remote-url:}")
 public interface SystemFeignService {
 
 

@@ -17,6 +17,7 @@
         <module>shift-scheduling-calculate-service</module>
         <module>sss-security</module>
         <module>sss-system-server</module>
+        <module>sss-aggregation</module>
     </modules>
     <name>smart-scheduling-system-server</name>
     <description>智能排班系统</description>

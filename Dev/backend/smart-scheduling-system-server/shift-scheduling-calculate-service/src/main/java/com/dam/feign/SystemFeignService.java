@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
-@FeignClient(value = "sss-system",configuration = FeignConfig.class)
+@FeignClient(value = "sss-system", configuration = FeignConfig.class, url = "${aggregation.remote-url:}")
 public interface SystemFeignService {
 
     @GetMapping("/system/user/listUserByStoreId")
@@ -18,6 +18,7 @@ public interface SystemFeignService {
 
     /**
      * 通过用户id集合查询相关用户信息
+     *
      * @param userIds
      * @return userInfoVoList
      */

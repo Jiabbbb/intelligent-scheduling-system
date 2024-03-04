@@ -21,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @RestController
-@RequestMapping("/shift-scheduling-calculate-service/statistics")
+@RequestMapping("/scheduling/statistics")
 public class ShiftSchedulingStatisticsController {
     @Autowired
     private ShiftSchedulingStatisticsService shiftSchedulingStatisticsService;

@@ -3,7 +3,7 @@ import request from '@/utils/request'
 /*
 菜单管理相关的API请求函数
 */
-const api_name = '/shift-scheduling-calculate-service/schedulingTask'
+const api_name = '/scheduling/schedulingTask'
 
 export default {
 
@@ -92,9 +92,9 @@ export default {
 
     /**
      * 更新
-     * @param {实体类数据} data 
-     * @param {1:修改用户信息 2:修改工作日} updateType 
-     * @returns 
+     * @param {实体类数据} data
+     * @param {1:修改用户信息 2:修改工作日} updateType
+     * @returns
      */
     update(data, updateType) {
         return request({
@@ -106,8 +106,8 @@ export default {
 
     /**
      * 修改任务的发布状态
-     * @param {*} paramMap 
-     * @returns 
+     * @param {*} paramMap
+     * @returns
      */
     updateTaskPublishStatus(paramMap) {
         return request({
@@ -126,8 +126,8 @@ export default {
 
      /**
      * 删除任务的所有结果
-     * @param {*} taskId 
-     * @returns 
+     * @param {*} taskId
+     * @returns
      */
      deleteAllResultOfTask(taskId) {
         return request({

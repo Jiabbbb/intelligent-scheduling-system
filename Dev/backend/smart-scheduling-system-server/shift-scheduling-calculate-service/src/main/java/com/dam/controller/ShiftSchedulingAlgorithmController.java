@@ -41,7 +41,7 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ThreadPoolExecutor;
 
-@RequestMapping("/shift-scheduling-calculate-service/calculate")
+@RequestMapping("/scheduling/calculate")
 @RestController
 public class ShiftSchedulingAlgorithmController {
 

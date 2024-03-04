@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@FeignClient(value = "sss-system", configuration = FeignConfig.class)
+@FeignClient(value = "sss-system", configuration = FeignConfig.class, url = "${aggregation.remote-url:}")
 public interface SystemFeignService {
     /**
      * 根据id查询用户信息

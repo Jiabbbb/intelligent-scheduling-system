@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Map;
 
-@FeignClient(value = "sss-enterprise", configuration = FeignConfig.class)
+@FeignClient(value = "sss-enterprise", configuration = FeignConfig.class, url = "${aggregation.remote-url:}")
 public interface EnterpriseFeignService {
 
     /**

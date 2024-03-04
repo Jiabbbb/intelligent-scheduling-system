@@ -3,7 +3,7 @@ import request from '@/utils/request'
 /*
 菜单管理相关的API请求函数
 */
-const api_name = '/shift-scheduling-calculate-service/schedulingshift'
+const api_name = '/scheduling/schedulingshift'
 
 export default {
 

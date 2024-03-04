@@ -3,7 +3,6 @@ package com.dam.controller;
 import java.io.InputStream;
 import java.util.*;
 
-import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.TypeReference;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.dam.annotation.OperationLog;
@@ -44,7 +43,7 @@ import javax.servlet.http.HttpServletRequest;
  * @date 2023-03-01 13:58:33
  */
 @RestController
-@RequestMapping("shift-scheduling-calculate-service/schedulingTask")
+@RequestMapping("/scheduling/schedulingTask")
 public class SchedulingTaskController {
     @Autowired
     private SchedulingTaskService schedulingTaskService;
