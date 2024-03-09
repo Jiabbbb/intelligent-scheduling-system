@@ -24,7 +24,7 @@ spring:
         - id: shiftSchedulingCalculate_route
           uri: lb://shift-scheduling-calculate-service
           predicates:
-            - Path=/shift-scheduling-calculate-service/**
+            - Path=/scheduling/**
     nacos:
       discovery:
         server-addr: 127.0.0.1:8848
