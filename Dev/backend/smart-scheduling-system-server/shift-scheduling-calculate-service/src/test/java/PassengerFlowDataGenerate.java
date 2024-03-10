@@ -85,8 +85,8 @@ public class PassengerFlowDataGenerate {
 //        String startDateStr = "2023-7-1";
 //        String endDateStr = "2023-7-31";
 //
-        String startDateStr = "2023-8-1";
-        String endDateStr = "2023-8-31";
+//        String startDateStr = "2023-8-1";
+//        String endDateStr = "2023-8-31";
 //
 //        String startDateStr = "2023-9-1";
 //        String endDateStr = "2023-9-30";
@@ -106,17 +106,19 @@ public class PassengerFlowDataGenerate {
 //        String fileName = "时尚鞋屋分店";
 //        String fileName = "足迹鞋业分店";
 //        String fileName = "绿意运动分店";
-        String fileName = "爱鞋分店";
+//        String fileName = "爱鞋分店";
+        String fileName = "踏实鞋业";
+
+        String startDateStr = "2024-3-1";
+        String endDateStr = "2024-3-31";
 
 //        String filePath = "D:\\Projects\\damFile\\SmartSchedulingSystem\\smart-scheduling-system\\数据\\客流量数据\\" + fileName;
-        //魏谦
-        String filePath = "D:\\Projects\\intelligent-scheduling-system\\Code\\backend\\smart-scheduling-system-server\\file\\data\\客流量数据\\" + fileName;
+        String filePath = "file/data/客流量数据/" + fileName;
         File file = new File(filePath);
         if (!file.exists()) {
             file.mkdirs();
         }
-        String path = filePath + "\\" + startDateStr + " " + endDateStr + ".xlsx";
-//        String path = "D:\\WSKH\\MyData\\BachelorDegree\\大四下比赛或项目资料\\服务外包创新创业大赛\\OurGit\\smart-scheduling-system\\数据\\客流量数据\\" + startDateStr + " " + endDateStr + ".xlsx";
+        String path = filePath + "/" + startDateStr + " " + endDateStr + ".xlsx";
         long dayNum;
 //        Time startTime = new Time(8, 0);
 //        Time endTime = new Time(23, 0);
