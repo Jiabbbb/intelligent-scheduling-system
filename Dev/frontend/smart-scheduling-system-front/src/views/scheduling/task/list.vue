@@ -641,7 +641,7 @@ export default {
             ////客流量数据导入
             passengerFlowImportDialogVisible: false,
             //文件上传地址
-            excelAction: BASE_URL + "/shift-scheduling-calculate-service/schedulingTask/uploadExcelFile",
+            excelAction: BASE_URL + "/scheduling/schedulingTask/uploadExcelFile",
             //所导入的文件名
             fileName: "",
             //文件列表
@@ -1593,7 +1593,7 @@ export default {
                 console.log("您的浏览器不支持WebSocket协议");
             } else {
                 console.log("您的浏览器支持WebSocket协议");
-                let socketUrl = "ws://" + IP_AND_PORT + "/shift-scheduling-calculate-service/imserver/" + getToken();
+                let socketUrl = "ws://" + IP_AND_PORT + "/scheduling/imserver/" + getToken();
                 if (socket != null) {
                     socket.close();
                     socket = null;
