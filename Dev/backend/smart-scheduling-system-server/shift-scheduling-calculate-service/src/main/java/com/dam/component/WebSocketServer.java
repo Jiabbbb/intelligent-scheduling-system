@@ -15,7 +15,7 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * @author websocket服务
  */
-@ServerEndpoint(value = "/shift-scheduling-calculate-service/imserver/{token}")
+@ServerEndpoint(value = "/scheduling/imserver/{token}")
 @Component//将WebSocketServer注册为spring的一个bean
 public class WebSocketServer {
 

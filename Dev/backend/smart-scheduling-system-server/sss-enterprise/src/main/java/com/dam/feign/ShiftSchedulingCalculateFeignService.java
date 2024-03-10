@@ -18,7 +18,7 @@ public interface ShiftSchedulingCalculateFeignService {
      * @param paramMap
      * @return
      */
-    @PostMapping("/shift-scheduling-calculate-service/shiftuser/listUserIdByWorkDate")
+    @PostMapping("/scheduling/shiftuser/listUserIdByWorkDate")
     public R listUserIdByWorkDate(@RequestBody Map<String, Object> paramMap);
 
     /**
@@ -27,11 +27,11 @@ public interface ShiftSchedulingCalculateFeignService {
      * @param paramMap
      * @return
      */
-    @PostMapping("/shift-scheduling-calculate-service/shiftuser/listStaffWorkDtoByWorkDate")
+    @PostMapping("/scheduling/shiftuser/listStaffWorkDtoByWorkDate")
 //    @Cacheable(value = {RedisConstant.MODULE_SHIFT_SCHEDULING_CALCULATE_SHIFT}, key = "#root.targetClass+'-'+#root.method.name+'-'+#root.args[0]", sync = true)
     public R listStaffWorkDtoByWorkDate(@RequestBody Map<String, Object> paramMap);
 
-    @PostMapping("/shift-scheduling-calculate-service/schedulingdate/judgeOneDateIsRest")
+    @PostMapping("/scheduling/schedulingdate/judgeOneDateIsRest")
     public R judgeOneDateIsRest(@RequestBody Map<String, Object> paramMap);
 
 }

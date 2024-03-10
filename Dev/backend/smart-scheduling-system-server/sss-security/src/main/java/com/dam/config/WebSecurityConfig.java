@@ -114,10 +114,10 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
                 "/api/ucenter/wx/callback",
 
-                "/shift-scheduling-calculate-service/imserver/**",
+                "/scheduling/imserver/**",
                 //定时任务需要访问
-                "/shift-scheduling-calculate-service/schedulingdate/judgeOneDateIsRest",
-                "/shift-scheduling-calculate-service/shiftuser/listStaffWorkDtoByWorkDate",
+                "/scheduling/schedulingdate/judgeOneDateIsRest",
+                "/scheduling/shiftuser/listStaffWorkDtoByWorkDate",
                 "/system/user/getUserIdAndMailMapByUserIdList",
                 "/system/user/listUserEntityByStoreId",
 

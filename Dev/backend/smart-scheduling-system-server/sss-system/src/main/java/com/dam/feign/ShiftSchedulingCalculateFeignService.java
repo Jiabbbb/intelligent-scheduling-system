@@ -19,7 +19,7 @@ public interface ShiftSchedulingCalculateFeignService {
      * @param params
      * @return
      */
-    @PostMapping("/shift-scheduling-calculate-service/shiftuser/listUserIdListIsBusy")
+    @PostMapping("/scheduling/shiftuser/listUserIdListIsBusy")
     public R listUserIdIsBusy(@RequestBody Map<String, Object> params);
 
     /**
@@ -28,7 +28,7 @@ public interface ShiftSchedulingCalculateFeignService {
      * @param paramMap
      * @return
      */
-    @PostMapping("/shift-scheduling-calculate-service/shiftuser/listUserIdByDateSegment")
+    @PostMapping("/scheduling/shiftuser/listUserIdByDateSegment")
     public R listUserIdByDateSegment(@RequestBody Map<String, Object> paramMap);
 
     /**
@@ -36,6 +36,6 @@ public interface ShiftSchedulingCalculateFeignService {
      *
      * @return int count
      */
-    @RequestMapping("/shift-scheduling-calculate-service/schedulingTask/getAllTaskNum")
+    @RequestMapping("/scheduling/schedulingTask/getAllTaskNum")
     public R getAllTaskNum();
 }
