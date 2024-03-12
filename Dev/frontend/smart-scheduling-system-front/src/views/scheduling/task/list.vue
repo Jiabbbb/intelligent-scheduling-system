@@ -5,20 +5,20 @@
         <el-col :span="4" :xs="24" class="colDiv">
           <div class="timeTreeDiv">
             <div class="titleDiv" style="justify-content: space-between;">
-              <span style="margin-right: 20px;margin-left:15px;font-weight: bold;">任务创建时间树</span>
-              <span>
-                                <el-button class="iconfont icon-quanbu" @click="searchAll()" type="text"
-                                           style="font-weight: bold;font-size: 18px;" id="button-black"
-                                ></el-button>
-                                <el-button id="button-black" style="font-weight: bold;" type="text"
-                                           icon="iconfont icon-expand" v-if="isExpand == false" size="mini"
-                                           @click="foldOrExpand()"
-                                ></el-button>
-                                <el-button id="button-black" style="font-weight: bold;" type="text"
-                                           icon="iconfont icon-zhedie" v-if="isExpand == true" size="mini"
-                                           @click="foldOrExpand()"
-                                ></el-button>
-                            </span>
+              <span style="margin-right: 20px;margin-left:15px;font-weight: bold;">任务时间</span>
+              <div>
+                  <el-button class="iconfont icon-quanbu" @click="searchAll()" type="text"
+                             style="font-weight: bold;font-size: 18px;" id="button-black"
+                  ></el-button>
+                  <el-button id="button-black" style="font-weight: bold;" type="text"
+                             icon="iconfont icon-expand" v-if="isExpand == false" size="mini"
+                             @click="foldOrExpand()"
+                  ></el-button>
+                  <el-button id="button-black" style="font-weight: bold;" type="text"
+                             icon="iconfont icon-zhedie" v-if="isExpand == true" size="mini"
+                             @click="foldOrExpand()"
+                  ></el-button>
+              </div>
             </div>
             <div class="insideContainer">
               <div style="padding: 10px;0px;0px;10px;">
@@ -1899,8 +1899,8 @@ export default {
 
 <style lang="scss" scoped>
 .containerDiv {
-  margin: 20px;
-  height: calc(100vh - 70px - 20px - 1px);
+  margin: 10px;
+  height: calc(100vh - 70px - 10px - 1px);
 
   .colDiv {
     height: calc(100vh - 70px - 20px - 1px);
