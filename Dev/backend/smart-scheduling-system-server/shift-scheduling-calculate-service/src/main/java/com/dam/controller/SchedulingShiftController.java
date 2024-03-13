@@ -62,15 +62,18 @@ public class SchedulingShiftController {
     @PostMapping("listSchedulingShiftVoByDateId")
 //    @Cacheable(value = {RedisConstant.MODULE_SHIFT_SCHEDULING_CALCULATE_SHIFT}, key = "#root.targetClass+'-'+#root.method.name+'-'+#root.args[0]", sync = true)
     public R listSchedulingShiftVoByDateId(@RequestBody Map<String, Object> map) {
+        long start = System.currentTimeMillis();
         Long dateId = Long.parseLong(map.get("dateId").toString());
         List<Long> positionIdList = (List<Long>) map.get("positionIdArr");
         List<Long> userIdList = (List<Long>) map.get("userIdList");
         Boolean isSearchUnAssignedShifts = null;
         if (map.containsKey("isSearchUnAssignedShifts")) {
-            isSearchUnAssignedShifts = Boolean.parseBoolean(map.get("isSearchUnAssignedShifts").toString());
+//            isSearchUnAssignedShifts = Boolean.parseBoolean(map.get("isSearchUnAssignedShifts").toString());
+            isSearchUnAssignedShifts = "true".equals(map.get("isSearchUnAssignedShifts").toString());
         }
         List<GanttShiftVo> schedulingShiftVoList = schedulingShiftService.listSchedulingShiftVoByDateId(dateId, positionIdList, userIdList, isSearchUnAssignedShifts);
         GanttStatisticsVo ganttStatisticsVo = schedulingShiftService.getGanttStatisticsVo(schedulingShiftVoList);
+        System.out.println("listSchedulingShiftVoByDateId时间：" + (System.currentTimeMillis() - start) + "ms");
         return R.ok()
                 .addData("schedulingShiftVoList", schedulingShiftVoList)
                 .addData("ganttStatisticsVo", ganttStatisticsVo);
@@ -231,7 +234,7 @@ public class SchedulingShiftController {
                 int hour1 = Integer.parseInt(formatTimeArr1[0]);
                 int minute1 = Integer.parseInt(formatTimeArr1[1]);
                 int hourPlus1 = hour1 + 1;
-                int curMinute2 = minute1 > 0 ? hourPlus1* 60 : hour1 * 60;
+                int curMinute2 = minute1 > 0 ? hourPlus1 * 60 : hour1 * 60;
                 if (curMinute2 > latestEndTimeMinute) {
                     latestEndTimeMinute = curMinute2;
                     if (minute1 > 0) {

@@ -86,7 +86,6 @@ public class SchedulingDateController {
             isSearchUnAssignedShifts = Boolean.parseBoolean(conditionMap.get("isSearchUnAssignedShifts").toString());
         }
 
-
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-M-d");
         SimpleDateFormat sdf1 = new SimpleDateFormat("yyyy/M/d");
         //当前日期
@@ -154,7 +153,7 @@ public class SchedulingDateController {
                 dateAndDateEntityMap.get(sdf1.format(schedulingDateEntity.getDate())).setIsHaveShift(1);
             }
         }
-        System.out.println("listDateByCondition 查询时间1：" + (System.currentTimeMillis() - start) + "ms");
+        System.out.println("listDateByCondition：" + (System.currentTimeMillis() - start) + "ms");
         return R.ok().addData("dateEntityMap", dateAndDateEntityMap);
     }
 
