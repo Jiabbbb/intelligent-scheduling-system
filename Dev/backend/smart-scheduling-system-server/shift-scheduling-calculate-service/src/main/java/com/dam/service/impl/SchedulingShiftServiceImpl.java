@@ -314,7 +314,7 @@ public class SchedulingShiftServiceImpl extends ServiceImpl<SchedulingShiftDao, 
 //        System.out.println("positionIdList:" + positionIdList == null ? null : positionIdList.toString());
 //        System.out.println("searchUserIdList:" + searchUserIdList == null ? null : searchUserIdList.toString());
         long start = System.currentTimeMillis();
-        List<SchedulingShiftEntity> shiftEntityList = null;
+        List<SchedulingShiftEntity> shiftEntityList;
         QueryWrapper<SchedulingShiftEntity> queryWrapper = new QueryWrapper<SchedulingShiftEntity>().eq("scheduling_date_id", dateId).orderByAsc("start_date");
         if (isSearchUnAssignedShifts == null || isSearchUnAssignedShifts == false) {
             if (positionIdList != null && positionIdList.size() > 0) {
@@ -697,7 +697,7 @@ public class SchedulingShiftServiceImpl extends ServiceImpl<SchedulingShiftDao, 
         }
 
         WeekViewVo weekViewVo = new WeekViewVo(shiftListOfEachDay, indexAndDateMap);
-        System.out.println("listWeekViewShiftVoBetweenStartDateAndEndDate查询时间："+(System.currentTimeMillis()-start)+"ms");
+        System.out.println("listWeekViewShiftVoBetweenStartDateAndEndDate查询时间：" + (System.currentTimeMillis() - start) + "ms");
         return weekViewVo;
     }
 
