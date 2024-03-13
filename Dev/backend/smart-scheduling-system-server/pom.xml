@@ -8,16 +8,9 @@
     <packaging>pom</packaging>
     <version>0.0.1-SNAPSHOT</version>
     <modules>
-        <module>sss-common</module>
-        <module>sss-system</module>
-        <module>sss-gateway</module>
-        <module>sss-enterprise</module>
-        <module>shift-scheduling-calculate</module>
-        <module>sss-third-party</module>
-        <module>shift-scheduling-calculate-service</module>
-        <module>sss-security</module>
-        <module>sss-system-server</module>
-        <module>sss-aggregation</module>
+        <module>framework</module>
+        <module>service</module>
+        <module>common</module>
     </modules>
     <name>smart-scheduling-system-server</name>
     <description>智能排班系统</description>
@@ -36,11 +29,15 @@
         <knife4j.version>2.0.8</knife4j.version>
         <jwt.version>0.7.0</jwt.version>
         <fastjson.version>1.2.80</fastjson.version>
+        <fastjson2.version>2.0.36</fastjson2.version>
         <jna.version>5.10.0</jna.version>
         <redisson.version>3.17.5</redisson.version>
+        <processor.version>3.0.7</processor.version>
+        <guava.version>30.0-jre</guava.version>
+        <validator.version>8.0.0.Final</validator.version>
     </properties>
 
-    <!--配置dependencyManagement锁定依赖的版本-->
+    <!--配置dependencyManagement锁定依赖的版本，只用来锁定版本，不会执行导入-->
     <dependencyManagement>
         <dependencies>
             <!-- mybatis-plus -->
@@ -86,6 +83,7 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-configuration-processor</artifactId>
                 <optional>true</optional>
+                <version>${processor.version}</version>
             </dependency>
             <!-- 必须要在父工程这里管理这个，不然会出现两个版本的包-->
             <dependency>
@@ -103,6 +101,22 @@
                 <groupId>org.redisson</groupId>
                 <artifactId>redisson</artifactId>
                 <version>${redisson.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>${guava.version}</version>
+            </dependency>
+            <!-- 校验 -->
+            <dependency>
+                <groupId>org.hibernate.validator</groupId>
+                <artifactId>hibernate-validator</artifactId>
+                <version>${validator.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.alibaba.fastjson2</groupId>
+                <artifactId>fastjson2</artifactId>
+                <version>${fastjson2.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

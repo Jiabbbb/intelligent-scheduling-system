@@ -12,7 +12,8 @@
     <artifactId>framework</artifactId>
     <packaging>pom</packaging>
     <modules>
-        <module>cache</module>
+        <module>sss-cache</module>
+        <module>sss-common</module>
     </modules>
 
     <properties>
