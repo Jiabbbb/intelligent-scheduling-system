@@ -37,4 +37,9 @@ public class RedisConstant {
      * 企业注册
      */
     public static final String ENTERPRISE_REGISTER = PREFIX + "enterprise:register";
+
+    /**
+     * 用户注册布隆过滤器
+     */
+    public static final String BLOOM_USER_REGISTER = PREFIX + "bloom:user:register";
 }

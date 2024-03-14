@@ -1,13 +1,14 @@
 package com.dam.service.impl;
 
 import com.dam.config.mail.MailConfig;
+import com.dam.exception.SSSException;
 import com.dam.model.dto.third_party.EmailDto;
+import com.dam.model.enums.ResultCodeEnum;
 import com.dam.service.EmailService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.mail.SimpleMailMessage;
-import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.JavaMailSenderImpl;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
@@ -26,7 +27,6 @@ public class EmailServiceImpl implements EmailService {
     @Override
     public boolean send(EmailDto emailDto) {
         String fromEmail = mailConfig.getUsername();
-
 
         try {
             if (emailDto.getType() == 0) {
@@ -56,8 +56,8 @@ public class EmailServiceImpl implements EmailService {
             }
             return false;
         } catch (Exception e) {
-            System.out.println("邮件发送失败，原因：" + e.getMessage());
-            return false;
+//            System.out.println("邮件发送失败，原因：" + e.getMessage());
+            throw new SSSException(ResultCodeEnum.FAIL.getCode(),"邮件发送失败，原因：" + e.getMessage());
         }
 
     }

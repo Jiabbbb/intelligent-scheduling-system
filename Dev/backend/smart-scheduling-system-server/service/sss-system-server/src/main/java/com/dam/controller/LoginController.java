@@ -6,15 +6,17 @@ import com.dam.constant.RedisConstant;
 import com.dam.feign.ThirdPartyFeignService;
 import com.dam.model.dto.third_party.EmailDto;
 import com.dam.model.entity.system.UserEntity;
-import com.dam.model.result.R;
 import com.dam.model.enums.ResultCodeEnum;
+import com.dam.model.result.R;
+import com.dam.service.RegisterService;
 import com.dam.service.UserService;
-import com.dam.utils.*;
+import com.dam.utils.JwtUtil;
+import com.dam.utils.RandomCodeUtil;
+import com.dam.utils.VerificationCodeGenerateUtil;
 import com.dam.utils.vo.EnterpriseRegisterVo;
 import com.dam.utils.vo.RegistVo;
+import lombok.RequiredArgsConstructor;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
-import org.springframework.beans.BeanUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
@@ -27,18 +29,14 @@ import java.util.concurrent.TimeUnit;
 
 @RestController
 @RequestMapping("/system/login")
+@RequiredArgsConstructor
 public class LoginController {
-
-    @Autowired
-    private UserService userService;
-    @Autowired
-    private StringRedisTemplate redisTemplate;
-    @Autowired
-    private RegisterConfig registerConfig;
-    @Autowired
-    private ThirdPartyFeignService thirdPartyFeignService;
-    @Autowired
-    private RabbitTemplate rabbitTemplate;
+    private final UserService userService;
+    private final StringRedisTemplate redisTemplate;
+    private final RegisterConfig registerConfig;
+    private final ThirdPartyFeignService thirdPartyFeignService;
+    private final RabbitTemplate rabbitTemplate;
+    private final RegisterService registerService;
 
     /**
      * 使用SpringSecurity之后不会调用该方法了
@@ -88,62 +86,9 @@ public class LoginController {
      * @return
      */
     @PostMapping("/regist")
-    public R regist(@RequestBody RegistVo registerVo) {
-        ////企业编码验证
-       /* String enterpriseId = registVo.getEnterpriseId();
-        String enterpriseCode = registVo.getEnterpriseCode();
-        R r = enterpriseFeignService.info(enterpriseId);
-        if (r.getCode().equals(ResultCodeEnum.SUCCESS.getCode())) {
-            EnterpriseEntity enterpriseEntity = r.getData("data", new TypeReference<EnterpriseEntity>() {
-            });
-            if (!enterpriseCode.equals(enterpriseEntity.getCode())) {
-                return R.error(ResultCodeEnum.FAIL.getCode(), "公司代码输入错误");
-            }
-        } else {
-            return R.error(ResultCodeEnum.Feign_ERROR.getCode(), ResultCodeEnum.Feign_ERROR.getMessage());
-        }*/
-        ////用户注册
-        if (StringUtils.isEmpty(registerVo.getUsername())) {
-            return R.error(ResultCodeEnum.ACCOUNT_ERROR);
-        }
-        if (StringUtils.isEmpty(registerVo.getPassword())) {
-            return R.error(ResultCodeEnum.PASSWORD_ERROR);
-        }
-        if (!CheckUtil.passwordCheck(registerVo.getPassword())) {
-            return R.error(ResultCodeEnum.PASSWORD_WRONGFUL);
-        }
-        if (StringUtils.isEmpty(registerVo.getMail())) {
-            return R.error(ResultCodeEnum.FAIL.getCode(), "邮箱为空");
-        }
-        if (StringUtils.isEmpty(registerVo.getCode())) {
-            return R.error(ResultCodeEnum.FAIL.getCode(), "验证码为空");
-        }
-
-        UserEntity sysUserByUsername = userService.getUserInfoByUsername(registerVo.getUsername());
-        if (null == sysUserByUsername) {
-            UserEntity sysUserByMail = userService.getUserInfoByMail(registerVo.getMail());
-            if (null == sysUserByMail) {
-                //判断redis中的验证码是否正确
-                String code = redisTemplate.opsForValue().get(RedisConstant.Mail_Code + registerVo.getMail());
-                if (code != null && !StringUtils.isEmpty(code) && registerVo.getCode().equals(code)) {
-                    UserEntity userEntity = new UserEntity();
-                    BeanUtils.copyProperties(registerVo, userEntity);
-                    //加密密码
-                    userEntity.setPassword(EncryptionUtil.saltMd5Encrypt(registerVo.getPassword()));
-                    userEntity.setType(10);
-                    userService.save(userEntity);
-                    return R.ok();
-                } else {
-                    return R.error(ResultCodeEnum.MAIL_EXIST_ERROR.getCode(), "验证码错误或者失效，请重新发送");
-                }
-            } else {
-                //邮箱已经被注册
-                return R.error(ResultCodeEnum.MAIL_EXIST_ERROR.getCode(), ResultCodeEnum.MAIL_EXIST_ERROR.getMessage());
-            }
-        } else {
-            //用户名已经存在
-            return R.error(ResultCodeEnum.ACCOUNT_EXIST_ERROR.getCode(), ResultCodeEnum.ACCOUNT_EXIST_ERROR.getMessage());
-        }
+    public R userRegister(@RequestBody RegistVo registerVo) {
+        registerService.userRegister(registerVo);
+        return R.ok();
     }
 
     /**
@@ -247,8 +192,7 @@ public class LoginController {
      */
     @GetMapping("/usernameCheck/{username}")
     public R usernameCheck(@PathVariable String username) {
-        UserEntity userInfoByUsername = userService.getUserInfoByUsername(username);
-        boolean isExist = userInfoByUsername == null ? false : true;
+        boolean isExist = registerService.isUserNameExit(username);
         return R.ok().addData("isExist", isExist);
     }
 

@@ -32,6 +32,7 @@
         <fastjson2.version>2.0.36</fastjson2.version>
         <jna.version>5.10.0</jna.version>
         <redisson.version>3.17.5</redisson.version>
+        <redissonStarter.version>3.21.3</redissonStarter.version>
         <processor.version>3.0.7</processor.version>
         <guava.version>30.0-jre</guava.version>
         <validator.version>8.0.0.Final</validator.version>
@@ -98,10 +99,15 @@
                 <version>${jna.version}</version>
             </dependency>
             <!-- 用于实现分布式锁、信号量 -->
+<!--            <dependency>-->
+<!--                <groupId>org.redisson</groupId>-->
+<!--                <artifactId>redisson</artifactId>-->
+<!--                <version>${redisson.version}</version>-->
+<!--            </dependency>-->
             <dependency>
                 <groupId>org.redisson</groupId>
-                <artifactId>redisson</artifactId>
-                <version>${redisson.version}</version>
+                <artifactId>redisson-spring-boot-starter</artifactId>
+                <version>${redissonStarter.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.google.guava</groupId>
