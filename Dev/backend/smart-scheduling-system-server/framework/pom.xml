@@ -16,6 +16,7 @@
         <module>sss-common</module>
         <module>sss-distributed</module>
         <module>sss-base</module>
+        <module>sss-security</module>
     </modules>
 
     <properties>
