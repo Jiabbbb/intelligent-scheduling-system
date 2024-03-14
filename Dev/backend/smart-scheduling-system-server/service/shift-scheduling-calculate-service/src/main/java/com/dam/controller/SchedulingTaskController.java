@@ -87,7 +87,7 @@ public class SchedulingTaskController {
      */
     @RequestMapping("/getAllTaskNum")
     public R getAllTaskNum() {
-        int count = schedulingTaskService.count(new QueryWrapper<SchedulingTaskEntity>().eq("is_deleted", 0).eq("type", 0));
+        long count = schedulingTaskService.count(new QueryWrapper<SchedulingTaskEntity>().eq("is_deleted", 0).eq("type", 0));
         return R.ok().addData("count", count);
     }
 

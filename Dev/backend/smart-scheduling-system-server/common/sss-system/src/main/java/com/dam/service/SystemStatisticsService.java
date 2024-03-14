@@ -5,7 +5,7 @@ import com.dam.model.vo.statistics.systemManager.SystemUseStatisticsVo;
 import java.util.List;
 
 public interface SystemStatisticsService {
-    void shellSort(List<Integer> userNumList, List<String> storeNameList);
+    void shellSort(List<Long> userNumList, List<String> storeNameList);
 
 
     /**

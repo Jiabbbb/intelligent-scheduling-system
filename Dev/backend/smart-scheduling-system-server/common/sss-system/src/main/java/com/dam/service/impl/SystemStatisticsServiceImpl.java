@@ -33,13 +33,13 @@ public class SystemStatisticsServiceImpl implements SystemStatisticsService {
 
 
     @Override
-    public void shellSort(List<Integer> userNumList, List<String> storeNameList) {
+    public void shellSort(List<Long> userNumList, List<String> storeNameList) {
         // 增量gap, 并逐步的缩小增量
         for (int gap = userNumList.size() / 2; gap > 0; gap /= 2) {
             // 从第gap个元素，逐个对其所在的组进行直接插入排序
             for (int i = gap; i < userNumList.size(); i++) {
                 int j = i;
-                int temp = userNumList.get(j);
+                long temp = userNumList.get(j);
                 String tempStoreName = storeNameList.get(j);
                 if (userNumList.get(j) < userNumList.get(j - gap)) {
                     while (j - gap >= 0 && temp < userNumList.get(j - gap)) {
@@ -70,7 +70,7 @@ public class SystemStatisticsServiceImpl implements SystemStatisticsService {
             RequestContextHolder.setRequestAttributes(requestAttributes);
             R r1 = shiftSchedulingCalculateFeignService.getAllTaskNum();
             if (r1.getCode() == ResultCodeEnum.SUCCESS.getCode().intValue()) {
-                systemUseStatisticsVo.setCalculatedTaskNum(r1.getData("count", new TypeReference<Integer>() {
+                systemUseStatisticsVo.setCalculatedTaskNum(r1.getData("count", new TypeReference<Long>() {
                 }));
             }
         }, executor);
@@ -81,7 +81,7 @@ public class SystemStatisticsServiceImpl implements SystemStatisticsService {
             RequestContextHolder.setRequestAttributes(requestAttributes);
             R r2 = enterpriseFeignService.getAllEnterpriseNum();
             if (r2.getCode() == ResultCodeEnum.SUCCESS.getCode().intValue()) {
-                systemUseStatisticsVo.setEnterpriseNum(r2.getData("count", new TypeReference<Integer>() {
+                systemUseStatisticsVo.setEnterpriseNum(r2.getData("count", new TypeReference<Long>() {
                 }));
             }
         }, executor);
@@ -92,7 +92,7 @@ public class SystemStatisticsServiceImpl implements SystemStatisticsService {
             RequestContextHolder.setRequestAttributes(requestAttributes);
             R r3 = enterpriseFeignService.getAllEnterpriseNum();
             if (r3.getCode() == ResultCodeEnum.SUCCESS.getCode().intValue()) {
-                systemUseStatisticsVo.setStoreNum(r3.getData("count", new TypeReference<Integer>() {
+                systemUseStatisticsVo.setStoreNum(r3.getData("count", new TypeReference<Long>() {
                 }));
             }
         }, executor);
@@ -101,7 +101,7 @@ public class SystemStatisticsServiceImpl implements SystemStatisticsService {
         CompletableFuture<Void> userFuture = CompletableFuture.runAsync(() -> {
             //2.每一个线程都共享之前的请求数据
             RequestContextHolder.setRequestAttributes(requestAttributes);
-            int userNum = userService.count(new QueryWrapper<UserEntity>().eq("is_deleted", 0));
+            long userNum = userService.count(new QueryWrapper<UserEntity>().eq("is_deleted", 0));
             systemUseStatisticsVo.setUserNum(userNum);
         }, executor);
 

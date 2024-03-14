@@ -40,7 +40,7 @@ public interface SchedulingTaskService extends IService<SchedulingTaskEntity> {
      */
     void deleteAllVirtualTask(Long taskId);
 
-    int countVirtualTask(String name, String toJSONString, Long taskId);
+    long countVirtualTask(String name, String toJSONString, Long taskId);
 
     List<String> listHaveCalculateAlgoGroup(Long taskId);
 

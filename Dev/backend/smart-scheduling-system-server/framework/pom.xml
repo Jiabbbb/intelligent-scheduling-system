@@ -14,6 +14,8 @@
     <modules>
         <module>sss-cache</module>
         <module>sss-common</module>
+        <module>sss-distributed</module>
+        <module>sss-base</module>
     </modules>
 
     <properties>

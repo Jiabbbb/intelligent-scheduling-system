@@ -233,7 +233,7 @@ public class UserController {
     public R save(@RequestBody UserEntity user) {
         user.setPassword(EncryptionUtil.saltMd5Encrypt(user.getPassword()));
         user.setAvatar("https://smart-scheduling-system-13184.oss-cn-beijing.aliyuncs.com/2023-02-14/338fc2a2-62d4-4196-85f3-c479acf28ff4_头像.png");
-        int count = userService.count(new QueryWrapper<UserEntity>().eq("username", user.getUsername()));
+        long count = userService.count(new QueryWrapper<UserEntity>().eq("username", user.getUsername()));
         if (count > 0) {
             return R.error(ResultCodeEnum.FAIL.getCode(),"该用户名已经存在，请更换用户名");
         } else {
@@ -289,7 +289,7 @@ public class UserController {
      */
     @PostMapping("/getEnterpriseIdAndUserNumMap")
     public R getEnterpriseIdAndUserNumMap(@RequestBody List<Long> enterpriseIdList) {
-        HashMap<Long, Integer> enterpriseIdAndUserNumMap = userService.getEnterpriseIdAndUserNumMap(enterpriseIdList);
+        HashMap<Long, Long> enterpriseIdAndUserNumMap = userService.getEnterpriseIdAndUserNumMap(enterpriseIdList);
         return R.ok().addData("enterpriseIdAndUserNumMap", enterpriseIdAndUserNumMap);
     }
 

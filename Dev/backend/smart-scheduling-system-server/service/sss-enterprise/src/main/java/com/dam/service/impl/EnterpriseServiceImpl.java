@@ -158,7 +158,7 @@ public class EnterpriseServiceImpl extends ServiceImpl<EnterpriseDao, Enterprise
         }
         R r = systemFeignService.getEnterpriseIdAndUserNumMap(enterpriseIdList);
         if (r.getCode()==ResultCodeEnum.SUCCESS.getCode().intValue()){
-            HashMap<Long, Integer> enterpriseIdAndUserNumMap = r.getData("enterpriseIdAndUserNumMap", new TypeReference<HashMap<Long, Integer>>() {
+            HashMap<Long, Long> enterpriseIdAndUserNumMap = r.getData("enterpriseIdAndUserNumMap", new TypeReference<HashMap<Long, Long>>() {
             });
             for (EnterpriseVo enterpriseVo : enterpriseVoList) {
                 enterpriseVo.setUserNum(enterpriseIdAndUserNumMap.get(enterpriseVo.getId()));
@@ -174,13 +174,13 @@ public class EnterpriseServiceImpl extends ServiceImpl<EnterpriseDao, Enterprise
      * @return
      */
     @Override
-    public List<Integer> getRegisterEnterpriseNumOfYear(Integer year) {
-        List<Integer> enterpriseRegisterNumList = new ArrayList<>();
+    public List<Long> getRegisterEnterpriseNumOfYear(Integer year) {
+        List<Long> enterpriseRegisterNumList = new ArrayList<>();
         for (int month = 1; month <= 12; month++) {
             Date[] dateArr = DateUtil.getStartAndEndDateOfMonth(year, month);
             if (dateArr[0].getTime() >System.currentTimeMillis()) {
                 //--if--如果月份的起始日期已经大于当前日期，那肯定是没有任务了
-                enterpriseRegisterNumList.add(0);
+                enterpriseRegisterNumList.add(0L);
             } else {
                 enterpriseRegisterNumList.add(baseMapper.selectCount(new QueryWrapper<EnterpriseEntity>().ge("create_time", dateArr[0]).le("create_time", dateArr[1])));
             }

@@ -64,7 +64,7 @@ public class EnterpriseController {
      */
     @RequestMapping("/getAllEnterpriseNum")
     public R getAllEnterpriseNum() {
-        int count = enterpriseService.count(new QueryWrapper<EnterpriseEntity>().eq("is_deleted", 0));
+        long count = enterpriseService.count(new QueryWrapper<EnterpriseEntity>().eq("is_deleted", 0));
         return R.ok().addData("count", count);
     }
 

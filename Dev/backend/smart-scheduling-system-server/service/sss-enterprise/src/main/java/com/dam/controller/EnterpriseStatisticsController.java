@@ -33,7 +33,7 @@ public class EnterpriseStatisticsController {
         for (int i = 1; i <= 12; i++) {
             monthNameList.add(DateUtil.getMonthName(i));
         }
-        List<Integer> registerEnterpriseNumList = enterpriseService.getRegisterEnterpriseNumOfYear(year);
+        List<Long> registerEnterpriseNumList = enterpriseService.getRegisterEnterpriseNumOfYear(year);
         return R.ok().addData("monthNameList", monthNameList).addData("registerEnterpriseNumList", registerEnterpriseNumList);
     }
 }

@@ -1,7 +1,11 @@
 package com.dam.service.impl;
 
 import com.alibaba.fastjson.TypeReference;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.dam.dao.UserDao;
 import com.dam.exception.SSSException;
 import com.dam.feign.EnterpriseFeignService;
 import com.dam.feign.ShiftSchedulingCalculateFeignService;
@@ -9,11 +13,13 @@ import com.dam.model.entity.enterprise.EnterpriseEntity;
 import com.dam.model.entity.enterprise.PositionEntity;
 import com.dam.model.entity.enterprise.StoreEntity;
 import com.dam.model.entity.enterprise.UserPositionEntity;
+import com.dam.model.entity.system.UserEntity;
 import com.dam.model.enums.ResultCodeEnum;
 import com.dam.model.enums.system.UserCodeEnum;
 import com.dam.model.result.R;
 import com.dam.model.vo.system.UserInfoVo;
 import com.dam.service.MenuService;
+import com.dam.service.UserService;
 import com.dam.utils.*;
 import com.dam.utils.date.DateUtil;
 import com.dam.utils.vo.RouterVo;
@@ -21,6 +27,9 @@ import com.dam.utils.vo.SysUserQueryVo;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
+import org.springframework.web.context.request.RequestAttributes;
+import org.springframework.web.context.request.RequestContextHolder;
 
 import java.io.File;
 import java.util.*;
@@ -28,17 +37,6 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.stream.Collectors;
-
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-
-import com.dam.dao.UserDao;
-import com.dam.model.entity.system.UserEntity;
-import com.dam.service.UserService;
-import org.springframework.util.StringUtils;
-import org.springframework.web.context.request.RequestAttributes;
-import org.springframework.web.context.request.RequestContextHolder;
 
 
 @Service("userService")
@@ -531,13 +529,13 @@ public class UserServiceImpl extends ServiceImpl<UserDao, UserEntity> implements
      * @return
      */
     @Override
-    public List<Integer> getRegisterUserNumOfYear(Integer year) {
-        List<Integer> userRegisterNumList = new ArrayList<>();
+    public List<Long> getRegisterUserNumOfYear(Integer year) {
+        List<Long> userRegisterNumList = new ArrayList<>();
         for (int month = 1; month <= 12; month++) {
             Date[] dateArr = DateUtil.getStartAndEndDateOfMonth(year, month);
             if (dateArr[0].getTime() > System.currentTimeMillis()) {
                 //--if--如果月份的起始日期已经大于当前日期，那肯定是没有任务了
-                userRegisterNumList.add(0);
+                userRegisterNumList.add(0L);
             } else {
                 userRegisterNumList.add(baseMapper.selectCount(new QueryWrapper<UserEntity>().ge("create_time", dateArr[0]).le("create_time", dateArr[1])));
             }
@@ -551,10 +549,10 @@ public class UserServiceImpl extends ServiceImpl<UserDao, UserEntity> implements
     }
 
     @Override
-    public HashMap<Long, Integer> getEnterpriseIdAndUserNumMap(List<Long> enterpriseIdList) {
-        HashMap<Long, Integer> enterpriseIdAndUserNumMap = new HashMap<>();
+    public HashMap<Long, Long> getEnterpriseIdAndUserNumMap(List<Long> enterpriseIdList) {
+        HashMap<Long, Long> enterpriseIdAndUserNumMap = new HashMap<>();
         for (Long enterpriseId : enterpriseIdList) {
-            int count = userService.count(new QueryWrapper<UserEntity>().eq("enterprise_id", enterpriseId));
+            Long count = userService.count(new QueryWrapper<UserEntity>().eq("enterprise_id", enterpriseId));
             enterpriseIdAndUserNumMap.put(enterpriseId, count);
         }
         return enterpriseIdAndUserNumMap;

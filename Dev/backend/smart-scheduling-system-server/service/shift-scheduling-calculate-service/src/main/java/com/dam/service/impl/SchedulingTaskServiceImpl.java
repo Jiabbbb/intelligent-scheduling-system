@@ -375,7 +375,7 @@ public class SchedulingTaskServiceImpl extends ServiceImpl<SchedulingTaskDao, Sc
     }
 
     @Override
-    public int countVirtualTask(String stepOneAlg, String stepTwoAlg, Long taskId) {
+    public long countVirtualTask(String stepOneAlg, String stepTwoAlg, Long taskId) {
         return baseMapper.selectCount(new QueryWrapper<SchedulingTaskEntity>()
                 .eq("step_one_alg", stepOneAlg)
                 .eq("step_two_alg", stepTwoAlg)

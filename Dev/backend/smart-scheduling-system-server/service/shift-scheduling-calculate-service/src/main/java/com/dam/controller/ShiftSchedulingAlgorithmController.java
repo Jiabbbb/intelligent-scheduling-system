@@ -170,7 +170,7 @@ public class ShiftSchedulingAlgorithmController {
             }
 
             String[] stepTwoAlgArr = new String[]{phaseTwo.getCategoryName(), phaseTwo.getName()};
-            int count = schedulingTaskService.countVirtualTask(phaseOne.getName(), JSON.toJSONString(stepTwoAlgArr), taskId);
+            long count = schedulingTaskService.countVirtualTask(phaseOne.getName(), JSON.toJSONString(stepTwoAlgArr), taskId);
             if (count == 0) {
                 unCalculateAlgoGroupDtoList.add(new AlgoGroupDto(phaseOne, phaseTwo));
             }

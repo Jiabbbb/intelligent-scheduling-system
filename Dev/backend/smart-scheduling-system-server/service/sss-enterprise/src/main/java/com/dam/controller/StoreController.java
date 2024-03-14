@@ -112,7 +112,7 @@ public class StoreController {
      */
     @RequestMapping("/getAllStoreNum")
     public R getAllStoreNum() {
-        int count = storeService.count(new QueryWrapper<StoreEntity>().eq("is_deleted", 0));
+        long count = storeService.count(new QueryWrapper<StoreEntity>().eq("is_deleted", 0));
         return R.ok().addData("count", count);
     }
 

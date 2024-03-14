@@ -48,7 +48,7 @@ public interface UserService extends IService<UserEntity> {
 
     List<String> listAllMailByUserIdList(List<Long> userIdList);
 
-    HashMap<Long, Integer> getEnterpriseIdAndUserNumMap(List<Long> enterpriseIdList);
+    HashMap<Long, Long> getEnterpriseIdAndUserNumMap(List<Long> enterpriseIdList);
 
     void randomSetAvatar();
 
@@ -56,6 +56,6 @@ public interface UserService extends IService<UserEntity> {
 
     List<UserEntity> listUserByUserIds(List<Long> userIds);
 
-    List<Integer> getRegisterUserNumOfYear(Integer year);
+    List<Long> getRegisterUserNumOfYear(Integer year);
 }
 

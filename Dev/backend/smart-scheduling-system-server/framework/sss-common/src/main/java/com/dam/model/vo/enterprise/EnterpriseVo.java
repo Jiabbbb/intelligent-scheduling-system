@@ -23,9 +23,9 @@ public class EnterpriseVo extends BaseEntity implements Serializable {
     /**
      * 门店数量
      */
-    private Integer storeNum;
+    private Long storeNum;
     /**
      * 用户人数
      */
-    private Integer userNum;
+    private Long userNum;
 }

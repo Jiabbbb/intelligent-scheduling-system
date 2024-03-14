@@ -26,6 +26,6 @@ public interface EnterpriseService extends IService<EnterpriseEntity> {
 
     List<EnterpriseVo> buildEnterpriseVoList(List<EnterpriseEntity> enterpriseEntityList);
 
-    List<Integer> getRegisterEnterpriseNumOfYear(Integer year);
+    List<Long> getRegisterEnterpriseNumOfYear(Integer year);
 }
 

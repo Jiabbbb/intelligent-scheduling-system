@@ -46,7 +46,7 @@ public class SystemStatisticsController {
             List<StoreEntity> storeEntityList = r.getData("list", new TypeReference<List<StoreEntity>>() {
             });
             List<String> storeNameList = new ArrayList<>();
-            List<Integer> userNumList = new ArrayList<>();
+            List<Long> userNumList = new ArrayList<>();
             for (StoreEntity storeEntity : storeEntityList) {
                 userNumList.add(userService.count(new QueryWrapper<UserEntity>().eq("store_id", storeEntity.getId())));
                 storeNameList.add(storeEntity.getName());
@@ -82,7 +82,7 @@ public class SystemStatisticsController {
         for (int i = 1; i <= 12; i++) {
             monthNameList.add(DateUtil.getMonthName(i));
         }
-        List<Integer> registerUserNumList = userService.getRegisterUserNumOfYear(year);
+        List<Long> registerUserNumList = userService.getRegisterUserNumOfYear(year);
         return R.ok().addData("monthNameList", monthNameList).addData("registerUserNumList", registerUserNumList);
     }
 
