@@ -70,13 +70,13 @@ const actions = {
     return new Promise((resolve, reject) => {
       getInfo(state.token).then(response => {
         const { data } = response
-        // console.log("获取用户信息，response:" + JSON.stringify(response))
+        console.log("获取用户信息，response:" + JSON.stringify(response))
         if (!data) {
           return reject('Verification failed, please Login again.')
         }
 
         const { name, avatar, userType } = data
-        // console.log("用户类型，userType:" + userType);
+        console.log("用户类型，userType:" + userType);
         commit('SET_NAME', name)
         commit('SET_AVATAR', avatar)
         commit('SET_USER_TYPE', userType)
