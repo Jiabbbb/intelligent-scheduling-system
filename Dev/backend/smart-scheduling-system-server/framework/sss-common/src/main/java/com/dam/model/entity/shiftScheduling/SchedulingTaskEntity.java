@@ -142,6 +142,7 @@ public class SchedulingTaskEntity implements Serializable {
         this.isPublish=isPublish;
     }
 
+    @Override
     public SchedulingTaskEntity clone() {
         return new SchedulingTaskEntity(name,
                 totalMinute,
