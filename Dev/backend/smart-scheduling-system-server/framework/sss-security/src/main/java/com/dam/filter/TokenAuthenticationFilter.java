@@ -2,8 +2,8 @@ package com.dam.filter;
 
 import com.alibaba.fastjson.JSON;
 import com.dam.constant.RedisConstant;
-import com.dam.model.result.R;
 import com.dam.model.enums.ResultCodeEnum;
+import com.dam.model.result.R;
 import com.dam.utils.JwtUtil;
 import com.dam.utils.ResponseUtil;
 import org.springframework.data.redis.core.StringRedisTemplate;
@@ -58,12 +58,13 @@ public class TokenAuthenticationFilter extends OncePerRequestFilter {
             chain.doFilter(request, response);
         } else {
             //fixme 这里可能有问题
-            ResponseUtil.out(response, R.ok().addData("data", ResultCodeEnum.PERMISSION));
+            ResponseUtil.out(response, R.ok().addData("data", ResultCodeEnum.LOGIN_AUTH));
         }
     }
 
     /**
      * 看看是否有token，根据token是否可以获取到用户，获取不到再进行账号密码登录
+     *
      * @param request
      * @return
      */
@@ -75,11 +76,21 @@ public class TokenAuthenticationFilter extends OncePerRequestFilter {
         logger.info("token:" + token);
         if (!StringUtils.isEmpty(token)) {
             String username = JwtUtil.getUsername(token);
-            logger.info("username:" + username);
+//            logger.info("username:" + username);
             if (!StringUtils.isEmpty(username)) {
                 //获取授权信息
                 String redisKey = RedisConstant.AUTHORITY_PERMISSION + username;
-                String authoritiesString =  redisTemplate.opsForValue().get(redisKey);
+//                System.out.println("权限 redisKey:" + redisKey);
+//                System.out.println("redisTemplate:" + redisTemplate);
+                String authoritiesString = redisTemplate.opsForValue().get(redisKey);
+                if (authoritiesString == null) {
+                    return null;
+                }
+//                Set<String> keys = redisTemplate.keys("*");
+//                for (String key : keys) {
+//                    System.out.println("key:" + key);
+//                }
+//                System.out.println("权限 authoritiesString:" + authoritiesString);
                 List<Map> mapList = JSON.parseArray(authoritiesString, Map.class);
                 List<SimpleGrantedAuthority> authorities = new ArrayList<>();
                 for (Map map : mapList) {
