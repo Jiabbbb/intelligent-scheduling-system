@@ -2,8 +2,10 @@ package com.dam.config;
 
 //import com.dam.custom.CustomVerificationCodeFilter;
 
+import com.dam.configuration.IpFlowControlConfiguration;
 import com.dam.custom.CustomAccessDeniedHandler;
 import com.dam.custom.CustomMd5PasswordEncoder;
+import com.dam.filter.IpFlowLimitFilter;
 import com.dam.filter.TokenAuthenticationFilter;
 import com.dam.filter.TokenLoginFilter;
 import com.dam.service.RecordLoginLogService;
@@ -39,6 +41,8 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     private RecordLoginLogService loginLogService;
     @Autowired
     private CustomAccessDeniedHandler customAccessDeniedHandler;
+    @Autowired
+    private IpFlowControlConfiguration ipFlowControlConfiguration;
 
     @Bean
     @Override
@@ -65,11 +69,11 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
                 .and()
                 //TokenAuthenticationFilter放到UsernamePasswordAuthenticationFilter的前面，这样做就是为了除了登录的时候去查询数据库外，其他时候都用token进行认证。
                 .addFilterBefore(new TokenAuthenticationFilter(redisTemplate), UsernamePasswordAuthenticationFilter.class)
+                .addFilterBefore(new IpFlowLimitFilter(redisTemplate, ipFlowControlConfiguration), TokenAuthenticationFilter.class)
                 .addFilter(new TokenLoginFilter(authenticationManager(), redisTemplate, loginLogService));
 
         //禁用session
         http.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
-
     }
 
     @Override

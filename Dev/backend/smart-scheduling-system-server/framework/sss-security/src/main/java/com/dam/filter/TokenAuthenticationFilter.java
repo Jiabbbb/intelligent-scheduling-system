@@ -39,7 +39,7 @@ public class TokenAuthenticationFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws IOException, ServletException {
-        System.out.println("请求拦截，决定是否放行------------------------------------------------------------------------------------------");
+        System.out.println("权限验证过滤");
 
 //        logger.info("uri:" + request.getRequestURI());
 //        System.out.println("request.getRequestURI():"+request.getRequestURI());

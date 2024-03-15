@@ -4,10 +4,11 @@ import com.dam.constant.RedisConstant;
 import com.dam.exception.SSSException;
 import com.dam.model.entity.system.UserEntity;
 import com.dam.model.enums.ResultCodeEnum;
-import com.dam.service.RegisterService;
+import com.dam.service.LoginService;
 import com.dam.service.UserService;
 import com.dam.utils.CheckUtil;
 import com.dam.utils.EncryptionUtil;
+import com.dam.utils.VerificationCodeGenerateUtil;
 import com.dam.utils.vo.RegistVo;
 import lombok.RequiredArgsConstructor;
 import org.redisson.api.RBloomFilter;
@@ -16,13 +17,16 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
+import java.io.IOException;
+import java.util.concurrent.TimeUnit;
+
 /**
  * @Author dam
  * @create 2024/3/14 21:40
  */
 @Service
 @RequiredArgsConstructor
-public class RegisterServiceImpl implements RegisterService {
+public class LoginServiceImpl implements LoginService {
 
     private final UserService userService;
     private final StringRedisTemplate redisTemplate;
@@ -113,5 +117,22 @@ public class RegisterServiceImpl implements RegisterService {
             isExist = userInfoByUsername == null ? false : true;
         }
         return isExist;
+    }
+
+    @Override
+    public String generateVerificationCode(String uuid) {
+        VerificationCodeGenerateUtil codeGenerateUtil = new VerificationCodeGenerateUtil(120, 60);
+        //验证码
+        String verificationCode = codeGenerateUtil.getCode();
+        //图片
+        String image;
+        try {
+            image = codeGenerateUtil.convertToBase64(codeGenerateUtil.getImage(), "png");
+        } catch (IOException e) {
+            throw new SSSException(ResultCodeEnum.FAIL.getCode(), "验证码生成失败");
+        }
+        String redisKey = RedisConstant.Verification_Code + uuid;
+        redisTemplate.opsForValue().set(redisKey, verificationCode, 60, TimeUnit.SECONDS);
+        return image;
     }
 }

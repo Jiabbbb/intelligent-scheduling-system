@@ -4,7 +4,7 @@ import com.alibaba.fastjson.JSON;
 import com.dam.annotation.OperationLog;
 import com.dam.model.entity.system.OperationLogEntity;
 import com.dam.service.OperationLogService;
-import com.dam.utils.IpUtil;
+import com.dam.utils.ip.IpUtil;
 import com.dam.utils.JwtUtil;
 import com.dam.utils.ip.IpAddressUtils;
 import org.aspectj.lang.JoinPoint;

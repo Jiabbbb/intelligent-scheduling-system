@@ -2,17 +2,19 @@ package com.dam.controller;
 
 import com.alibaba.fastjson.JSON;
 import com.dam.config.register.RegisterConfig;
+import com.dam.configuration.IpFlowControlConfiguration;
 import com.dam.constant.RedisConstant;
 import com.dam.feign.ThirdPartyFeignService;
 import com.dam.model.dto.third_party.EmailDto;
 import com.dam.model.entity.system.UserEntity;
 import com.dam.model.enums.ResultCodeEnum;
 import com.dam.model.result.R;
-import com.dam.service.RegisterService;
+import com.dam.service.LoginService;
 import com.dam.service.UserService;
+import com.dam.utils.FlowLimitUtil;
 import com.dam.utils.JwtUtil;
 import com.dam.utils.RandomCodeUtil;
-import com.dam.utils.VerificationCodeGenerateUtil;
+import com.dam.utils.ip.IpUtils;
 import com.dam.utils.vo.EnterpriseRegisterVo;
 import com.dam.utils.vo.RegistVo;
 import lombok.RequiredArgsConstructor;
@@ -22,7 +24,7 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
-import java.io.IOException;
+import javax.servlet.http.HttpServletResponse;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
@@ -36,7 +38,8 @@ public class LoginController {
     private final RegisterConfig registerConfig;
     private final ThirdPartyFeignService thirdPartyFeignService;
     private final RabbitTemplate rabbitTemplate;
-    private final RegisterService registerService;
+    private final LoginService loginService;
+    private final IpFlowControlConfiguration ipFlowControlConfiguration;
 
     /**
      * 使用SpringSecurity之后不会调用该方法了
@@ -87,7 +90,7 @@ public class LoginController {
      */
     @PostMapping("/regist")
     public R userRegister(@RequestBody RegistVo registerVo) {
-        registerService.userRegister(registerVo);
+        loginService.userRegister(registerVo);
         return R.ok();
     }
 
@@ -192,7 +195,7 @@ public class LoginController {
      */
     @GetMapping("/usernameCheck/{username}")
     public R usernameCheck(@PathVariable String username) {
-        boolean isExist = registerService.isUserNameExit(username);
+        boolean isExist = loginService.isUserNameExit(username);
         return R.ok().addData("isExist", isExist);
     }
 
@@ -299,24 +302,13 @@ public class LoginController {
      * @return
      */
     @GetMapping("/generateVerificationCode")
-    public R generateVerificationCode() {
-        VerificationCodeGenerateUtil codeGenerateUtil = new VerificationCodeGenerateUtil(120, 60);
-        //验证码
-        String verificationCode = codeGenerateUtil.getCode();
-        //图片
-        String image = null;
-        try {
-            image = codeGenerateUtil.convertToBase64(codeGenerateUtil.getImage(), "png");
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-
+    public R generateVerificationCode(HttpServletRequest request, HttpServletResponse response) {
+        // 获取用户ip
+        String ipAddr = IpUtils.getIpAddr(request);
+        FlowLimitUtil.ipFlowLimit(ipAddr, response, redisTemplate, "1", 5L, "loginCode");
         //将验证码存储到redis中
         String uuid = UUID.randomUUID().toString().replace("-", "");
-        String redisKey = RedisConstant.Verification_Code + uuid;
-//        System.out.println("redisKey:" + redisKey);
-        redisTemplate.opsForValue().set(redisKey, verificationCode, 60, TimeUnit.SECONDS);
-
+        String image = loginService.generateVerificationCode(uuid);
         return R.ok().addData("uuid", uuid).addData("image", image);
     }
 }

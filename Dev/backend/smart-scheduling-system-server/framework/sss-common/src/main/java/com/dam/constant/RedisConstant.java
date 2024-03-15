@@ -6,6 +6,8 @@ public class RedisConstant {
      */
     public static final String PREFIX = "sss:";
 
+    public static final String SEPARATE = ":";
+
     /**
      * 权限
      */
@@ -42,4 +44,7 @@ public class RedisConstant {
      * 用户注册布隆过滤器
      */
     public static final String BLOOM_USER_REGISTER = PREFIX + "bloom:user:register";
+
+    ////////// 限流 ///////////
+    public static final String IP_FLOW_CONTROL = PREFIX + "ip-flow-control";
 }

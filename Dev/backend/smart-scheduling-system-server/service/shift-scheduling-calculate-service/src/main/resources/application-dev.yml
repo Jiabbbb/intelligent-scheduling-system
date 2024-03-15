@@ -54,9 +54,4 @@ logging:
           openfeign: debug
           # 链路最终控制台输出
           sleuth: debug
-# 线程池设置
-sss:
-  thread:
-    core-size: 20
-    max-size: 200
-    keep-alive-time: 10
+

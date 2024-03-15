@@ -9,7 +9,7 @@ import com.dam.model.result.R;
 import com.dam.model.enums.ResultCodeEnum;
 import com.dam.model.vo.system.LoginVo;
 import com.dam.service.RecordLoginLogService;
-import com.dam.utils.IpUtil;
+import com.dam.utils.ip.IpUtil;
 import com.dam.utils.JwtUtil;
 import com.dam.utils.ResponseUtil;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -47,7 +47,7 @@ public class TokenLoginFilter extends UsernamePasswordAuthenticationFilter {
      * @param authenticationManager
      */
     public TokenLoginFilter(AuthenticationManager authenticationManager, StringRedisTemplate redisTemplate, RecordLoginLogService sysLoginLogService) {
-        System.out.println("指定登录请求路径------------------------------------------------------------------------------------------");
+        System.out.println("登录验证过滤");
 
         this.setAuthenticationManager(authenticationManager);
         //不只是可以post

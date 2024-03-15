@@ -38,3 +38,7 @@ sss:
     core-size: 20
     max-size: 200
     keep-alive-time: 10
+  ip-flow-limit:
+    enable: true
+    time-window: 1
+    max-access-count: 50
