@@ -43,6 +43,7 @@ public class R extends HashMap<String, Object> {
         return this;
     }
 
+    @Override
     public String toString() {
         return JSON.toJSONString(this);
     }

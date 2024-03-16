@@ -25,20 +25,34 @@ import java.io.PrintWriter;
 @Slf4j
 public class FlowLimitUtil {
     private static final String IP_FLOW_CONTROL_LUA_SCRIPT_PATH = "lua/ip_flow_control.lua";
+    private static DefaultRedisScript<Long> redisScript;
+
+    /**
+     * 单例模式，获取RedisScript实例
+     *
+     * @return
+     */
+    public static DefaultRedisScript<Long> getRedisScriptInstance() {
+        if (redisScript == null) {
+            synchronized (FlowLimitUtil.class) {
+                redisScript = new DefaultRedisScript<>();
+                // 首先获取Redis的lua脚本
+                redisScript.setScriptSource(new ResourceScriptSource(new ClassPathResource(IP_FLOW_CONTROL_LUA_SCRIPT_PATH)));
+                // 设置脚本返回值的类型
+                redisScript.setResultType(Long.class);
+            }
+        }
+        return redisScript;
+    }
 
     @SneakyThrows
     public static boolean ipFlowLimit(String ipAddr, HttpServletResponse response, StringRedisTemplate stringRedisTemplate,
                                       IpFlowControlConfiguration ipFlowControlConfiguration, String topic) {
-        DefaultRedisScript<Long> redisScript = new DefaultRedisScript<>();
-        // 首先获取Redis的lua脚本
-        redisScript.setScriptSource(new ResourceScriptSource(new ClassPathResource(IP_FLOW_CONTROL_LUA_SCRIPT_PATH)));
-        // 设置脚本返回值的类型
-        redisScript.setResultType(Long.class);
         // 传递组装参数，访问login和has-username这两个接口的时候，用户还没有登录，这个时候没有username，所以传递一个other
         Long result = null;
         try {
             // 执行lua脚本，调用方法传入两个参数，之所以要使用Lists.newArrayList()，是因为Lua脚本中需要一个List参数，而且第二个参数需要是String类型
-            result = stringRedisTemplate.execute(redisScript,
+            result = stringRedisTemplate.execute(getRedisScriptInstance(),
                     Lists.newArrayList(RedisConstant.IP_FLOW_CONTROL + RedisConstant.SEPARATE + topic + RedisConstant.SEPARATE + ipAddr),
                     ipFlowControlConfiguration.getTimeWindow());
         } catch (Throwable ex) {
@@ -56,16 +70,11 @@ public class FlowLimitUtil {
     @SneakyThrows
     public static boolean ipFlowLimit(String ipAddr, HttpServletResponse response, StringRedisTemplate stringRedisTemplate,
                                       String timeWindow, Long maxAccessCount, String topic) {
-        DefaultRedisScript<Long> redisScript = new DefaultRedisScript<>();
-        // 首先获取Redis的lua脚本
-        redisScript.setScriptSource(new ResourceScriptSource(new ClassPathResource(IP_FLOW_CONTROL_LUA_SCRIPT_PATH)));
-        // 设置脚本返回值的类型
-        redisScript.setResultType(Long.class);
         // 传递组装参数，访问login和has-username这两个接口的时候，用户还没有登录，这个时候没有username，所以传递一个other
         Long result = null;
         try {
             // 执行lua脚本，调用方法传入两个参数，之所以要使用Lists.newArrayList()，是因为Lua脚本中需要一个List参数，而且第二个参数需要是String类型
-            result = stringRedisTemplate.execute(redisScript,
+            result = stringRedisTemplate.execute(getRedisScriptInstance(),
                     Lists.newArrayList(RedisConstant.IP_FLOW_CONTROL + RedisConstant.SEPARATE + topic + RedisConstant.SEPARATE + ipAddr),
                     timeWindow);
         } catch (Throwable ex) {
