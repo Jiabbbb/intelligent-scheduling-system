@@ -24,6 +24,11 @@
         </dependency>
         <dependency>
             <groupId>com.dam</groupId>
+            <artifactId>sss-threadPool</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>com.dam</groupId>
             <artifactId>sss-system</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>

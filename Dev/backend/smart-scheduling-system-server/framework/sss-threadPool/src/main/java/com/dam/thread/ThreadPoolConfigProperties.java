@@ -1,4 +1,4 @@
-package com.dam.config.thread;
+package com.dam.thread;
 
 import lombok.Data;
 import org.springframework.boot.context.properties.ConfigurationProperties;
