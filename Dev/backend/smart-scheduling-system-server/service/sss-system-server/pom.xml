@@ -8,7 +8,7 @@
         <version>0.0.1-SNAPSHOT</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
-<!--    打包形式为jar包-->
+    <!--    打包形式为jar包-->
     <packaging>jar</packaging>
     <artifactId>sss-system-server</artifactId>
 
@@ -20,7 +20,7 @@
         <dependency>
             <groupId>com.dam</groupId>
             <artifactId>sss-common</artifactId>
-            <version>0.0.1</version>
+            <version>0.0.1-SNAPSHOT</version>
         </dependency>
         <dependency>
             <groupId>com.dam</groupId>

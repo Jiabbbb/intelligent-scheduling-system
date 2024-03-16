@@ -20,14 +20,13 @@
         <dependency>
             <groupId>com.dam</groupId>
             <artifactId>sss-common</artifactId>
-            <version>0.0.1</version>
+            <version>0.0.1-SNAPSHOT</version>
         </dependency>
-<!--        权限管理-->
-<!--        <dependency>-->
-<!--            <groupId>com.dam</groupId>-->
-<!--            <artifactId>sss-security</artifactId>-->
-<!--            <version>0.0.1-SNAPSHOT</version>-->
-<!--        </dependency>-->
+        <dependency>
+            <groupId>com.dam</groupId>
+            <artifactId>sss-threadPool</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+        </dependency>
         <dependency>
             <groupId>com.dam</groupId>
             <artifactId>sss-system</artifactId>
@@ -67,7 +66,7 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-websocket</artifactId>
         </dependency>
-<!--        用户实现分布式锁、信号量-->
+        <!--        用户实现分布式锁、信号量-->
         <dependency>
             <groupId>org.redisson</groupId>
             <artifactId>redisson-spring-boot-starter</artifactId>

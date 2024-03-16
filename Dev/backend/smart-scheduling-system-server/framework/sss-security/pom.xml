@@ -17,10 +17,10 @@
     </properties>
 
     <dependencies>
-        <dependency>
+   <dependency>
             <groupId>com.dam</groupId>
             <artifactId>sss-common</artifactId>
-            <version>0.0.1</version>
+            <version>0.0.1-SNAPSHOT</version>
         </dependency>
         <!--         Spring Security依赖 -->
         <dependency>

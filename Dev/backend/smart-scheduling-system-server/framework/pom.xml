@@ -17,6 +17,7 @@
         <module>sss-distributed</module>
         <module>sss-base</module>
         <module>sss-security</module>
+        <module>sss-threadPool</module>
     </modules>
 
     <properties>
