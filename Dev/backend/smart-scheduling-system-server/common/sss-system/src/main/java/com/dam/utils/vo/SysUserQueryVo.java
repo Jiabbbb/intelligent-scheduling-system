@@ -3,6 +3,9 @@
 package com.dam.utils.vo;
 
 
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -42,7 +45,9 @@ public class SysUserQueryVo implements Serializable {
     /**
      * 查询的角色id
      */
-    private Long roleId;
+    
+    @JsonSerialize(using = ToStringSerializer.class)
+private Long roleId;
     /**
      * 选中的职位
      */
@@ -67,11 +72,15 @@ public class SysUserQueryVo implements Serializable {
     ////查询日期段内有工作班次安排的用户
     private String startDate;
     private String endDate;
-    private Long taskId;
+    
+    @JsonSerialize(using = ToStringSerializer.class)
+private Long taskId;
     /**
      * 需要查询的门店id
      */
-    private Long searchStoreId;
+    
+    @JsonSerialize(using = ToStringSerializer.class)
+private Long searchStoreId;
     /**
      * 需要查询的用户类型
      */

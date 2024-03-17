@@ -6,6 +6,9 @@ import java.io.Serializable;
 import java.util.Date;
 
 import com.dam.model.entity.BaseEntity;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import lombok.Data;
 
 /**
@@ -20,10 +23,8 @@ import lombok.Data;
 public class ShiftUserEntity implements Serializable {
     private static final long serialVersionUID = 1L;
 
-    /**
-     * 设置主键自增
-     */
-    @TableId(value = "id", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.ASSIGN_ID)
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long id;
 
     @TableField(value = "create_time", fill = FieldFill.INSERT)
@@ -31,18 +32,20 @@ public class ShiftUserEntity implements Serializable {
 
     @TableField(value = "update_time", fill = FieldFill.UPDATE)
     private Date updateTime;
-
     /**
      * 班次id
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long shiftId;
     /**
      * 用户id
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long userId;
     /**
      * 记录用户当时的职位，可能后面升职了
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long positionId;
 
 }

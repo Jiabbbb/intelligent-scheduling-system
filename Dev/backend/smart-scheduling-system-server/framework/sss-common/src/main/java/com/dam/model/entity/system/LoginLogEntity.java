@@ -2,6 +2,9 @@ package com.dam.model.entity.system;
 
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.dam.model.entity.BaseEntity;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
+
 import lombok.Data;
 
 import java.util.Date;
@@ -20,9 +23,11 @@ public class LoginLogEntity extends BaseEntity {
     /**
      * 企业id
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long enterpriseId;
     /**
      * 门店名称
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long storeId;
 }

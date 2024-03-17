@@ -1,6 +1,9 @@
 package com.dam.model.vo.enterprise;
 
 import com.dam.model.entity.BaseEntity;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
+
 import lombok.Data;
 
 import java.io.Serializable;
@@ -25,10 +28,12 @@ public class MessageItemVo extends BaseEntity implements Serializable {
     /**
      * 门店id
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long storeId;
     /**
      * 企业id
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long enterpriseId;
     /**
      * 是否发布（0：未发布；1：已发布）
@@ -42,6 +47,7 @@ public class MessageItemVo extends BaseEntity implements Serializable {
     /**
      * 创建人id
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long createUserId;
     /**
      * 发送人用户名
@@ -58,6 +64,7 @@ public class MessageItemVo extends BaseEntity implements Serializable {
     /**
      * 发布人id
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long publishUserId;
     /**
      * 发布人用户名

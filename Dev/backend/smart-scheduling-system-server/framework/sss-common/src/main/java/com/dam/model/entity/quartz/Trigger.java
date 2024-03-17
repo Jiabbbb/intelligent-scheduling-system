@@ -1,5 +1,8 @@
 package com.dam.model.entity.quartz;
 
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
+
 public class Trigger extends TriggerKey {
     private String jobName;
 
@@ -7,8 +10,10 @@ public class Trigger extends TriggerKey {
 
     private String description;
 
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long nextFireTime;
 
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long prevFireTime;
 
     private Integer priority;
@@ -17,8 +22,10 @@ public class Trigger extends TriggerKey {
 
     private String triggerType;
 
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long startTime;
 
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long endTime;
 
     private String calendarName;

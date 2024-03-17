@@ -5,6 +5,9 @@ import com.baomidou.mybatisplus.annotation.TableName;
 import java.io.Serializable;
 
 import com.dam.model.entity.BaseEntity;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import lombok.Data;
 
 /**
@@ -18,7 +21,6 @@ import lombok.Data;
 @TableName("role")
 public class RoleEntity extends BaseEntity implements Serializable {
 	private static final long serialVersionUID = 1L;
-
 
 	/**
 	 * 角色名
@@ -38,9 +40,11 @@ public class RoleEntity extends BaseEntity implements Serializable {
 	/**
 	 * 企业id
 	 */
-	private Long enterpriseId;
+	@JsonSerialize(using = ToStringSerializer.class)
+private Long enterpriseId;
 	/**
 	 * 门店id
 	 */
-	private Long storeId;
+	@JsonSerialize(using = ToStringSerializer.class)
+private Long storeId;
 }

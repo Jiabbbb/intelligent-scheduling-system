@@ -1,5 +1,7 @@
 package com.dam.model.vo.statistics.enterpriseManager;
 
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -10,10 +12,12 @@ public class StatisticsVo implements Serializable {
     /**
      * 当年累计任务数
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long totalTaskInYear;
     /**
      * 当月累计任务数
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long totalTaskInMonth;
     /**
      * 当年累计客流量
@@ -26,9 +30,11 @@ public class StatisticsVo implements Serializable {
     /**
      * 当年累计班次数
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long totalShiftNumInYear;
     /**
      * 当月累计班次数
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long totalShiftNumInMonth;
 }

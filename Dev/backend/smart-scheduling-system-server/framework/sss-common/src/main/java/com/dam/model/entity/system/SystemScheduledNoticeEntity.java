@@ -7,6 +7,9 @@ import java.io.Serializable;
 import java.util.Date;
 
 import com.dam.model.entity.BaseEntity;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import lombok.Data;
 
 /**
@@ -24,6 +27,7 @@ public class SystemScheduledNoticeEntity extends BaseEntity implements Serializa
     /**
      * 门店id
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long storeId;
     /**
      * 门店是否启用上班通知提醒

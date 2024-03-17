@@ -3,11 +3,11 @@ package com.dam.model.vo.scheduling_calculate_service;
 import lombok.Data;
 
 import java.io.Serializable;
-import java.util.Date;
 import java.util.List;
 
 @Data
 public class DateVo implements Serializable {
+    private static final long serialVersionUID = 1L;
     /**
      * 日期
      */

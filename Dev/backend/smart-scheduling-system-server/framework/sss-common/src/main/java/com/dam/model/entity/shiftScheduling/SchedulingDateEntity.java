@@ -1,12 +1,12 @@
 package com.dam.model.entity.shiftScheduling;
 
 import com.baomidou.mybatisplus.annotation.*;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
+import lombok.Data;
 
 import java.io.Serializable;
 import java.util.Date;
-
-import com.dam.model.entity.BaseEntity;
-import lombok.Data;
 
 /**
  * 排班日期表
@@ -20,10 +20,8 @@ import lombok.Data;
 public class SchedulingDateEntity implements Serializable {
     private static final long serialVersionUID = 1L;
 
-    /**
-     * 设置主键自增
-     */
-    @TableId(value = "id", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.ASSIGN_ID)
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long id;
 
     @TableField(value = "create_time", fill = FieldFill.INSERT)
@@ -51,10 +49,12 @@ public class SchedulingDateEntity implements Serializable {
     /**
      * 门店id
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long storeId;
     /**
      * 任务id
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long taskId;
     /**
      * 当天是否含有班次

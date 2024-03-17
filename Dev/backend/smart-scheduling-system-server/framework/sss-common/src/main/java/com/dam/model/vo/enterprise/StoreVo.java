@@ -1,12 +1,11 @@
 package com.dam.model.vo.enterprise;
 
-import com.baomidou.mybatisplus.annotation.FieldFill;
-import com.baomidou.mybatisplus.annotation.TableField;
 import com.dam.model.entity.BaseEntity;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import lombok.Data;
 
 import java.math.BigDecimal;
-import java.util.Date;
 
 @Data
 public class StoreVo extends BaseEntity {
@@ -18,16 +17,19 @@ public class StoreVo extends BaseEntity {
     /**
      * 省
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long provinceId;
     private String provinceName;
     /**
      * 市
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long cityId;
     private String cityName;
     /**
      * 区
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long regionId;
     private String regionName;
     /**

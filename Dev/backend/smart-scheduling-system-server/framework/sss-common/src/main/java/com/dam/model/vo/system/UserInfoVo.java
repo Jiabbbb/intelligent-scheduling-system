@@ -1,6 +1,8 @@
 package com.dam.model.vo.system;
 
 import com.dam.model.entity.BaseEntity;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import lombok.Data;
 import lombok.ToString;
 
@@ -16,6 +18,7 @@ public class UserInfoVo extends BaseEntity {
     /**
      * 职位
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long positionId;
     /**
      * 职位名称
@@ -32,6 +35,7 @@ public class UserInfoVo extends BaseEntity {
     /**
      * 企业id
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long enterpriseId;
     /**
      * 企业名称
@@ -40,6 +44,7 @@ public class UserInfoVo extends BaseEntity {
     /**
      * 门店id
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long storeId;
     /**
      * 门店名称

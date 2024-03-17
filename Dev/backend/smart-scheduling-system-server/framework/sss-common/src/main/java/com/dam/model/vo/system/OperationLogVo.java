@@ -2,6 +2,8 @@ package com.dam.model.vo.system;
 
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.dam.model.entity.BaseEntity;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -49,7 +51,9 @@ public class OperationLogVo extends BaseEntity implements Serializable {
 	/**
 	 * 企业id
 	 */
-	private Long enterpriseId;
+	
+	@JsonSerialize(using = ToStringSerializer.class)
+private Long enterpriseId;
 	/**
 	 * 企业名称
 	 */
@@ -57,7 +61,9 @@ public class OperationLogVo extends BaseEntity implements Serializable {
 	/**
 	 * 门店id
 	 */
-	private Long storeId;
+	
+	@JsonSerialize(using = ToStringSerializer.class)
+private Long storeId;
 	/**
 	 * 门店名称
 	 */

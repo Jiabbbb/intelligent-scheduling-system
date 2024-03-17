@@ -1,5 +1,7 @@
 package com.dam.model.vo.scheduling_calculate_service;
 
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -7,7 +9,11 @@ import java.util.List;
 
 @Data
 public class SchedulingCalculateVo implements Serializable {
+    private static final long serialVersionUID = 1L;
+
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long taskId;
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long schedulingRuleId;
     /**
      * 工作日
