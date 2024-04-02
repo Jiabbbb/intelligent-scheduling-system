@@ -2,6 +2,8 @@ package com.dam.filter;
 
 import com.alibaba.fastjson.JSON;
 import com.dam.constant.RedisConstant;
+import com.dam.context.UserContext;
+import com.dam.context.UserInfoDTO;
 import com.dam.model.enums.ResultCodeEnum;
 import com.dam.model.result.R;
 import com.dam.utils.JwtUtil;
@@ -96,6 +98,11 @@ public class TokenAuthenticationFilter extends OncePerRequestFilter {
                 for (Map map : mapList) {
                     authorities.add(new SimpleGrantedAuthority((String) map.get("authority")));
                 }
+
+                // 存储用户上下文信息
+                String userId = JwtUtil.getUserId(token);
+                UserContext.setUser(UserInfoDTO.builder().userId(userId).userName(username).build());
+
                 return new UsernamePasswordAuthenticationToken(username, null, authorities);
             }
         }
