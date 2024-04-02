@@ -37,13 +37,16 @@ public final class IdempotentSpELByRestAPIExecuteHandler extends AbstractIdempot
 
     /**
      * 幂等性逻辑处理，如果相同的方法和参数有线程在执行，获取分布式锁失败，抛出异常
+     *
      * @param wrapper 幂等参数包装器
      */
     @Override
     public void handler(IdempotentParam wrapper) {
+        System.out.println("wrapper.getLockKey():" + wrapper.getLockKey());
         String uniqueKey = wrapper.getIdempotent().uniqueKeyPrefix() + wrapper.getLockKey();
         RLock lock = redissonClient.getLock(uniqueKey);
         if (!lock.tryLock()) {
+            System.out.println("wrapper.getIdempotent().message():" + wrapper.getIdempotent().message());
             throw new SSSException(ResultCodeEnum.FAIL.getCode(), wrapper.getIdempotent().message());
         }
         // 上下文用来传递分布式锁，便于请求处理完成之后进行解锁

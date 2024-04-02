@@ -3,15 +3,16 @@ package com.dam.config;
 import com.dam.core.aop.IdempotentAspect;
 import com.dam.core.param.IdempotentParamExecuteHandler;
 import com.dam.core.param.IdempotentParamService;
+import com.dam.core.spel.IdempotentSpELService;
 import com.dam.core.spel.mq.IdempotentSpELByMQExecuteHandler;
 import com.dam.core.spel.restful.IdempotentSpELByRestAPIExecuteHandler;
-import com.dam.core.spel.IdempotentSpELService;
 import com.dam.core.token.IdempotentTokenExecuteHandler;
 import com.dam.core.token.IdempotentTokenService;
 import org.redisson.api.RedissonClient;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.core.StringRedisTemplate;
 
 /**
@@ -19,6 +20,7 @@ import org.springframework.data.redis.core.StringRedisTemplate;
  *
  */
 @EnableConfigurationProperties(IdempotentProperties.class)
+@Configuration
 public class IdempotentAutoConfiguration {
 
     /**

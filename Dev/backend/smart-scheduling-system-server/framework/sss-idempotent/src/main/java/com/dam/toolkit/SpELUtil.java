@@ -1,6 +1,7 @@
 package com.dam.toolkit;
 
-import cn.hutool.core.util.ArrayUtil;
+import cn.hutool.crypto.digest.DigestUtil;
+import com.alibaba.fastjson.JSON;
 import com.google.common.collect.Lists;
 import org.springframework.core.DefaultParameterNameDiscoverer;
 import org.springframework.expression.Expression;
@@ -27,7 +28,8 @@ public class SpELUtil {
         ArrayList<String> spELFlag = Lists.newArrayList("#", "T(");
         Optional<String> optional = spELFlag.stream().filter(spEl::contains).findFirst();
         if (optional.isPresent()) {
-            return parse(spEl, method, contextObj);
+            Object parse = parse(spEl, method, contextObj);
+            return parse;
         }
         return spEl;
     }
@@ -44,12 +46,16 @@ public class SpELUtil {
         ExpressionParser parser = new SpelExpressionParser();
         Expression exp = parser.parseExpression(spEl);
         String[] params = discoverer.getParameterNames(method);
+//        System.out.println("contextObj:" + JSON.toJSONString(contextObj));
         StandardEvaluationContext context = new StandardEvaluationContext();
-        if (ArrayUtil.isNotEmpty(params)) {
+       /* if (ArrayUtil.isNotEmpty(params)) {
             for (int len = 0; len < params.length; len++) {
                 context.setVariable(params[len], contextObj[len]);
             }
-        }
-        return exp.getValue(context);
+        }*/
+        String md5Hex = DigestUtil.md5Hex(JSON.toJSONString(contextObj));
+//        System.out.println("md5Hex:" + md5Hex);
+        return md5Hex;
+//        return exp.getValue(context);
     }
 }

@@ -3,7 +3,10 @@ package com.dam.controller;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.TypeReference;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.dam.annotation.Idempotent;
 import com.dam.annotation.OperationLog;
+import com.dam.enums.IdempotentSceneEnum;
+import com.dam.enums.IdempotentTypeEnum;
 import com.dam.exception.SSSException;
 import com.dam.feign.ShiftSchedulingCalculateFeignService;
 import com.dam.model.entity.system.UserEntity;
@@ -235,7 +238,7 @@ public class UserController {
         user.setAvatar("https://smart-scheduling-system-13184.oss-cn-beijing.aliyuncs.com/2023-02-14/338fc2a2-62d4-4196-85f3-c479acf28ff4_头像.png");
         long count = userService.count(new QueryWrapper<UserEntity>().eq("username", user.getUsername()));
         if (count > 0) {
-            return R.error(ResultCodeEnum.FAIL.getCode(),"该用户名已经存在，请更换用户名");
+            return R.error(ResultCodeEnum.FAIL.getCode(), "该用户名已经存在，请更换用户名");
         } else {
             userService.save(user);
             return R.ok();
@@ -264,11 +267,22 @@ public class UserController {
     @PostMapping("/update")
 //    @PreAuthorize("hasAnyAuthority('bnt.user.update','bnt.storeUser.update')")
     @OperationLog(title = UserController.title, businessType = BusinessTypeEnum.UPDATE, detail = "修改用户")
+    @Idempotent(
+            uniqueKeyPrefix = "sss:idempotent:sss-system-server:lock_userInfo_update:",
+            key = "T(com.dam.context.UserContext).getUsername()",
+            message = "正在执行用户信息修改流程，请稍后...",
+            scene = IdempotentSceneEnum.RESTAPI,
+            type = IdempotentTypeEnum.SPEL
+    )
     public R update(@RequestBody UserEntity user) {
 //        System.out.println("save->user:" + user.toString());
         boolean b = userService.updateById(user);
 //        System.out.println("更新是否成功：" + b);
-
+        try {
+            Thread.sleep(10000L);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
         return R.ok();
     }
 

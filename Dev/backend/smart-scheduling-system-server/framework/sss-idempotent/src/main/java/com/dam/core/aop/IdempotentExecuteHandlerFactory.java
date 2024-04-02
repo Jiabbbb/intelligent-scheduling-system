@@ -40,6 +40,7 @@ public final class IdempotentExecuteHandlerFactory {
                     default: {
                     }
                 }
+                break;
             }
             case MQ:
                 result = ApplicationContextHolder.getBean(IdempotentSpELByMQExecuteHandler.class);
