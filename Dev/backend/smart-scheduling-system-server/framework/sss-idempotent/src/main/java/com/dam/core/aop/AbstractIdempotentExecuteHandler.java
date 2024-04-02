@@ -27,6 +27,7 @@ public abstract class AbstractIdempotentExecuteHandler implements IdempotentExec
     public void execute(ProceedingJoinPoint joinPoint, Idempotent idempotent) {
         // 模板方法模式：构建幂等参数包装器
         IdempotentParam idempotentParam = buildParam(joinPoint).setIdempotent(idempotent);
+        // 如果不满足幂等，handler方法会通过抛出异常来使下面的程序被中断
         handler(idempotentParam);
     }
 }

@@ -18,6 +18,7 @@ import org.springframework.web.context.request.ServletRequestAttributes;
 
 /**
  * 基于方法参数验证请求幂等性
+ * 基于分布式锁实现
  */
 @RequiredArgsConstructor
 public final class IdempotentParamExecuteHandler extends AbstractIdempotentExecuteHandler implements IdempotentParamService {
@@ -28,7 +29,7 @@ public final class IdempotentParamExecuteHandler extends AbstractIdempotentExecu
 
     @Override
     protected IdempotentParam buildParam(ProceedingJoinPoint joinPoint) {
-        String lockKey = String.format("idempotent:path:%s:currentUserId:%s:md5:%s", getServletPath(), getCurrentUserId(), calcArgsMD5(joinPoint));
+        String lockKey = String.format("sss:idempotent:path:%s:currentUserId:%s:md5:%s", getServletPath(), getCurrentUserId(), calcArgsMD5(joinPoint));
         return IdempotentParam.builder().lockKey(lockKey).joinPoint(joinPoint).build();
     }
 
@@ -52,6 +53,7 @@ public final class IdempotentParamExecuteHandler extends AbstractIdempotentExecu
     }
 
     /**
+     * 计算参数的MD5码
      * @return joinPoint md5
      */
     private String calcArgsMD5(ProceedingJoinPoint joinPoint) {
@@ -59,6 +61,10 @@ public final class IdempotentParamExecuteHandler extends AbstractIdempotentExecu
         return md5;
     }
 
+    /**
+     * 幂等逻辑判断，如果获取分布式锁失败，说明同样的请求和参数已经在执行，返回异常
+     * @param wrapper 幂等参数包装器
+     */
     @Override
     public void handler(IdempotentParam wrapper) {
         String lockKey = wrapper.getLockKey();
@@ -69,6 +75,9 @@ public final class IdempotentParamExecuteHandler extends AbstractIdempotentExecu
         IdempotentContext.put(LOCK, lock);
     }
 
+    /**
+     * 将分布式锁进行解锁
+     */
     @Override
     public void postProcessing() {
         RLock lock = null;

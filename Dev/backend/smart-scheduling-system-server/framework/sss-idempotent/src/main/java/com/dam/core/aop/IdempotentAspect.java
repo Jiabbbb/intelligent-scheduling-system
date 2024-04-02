@@ -25,12 +25,17 @@ public final class IdempotentAspect {
      */
     @Around("@annotation(com.dam.annotation.Idempotent)")
     public Object idempotentHandler(ProceedingJoinPoint joinPoint) throws Throwable {
+        // 获取注解信息
         Idempotent idempotent = getIdempotent(joinPoint);
+        // 根据注解来获取相应的处理器
         IdempotentExecuteHandler instance = IdempotentExecuteHandlerFactory.getInstance(idempotent.scene(), idempotent.type());
         Object resultObj;
         try {
+            // 当不满足幂等时，execute会报错，后面的代码不会再执行
             instance.execute(joinPoint, idempotent);
+            // 请求的具体方法执行
             resultObj = joinPoint.proceed();
+            // 处理器进行后处理，如解除分布式锁
             instance.postProcessing();
         } catch (RepeatConsumptionException ex) {
             /**

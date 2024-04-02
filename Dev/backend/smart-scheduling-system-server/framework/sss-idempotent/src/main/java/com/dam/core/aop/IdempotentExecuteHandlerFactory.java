@@ -2,8 +2,8 @@ package com.dam.core.aop;
 
 import com.dam.ApplicationContextHolder;
 import com.dam.core.param.IdempotentParamService;
-import com.dam.core.spel.IdempotentSpELByMQExecuteHandler;
-import com.dam.core.spel.IdempotentSpELByRestAPIExecuteHandler;
+import com.dam.core.spel.mq.IdempotentSpELByMQExecuteHandler;
+import com.dam.core.spel.restful.IdempotentSpELByRestAPIExecuteHandler;
 import com.dam.core.token.IdempotentTokenService;
 import com.dam.enums.IdempotentSceneEnum;
 import com.dam.enums.IdempotentTypeEnum;
@@ -17,7 +17,7 @@ import com.dam.enums.IdempotentTypeEnum;
 public final class IdempotentExecuteHandlerFactory {
 
     /**
-     * 获取幂等执行处理器
+     * 根据枚举参数获取对应的幂等执行处理器handler
      *
      * @param scene 指定幂等验证场景类型
      * @param type  指定幂等处理类型

@@ -25,14 +25,14 @@ public interface IdempotentExecuteHandler {
     void execute(ProceedingJoinPoint joinPoint, Idempotent idempotent);
 
     /**
-     * 异常流程处理
+     * 幂等异常流程处理
      */
     default void exceptionProcessing() {
 
     }
 
     /**
-     * 后置处理
+     * 执行目标方法成功的后置处理
      */
     default void postProcessing() {
 
