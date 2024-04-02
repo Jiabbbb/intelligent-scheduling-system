@@ -18,6 +18,7 @@
         <module>sss-base</module>
         <module>sss-security</module>
         <module>sss-threadPool</module>
+        <module>sss-idempotent</module>
     </modules>
 
     <properties>
