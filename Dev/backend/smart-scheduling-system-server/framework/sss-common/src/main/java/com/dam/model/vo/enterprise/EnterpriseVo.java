@@ -1,6 +1,8 @@
 package com.dam.model.vo.enterprise;
 
 import com.dam.model.entity.BaseEntity;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -23,9 +25,11 @@ public class EnterpriseVo extends BaseEntity implements Serializable {
     /**
      * 门店数量
      */
-    private Long storeNum;
+    @JsonSerialize(using = ToStringSerializer.class)
+private Long storeNum;
     /**
      * 用户人数
      */
-    private Long userNum;
+    @JsonSerialize(using = ToStringSerializer.class)
+private Long userNum;
 }

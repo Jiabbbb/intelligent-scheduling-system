@@ -1,5 +1,7 @@
 package com.dam.model.vo.shiftScheduling;
 
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -17,6 +19,7 @@ public class GanttStatisticsVo implements Serializable {
     /**
      * 班次总时长
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long totalShiftMinute;
     /**
      * 参与员工数量

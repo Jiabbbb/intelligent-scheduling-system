@@ -1,7 +1,11 @@
 package com.dam.model.vo.shiftScheduling;
 
-import com.baomidou.mybatisplus.annotation.*;
+import com.baomidou.mybatisplus.annotation.FieldFill;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableName;
 import com.dam.utils.StringUtils;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -47,6 +51,7 @@ public class GanttShiftVo implements Serializable {
     /**
      * 对应排班工作日的id
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long schedulingDateId;
     /**
      * 吃饭开始时间

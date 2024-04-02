@@ -1,5 +1,7 @@
 package com.dam.model.vo.enterprise;
 
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
@@ -14,6 +16,7 @@ public class AreaItemVo {
     /**
      * 存储id
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long value;
     private String label;
     private List<AreaItemVo> children;

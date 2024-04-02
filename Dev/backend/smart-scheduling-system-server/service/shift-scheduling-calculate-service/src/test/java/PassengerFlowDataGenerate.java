@@ -109,8 +109,10 @@ public class PassengerFlowDataGenerate {
 //        String fileName = "爱鞋分店";
         String fileName = "踏实鞋业";
 
-        String startDateStr = "2024-3-1";
-        String endDateStr = "2024-3-31";
+//        String startDateStr = "2024-3-1";
+//        String endDateStr = "2024-3-31";
+        String startDateStr = "2024-5-1";
+        String endDateStr = "2024-5-31";
 
 //        String filePath = "D:\\Projects\\damFile\\SmartSchedulingSystem\\smart-scheduling-system\\数据\\客流量数据\\" + fileName;
         String filePath = "file/data/客流量数据/" + fileName;

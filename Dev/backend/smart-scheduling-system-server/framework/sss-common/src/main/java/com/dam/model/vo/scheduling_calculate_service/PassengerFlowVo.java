@@ -1,11 +1,9 @@
 package com.dam.model.vo.scheduling_calculate_service;
 
-import com.dam.model.dto.scheduling_calculate.Time;
 import lombok.Data;
 import lombok.ToString;
 
 import java.io.Serializable;
-import java.util.Date;
 
 /**
  * 客流量
@@ -13,6 +11,8 @@ import java.util.Date;
 @Data
 @ToString
 public class PassengerFlowVo implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String date;
     private String startTime;
     private String endTime;

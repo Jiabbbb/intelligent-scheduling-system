@@ -32,7 +32,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.context.request.RequestAttributes;
 import org.springframework.web.context.request.RequestContextHolder;
-import org.springframework.web.context.request.ServletRequestAttributes;
 
 import java.math.BigDecimal;
 import java.text.ParseException;
@@ -74,11 +73,11 @@ public class ShiftSchedulingAlgorithmServiceImpl implements ShiftSchedulingAlgor
     public void caculate(SchedulingCalculateVo schedulingCalculateVo, Instance instance, Long storeId, String token, Boolean isSendMessage) throws SSSException {
         System.out.println("调用排班算法");
 
-        ///第一阶段算法设置
+        // 第一阶段算法设置
         AlgoEnum.PhaseOne phaseOne = getPhaseOneAlgorithm(schedulingCalculateVo);
-        ///第二阶段算法设置
+        // 第二阶段算法设置
         AlgoEnum.PhaseTwo phaseTwo = getPhaseTwoAlgorithm(schedulingCalculateVo);
-        ///第二阶段算法参数设置
+        // 第二阶段算法参数设置
         Map<String, Object> parameter = getPhaseTwoParameter(schedulingCalculateVo, phaseTwo);
 
         HashMap<String, Object> message = new HashMap<>();
@@ -111,17 +110,16 @@ public class ShiftSchedulingAlgorithmServiceImpl implements ShiftSchedulingAlgor
     }
 
     /**
-     * 判断vo是否有效
+     * 判断 排班计算的参数vo 是否有效
      *
      * @param schedulingCalculateVo
      * @return
      */
+    @Override
     public boolean judgeWhetherSchedulingCalculateVoEffective(SchedulingCalculateVo schedulingCalculateVo) throws SSSException {
         Long taskId = schedulingCalculateVo.getTaskId();
         Long schedulingRuleId = schedulingCalculateVo.getSchedulingRuleId();
         List<DateVo> dateVoList = schedulingCalculateVo.getDateVoList();
-        int duration = schedulingCalculateVo.getDuration();
-        int intervalC = schedulingCalculateVo.getIntervalC();
         String stepOneAlg = schedulingCalculateVo.getStepOneAlg();
         String stepTwoAlg = schedulingCalculateVo.getStepTwoAlg();
         String stepTwoAlgParam = schedulingCalculateVo.getStepTwoAlgParam();
@@ -777,34 +775,33 @@ public class ShiftSchedulingAlgorithmServiceImpl implements ShiftSchedulingAlgor
     /**
      * 构建计算实例
      *
-     * @param schedulingCalculateVo
+     * @param schedulingCalculateVo 计算参数
      * @return
      */
+    @Override
     public Instance buildInstance(SchedulingCalculateVo schedulingCalculateVo, Long storeId) throws SSSException {
-        ServletRequestAttributes attributes1 = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
-
         System.out.println("buildInstance-------------------------------------------------------------------------------------------");
         long start = System.currentTimeMillis();
 
-        ////声明变量
+        //// 声明变量
         Instance instance = new Instance();
         List<DateVo> dateVoList = schedulingCalculateVo.getDateVoList();
-        //一段需要多少分钟
+        // 一段需要多少分钟
         int duration = schedulingCalculateVo.getDuration();
 
-        ////设置简单变量
-        //多少分钟为一段
+        //// 设置简单变量
+        // 多少分钟为一段
         instance.setMinuteEachC(duration);
         instance.setIntervalC(schedulingCalculateVo.getIntervalC());
 
         // 1.获取之前的请求头数据
         RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
 
-        ////设置门店员工信息
+        //// 设置门店员工信息
         CompletableFuture<Void> searchEmployeeFuture = CompletableFuture.runAsync(() -> {
-            //2.每一个线程都共享之前的请求数据
+            // 2.每一个线程都共享之前的请求数据
             RequestContextHolder.setRequestAttributes(requestAttributes);
-            ///调用远程服务查询门店的员工
+            /// 调用远程服务查询门店的员工
             R userR = systemFeignService.listUserByStoreId(storeId);
 //            System.out.println("员工数据构建，调用远程服务查询门店的员工，userR：" + JSON.toJSONString(userR));
             if (userR.getCode() != ResultCodeEnum.SUCCESS.getCode().intValue()) {
@@ -814,9 +811,10 @@ public class ShiftSchedulingAlgorithmServiceImpl implements ShiftSchedulingAlgor
                     throw new RuntimeException(e);
                 }
             }
+            // 门店的员工数据
             List<UserInfoVo> userInfoVoList = userR.getData("userInfoVoList", new TypeReference<List<UserInfoVo>>() {
             });
-            //移除没有职位的员工
+            // 移除有问题的员工数据，如没有职位信息，或者没有排班长度偏好
             List<UserInfoVo> userInfoVoListWithoutPosition = new ArrayList<>();
             for (UserInfoVo userInfoVo : userInfoVoList) {
                 if (userInfoVo.getPositionId() == null ||
@@ -827,7 +825,7 @@ public class ShiftSchedulingAlgorithmServiceImpl implements ShiftSchedulingAlgor
                 }
             }
             userInfoVoList.removeAll(userInfoVoListWithoutPosition);
-            //转化为算法需要的用户数据
+            // 转化为算法需要的用户数据
             Employee[] employees = new Employee[userInfoVoList.size()];
             for (int i = 0; i < userInfoVoList.size(); i++) {
                 UserInfoVo userInfoVo = userInfoVoList.get(i);
@@ -838,9 +836,9 @@ public class ShiftSchedulingAlgorithmServiceImpl implements ShiftSchedulingAlgor
             System.out.println("员工数据构建完成----");
         }, executor);
 
-        ////调用远程服务查询规则
+        //// 调用远程服务查询门店的排班规则
         CompletableFuture<Void> searchRuleFuture = CompletableFuture.runAsync(() -> {
-            //2.每一个线程都共享之前的请求数据
+            // 2.每一个线程都共享之前的请求数据
             RequestContextHolder.setRequestAttributes(requestAttributes);
             R ruleR = enterpriseFeignService.getSchedulingRuleVoById(schedulingCalculateVo.getSchedulingRuleId());
 //            System.out.println("基础规则构建，调用远程服务查询规则，ruleR：" + JSON.toJSONString(ruleR));
@@ -851,32 +849,23 @@ public class ShiftSchedulingAlgorithmServiceImpl implements ShiftSchedulingAlgor
                     throw new RuntimeException(e);
                 }
             }
+            // 解析排班规则
             SchedulingRuleVo schedulingRuleVo = ruleR.getData("schedulingRuleVo", new TypeReference<SchedulingRuleVo>() {
             });
-            ///解析门店工作时间段
-            String storeWorkTimeFrame = schedulingRuleVo.getStoreWorkTimeFrame();
-            Time[] monArr = parseStoreWorkTimeFrame(storeWorkTimeFrame, "Mon");
-            Time[] tueArr = parseStoreWorkTimeFrame(storeWorkTimeFrame, "Tue");
-            Time[] wedArr = parseStoreWorkTimeFrame(storeWorkTimeFrame, "Wed");
-            Time[] thurArr = parseStoreWorkTimeFrame(storeWorkTimeFrame, "Thur");
-            Time[] friArr = parseStoreWorkTimeFrame(storeWorkTimeFrame, "Fri");
-            Time[] satArr = parseStoreWorkTimeFrame(storeWorkTimeFrame, "Sat");
-            Time[] sunArr = parseStoreWorkTimeFrame(storeWorkTimeFrame, "Sun");
-            List<Time[]> oneWeekTimeFrameList = new ArrayList<>();
-            Collections.addAll(oneWeekTimeFrameList, monArr, tueArr, wedArr, thurArr, friArr, satArr, sunArr);
-            ///员工每天最多工作多少段
+            // 解析门店工作时间段
+            List<Time[]> oneWeekTimeFrameList = getWeekTimeFrameList(schedulingRuleVo);
+            // 员工每天最多工作多少段
             instance.setMaxWorkCEachDay((schedulingRuleVo.getMostWorkHourInOneDay().intValue() * 60) / duration);
-            ///员工每周最多工作多少段
+            // 员工每周最多工作多少段
             instance.setMaxWorkCEachWeek((schedulingRuleVo.getMostWorkHourInOneWeek().intValue() * 60) / duration);
-            ///设置最小班次时间的时间段数
+            // 设置最小班次时间的时间段数
             instance.setMinC(schedulingRuleVo.getMinShiftMinute() / duration);
-            ///设置最大班次时间的时间段数
+            // 设置最大班次时间的时间段数
             instance.setMaxC(schedulingRuleVo.getMaxShiftMinute() / duration);
-            ///员工最长连续工作时间段数
+            // 员工最长连续工作时间段数
             instance.setMaxContinuousWorkC(schedulingRuleVo.getMaximumContinuousWorkTime().intValue() / duration);
             System.out.println("基础规则构建完成---");
-
-            ///设置每一天是星期几，每一天所被分成的时间段
+            // 设置每一天是星期几，每一天所被分成的时间段
             this.setWeekArrAndTimeFrameEachDay(instance, schedulingRuleVo, dateVoList, duration, oneWeekTimeFrameList);
         }, executor);
 
@@ -891,6 +880,26 @@ public class ShiftSchedulingAlgorithmServiceImpl implements ShiftSchedulingAlgor
 
     }
 
+    /**
+     * 解析门店一个星期中每天的工作时间
+     *
+     * @param schedulingRuleVo
+     * @return
+     */
+    private List<Time[]> getWeekTimeFrameList(SchedulingRuleVo schedulingRuleVo) {
+        String storeWorkTimeFrame = schedulingRuleVo.getStoreWorkTimeFrame();
+        Time[] monArr = parseStoreWorkTimeFrame(storeWorkTimeFrame, "Mon");
+        Time[] tueArr = parseStoreWorkTimeFrame(storeWorkTimeFrame, "Tue");
+        Time[] wedArr = parseStoreWorkTimeFrame(storeWorkTimeFrame, "Wed");
+        Time[] thurArr = parseStoreWorkTimeFrame(storeWorkTimeFrame, "Thur");
+        Time[] friArr = parseStoreWorkTimeFrame(storeWorkTimeFrame, "Fri");
+        Time[] satArr = parseStoreWorkTimeFrame(storeWorkTimeFrame, "Sat");
+        Time[] sunArr = parseStoreWorkTimeFrame(storeWorkTimeFrame, "Sun");
+        List<Time[]> oneWeekTimeFrameList = new ArrayList<>();
+        Collections.addAll(oneWeekTimeFrameList, monArr, tueArr, wedArr, thurArr, friArr, satArr, sunArr);
+        return oneWeekTimeFrameList;
+    }
+
 
     /**
      * 构建算法需要的员工数据
@@ -903,13 +912,13 @@ public class ShiftSchedulingAlgorithmServiceImpl implements ShiftSchedulingAlgor
         Employee employee = new Employee();
         employee.setId("id:" + userInfoVo.getId());
         employee.setPosition(userInfoVo.getPositionId() + "");
-        //每个星期工作日偏好设置
+        // 每个星期工作日偏好设置
         short[] workDayPreference = new short[7];
         for (int j = 0; j < workDayPreference.length; j++) {
             workDayPreference[j] = (userInfoVo.getWorkDayPreferenceList().contains(j + 1) ? (short) 1 : (short) 0);
         }
         employee.setWorkDayPreference(workDayPreference);
-        //工作时间段偏好设置 1:00~3.00|5.00~8.00|17.00~21.00
+        // 工作时间段偏好设置 1:00~3.00|5.00~8.00|17.00~21.00
         if (userInfoVo.getWorkTimePreference() != null) {
             String[] timeFrameStrArr = userInfoVo.getWorkTimePreference().split("\\|");
             TimeFrame[] workTimePreference = new TimeFrame[timeFrameStrArr.length];
@@ -932,11 +941,11 @@ public class ShiftSchedulingAlgorithmServiceImpl implements ShiftSchedulingAlgor
             }
             employee.setWorkTimePreference(workTimePreference);
         }
-        //一天工作时长偏好
+        // 一天工作时长偏好
         if (userInfoVo.getShiftLengthPreferenceOneDay() != null) {
             employee.setShiftTimePreference_maxWorkTimeEachDay(getSegmentNum(parseStrToTime(userInfoVo.getShiftLengthPreferenceOneDay()), duration));
         }
-        //一周工作时长偏好
+        // 一周工作时长偏好
         if (userInfoVo.getShiftLengthPreferenceOneWeek() != null) {
             employee.setShiftTimePreference_maxWorkTimeEachWeek(getSegmentNum(parseStrToTime(userInfoVo.getShiftLengthPreferenceOneWeek()), duration));
         }
@@ -963,18 +972,18 @@ public class ShiftSchedulingAlgorithmServiceImpl implements ShiftSchedulingAlgor
         List<TimeFrame[]> timeFramesEachDay;
         List<int[]> doubleShiftTimeFramesEachDay;
         HashSet<String>[] positionConstraintArr = new HashSet[3];
-        //存储每天、每个时间段所需要的客流量
+        // 存储每天、每个时间段所需要的客流量
         List<int[]> employeesRequiredArrEachDay;
 
-        ///获取开店规则和关店规则
-        //开店
+        /// 获取开店规则和关店规则
+        // 开店
         String openStoreRule = schedulingRuleVo.getOpenStoreRule();
         JSONObject openStoreJsonObject = JSON.parseObject(openStoreRule);
         double openStoreVariableParam = Double.parseDouble(openStoreJsonObject.get("variableParam").toString());
         int openStorePrepareMinute = (int) openStoreJsonObject.get("prepareMinute");
         JSONArray openStorePositionIdArr = JSON.parseArray(JSON.toJSONString(openStoreJsonObject.get("positionIdArr")));
 
-        //收尾
+        // 收尾
         String closeStoreRule = schedulingRuleVo.getCloseStoreRule();
         JSONObject closeStoreJsonObject = JSON.parseObject(closeStoreRule);
         double closeStoreVariableParam1 = Double.parseDouble(closeStoreJsonObject.get("variableParam1").toString());
@@ -982,26 +991,26 @@ public class ShiftSchedulingAlgorithmServiceImpl implements ShiftSchedulingAlgor
         int closeStoreCloseMinute = (int) closeStoreJsonObject.get("closeMinute");
         JSONArray closeStorePositionIdArr = JSON.parseArray(JSON.toJSONString(closeStoreJsonObject.get("positionIdArr")));
 
-        ///正常班规则
+        /// 正常班规则
         String normalRule = schedulingRuleVo.getNormalRule();
         JSONObject normalJsonObject = JSON.parseObject(normalRule);
         double normalVariableParam = Double.parseDouble(normalJsonObject.get("variableParam").toString());
         JSONArray normalPositionIdArr = JSON.parseArray(JSON.toJSONString(normalJsonObject.get("positionIdArr")));
 
-        ///无客流量规则
+        /// 无客流量规则
         String noPassengerRule = schedulingRuleVo.getNoPassengerRule();
         JSONObject noPassengerJsonObject = JSON.parseObject(noPassengerRule);
         int staffNum = Integer.parseInt(noPassengerJsonObject.get("staffNum").toString());
 //        JSONArray noPassengerPositionIdArr = JSON.parseArray(JSON.toJSONString(normalJsonObject.get("positionIdArr")));
 
-        ///设置午餐时间
+        /// 设置午餐时间
         String lunchTimeRule = schedulingRuleVo.getLunchTimeRule();
         JSONObject lunchJsonObject = JSON.parseObject(lunchTimeRule);
         Time[] lunchTimeArr = getTimes(JSON.parseArray(JSON.toJSONString(lunchJsonObject.get("timeFrame"))));
         List<int[]> lunchFrames = new ArrayList<>();
         instance.setLunchC((Integer) lunchJsonObject.get("needMinute") / duration);
 
-        ///设置晚餐时间
+        /// 设置晚餐时间
         String dinnerTimeRule = schedulingRuleVo.getDinnerTimeRule();
         JSONObject dinnerJsonObject = JSON.parseObject(dinnerTimeRule);
         Time[] dinnerTimeArr = getTimes(JSON.parseArray(JSON.toJSONString(dinnerJsonObject.get("timeFrame"))));
@@ -1009,7 +1018,7 @@ public class ShiftSchedulingAlgorithmServiceImpl implements ShiftSchedulingAlgor
 
         instance.setDinnerC((Integer) dinnerJsonObject.get("needMinute") / duration);
 
-        ///设置职位约束
+        /// 设置职位约束
         HashSet<String> set1 = new HashSet<>();
         for (int j = 0; j < openStorePositionIdArr.size(); j++) {
             set1.add(openStorePositionIdArr.get(j).toString());
@@ -1052,16 +1061,16 @@ public class ShiftSchedulingAlgorithmServiceImpl implements ShiftSchedulingAlgor
                     throw new RuntimeException(e);
                 }
 
-                ///设置星期几
+                /// 设置星期几
                 weekArr[i] = this.getWeek(date);
 
-                ///设置分段
-                //根据周几获取当天工作开始、结束时间(week-1才是索引)
+                /// 设置分段
+                // 根据周几获取当天工作开始、结束时间(week-1才是索引)
                 int week = weekArr[i];
                 Time[] times = oneWeekTimeFrameList.get(week - 1);
                 dateVo.setStartWorkTime(times[0].toFormatString());
                 dateVo.setEndWorkTime(times[1].toFormatString());
-                //计算当前的段数
+                // 计算当前的段数
 //                System.out.println("times[0]:" + times[0]);
 //                System.out.println("times[1]:" + times[1]);
                 int startMinute = getTotalMinuteNum(times[0]) - openStorePrepareMinute;
@@ -1069,7 +1078,7 @@ public class ShiftSchedulingAlgorithmServiceImpl implements ShiftSchedulingAlgor
                 int segmentNum = (endMinute - startMinute) / duration;
                 timeFrameArr = new String[segmentNum];
                 TimeFrame[] timeFramesArr = new TimeFrame[segmentNum];
-                //获取开始上班时间，从开店时间开始算
+                // 获取开始上班时间，从开店时间开始算
                 Time start = getTimeAfterAdd(times[0], -openStorePrepareMinute);
                 for (int j = 0; j < segmentNum; j++) {
                     Time end = getTimeAfterAdd(start, duration);
@@ -1087,7 +1096,7 @@ public class ShiftSchedulingAlgorithmServiceImpl implements ShiftSchedulingAlgor
                     timeFramesEachDay.add(null);
                 }
 
-                ///设置一天中两头班(清扫和收尾)的时间段索引数组 [清扫的结束时间段索引，收尾的开始时间段索引]
+                /// 设置一天中两头班(清扫和收尾)的时间段索引数组 [清扫的结束时间段索引，收尾的开始时间段索引]
                 int openStoreIndex = openStorePrepareMinute / duration - 1;
                 int closeStoreIndex = segmentNum - closeStoreCloseMinute / duration;
                 if (dateVo.getIsNeedWork() == true) {
@@ -1096,17 +1105,17 @@ public class ShiftSchedulingAlgorithmServiceImpl implements ShiftSchedulingAlgor
                     doubleShiftTimeFramesEachDay.add(null);
                 }
 
-                ///设置午餐时间、晚餐时间
+                /// 设置午餐时间、晚餐时间
                 lunchFrames.add(new int[]{this.getSegmentNum(new TimeFrame(times[0], lunchTimeArr[0]), duration), this.getSegmentNum(new TimeFrame(times[0], lunchTimeArr[1]), duration) - 1});
                 dinnerFrames.add(new int[]{this.getSegmentNum(new TimeFrame(times[0], dinnerTimeArr[0]), duration), this.getSegmentNum(new TimeFrame(times[0], dinnerTimeArr[1]), duration) - 1});
 
-                ///设置每个时间段所需要的人数
+                /// 设置每个时间段所需要的人数
                 int[] employeesRequiredArr = new int[segmentNum];
-                //设置正常班所需的人数
+                // 设置正常班所需的人数
                 for (int j = openStoreIndex + 1; j < closeStoreIndex; j++) {
                     int segmentStartMinute = j * duration + startMinute;
                     int segmentEndMinute = (j + 1) * duration + startMinute;
-                    //时间段乘以客流量的总和
+                    // 时间段乘以客流量的总和
                     double totalPassengerFlow = 0;
                     for (PassengerFlowVo passengerFlowVo : dateVo.getPassengerFlowVoList()) {
                         int passengerStartTime = getTotalMinuteNum(parseStrToTime(passengerFlowVo.getStartTime()));
@@ -1121,11 +1130,11 @@ public class ShiftSchedulingAlgorithmServiceImpl implements ShiftSchedulingAlgor
                         employeesRequiredArr[j] = (int) (Math.ceil(totalPassengerFlow / normalVariableParam) * (dateVo.getIsNeedWork() == true ? 1 : 0));
                     }
                 }
-                //设置开店所需人数
+                // 设置开店所需人数
                 for (int j = 0; j <= openStoreIndex; j++) {
                     employeesRequiredArr[j] = (int) (Math.ceil(schedulingRuleVo.getStoreSize().floatValue() / openStoreVariableParam) * (dateVo.getIsNeedWork() == true ? 1 : 0));
                 }
-                //设置关店所需人数
+                // 设置关店所需人数
                 for (int j = closeStoreIndex; j < segmentNum; j++) {
                     employeesRequiredArr[j] = (int) (Math.ceil(schedulingRuleVo.getStoreSize().floatValue() / closeStoreVariableParam1 + closeStoreVariableParam2) * (dateVo.getIsNeedWork() == true ? 1 : 0));
                 }
@@ -1134,7 +1143,6 @@ public class ShiftSchedulingAlgorithmServiceImpl implements ShiftSchedulingAlgor
                 } else {
                     employeesRequiredArrEachDay.add(null);
                 }
-
             }
             instance.setWeekArr(weekArr);
             instance.setTimeFramesEachDay(timeFramesEachDay);
@@ -1367,6 +1375,5 @@ public class ShiftSchedulingAlgorithmServiceImpl implements ShiftSchedulingAlgor
         int earliestTotalMinuteNum = getTotalMinuteNum(timeFrame.getEarliestTime());
         return (latestTotalMinuteNum - earliestTotalMinuteNum) / duration;
     }
-
 
 }

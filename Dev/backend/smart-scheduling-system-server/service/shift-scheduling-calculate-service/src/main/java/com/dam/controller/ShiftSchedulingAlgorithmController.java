@@ -10,7 +10,6 @@ import com.dam.dto.AlgoGroupDto;
 import com.dam.enums.WebSocketEnum;
 import com.dam.exception.SSSException;
 import com.dam.model.dto.scheduling_calculate.Instance;
-import com.dam.model.entity.FeignRequestScopeAttr;
 import com.dam.model.entity.shiftScheduling.SchedulingTaskEntity;
 import com.dam.model.enums.ResultCodeEnum;
 import com.dam.model.enums.log.BusinessTypeEnum;
@@ -25,13 +24,9 @@ import com.wskh.enums.AlgoEnum;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheEvict;
-import org.springframework.cache.annotation.Cacheable;
-import org.springframework.security.core.context.SecurityContext;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.context.request.RequestAttributes;
 import org.springframework.web.context.request.RequestContextHolder;
-import org.springframework.web.context.request.ServletRequestAttributes;
 
 import javax.servlet.http.HttpServletRequest;
 import java.util.ArrayList;
@@ -72,13 +67,13 @@ public class ShiftSchedulingAlgorithmController {
         Long storeId = Long.parseLong(JwtUtil.getStoreId(token));
         List<SchedulingCalculateVo> schedulingCalculateVoList = new ArrayList<>();
 
-        ////修改任务状态为计算状态，并获取
+        //// 修改任务状态为计算状态，并获取
         for (Long taskId : taskIdList) {
             SchedulingTaskEntity schedulingTaskEntity = schedulingTaskService.getById(taskId);
-            //修改任务状态
+            // 修改任务状态
             schedulingTaskEntity.setStatus(1);
             schedulingTaskService.updateById(schedulingTaskEntity);
-            //获取schedulingCalculateVo
+            // 获取schedulingCalculateVo
             SchedulingCalculateVo schedulingCalculateVo = new SchedulingCalculateVo();
             BeanUtils.copyProperties(schedulingTaskEntity, schedulingCalculateVo);
             schedulingCalculateVo.setDuration(schedulingTaskEntity.getDuration());
@@ -101,9 +96,8 @@ public class ShiftSchedulingAlgorithmController {
                 long start = System.currentTimeMillis();
 
                 //判断计算vo是否有效
-                boolean flag = false;
                 try {
-                    flag = algorithmService.judgeWhetherSchedulingCalculateVoEffective(schedulingCalculateVo);
+                    algorithmService.judgeWhetherSchedulingCalculateVoEffective(schedulingCalculateVo);
                     try {
                         algorithmService.caculate(schedulingCalculateVo, instance, storeId, token, true);
                     } catch (SSSException e) {
@@ -127,7 +121,6 @@ public class ShiftSchedulingAlgorithmController {
                     throw new RuntimeException(e);
                 }
             }, executor).whenComplete((res, e) -> {
-//                    throw new SSSException(ResultCodeEnum.FAIL.getCode(),e.getMessage());
             }).exceptionally(throwable -> {
                 throwable.printStackTrace();
                 try {
@@ -136,7 +129,6 @@ public class ShiftSchedulingAlgorithmController {
                     throw new RuntimeException(e);
                 }
             });
-
         }
 
         return R.ok();
@@ -165,8 +157,8 @@ public class ShiftSchedulingAlgorithmController {
             String phaseTwoName = split[1];
             AlgoEnum.PhaseOne phaseOne = AlgoEnumConstant.nameAndPhaseOneMap.get(phaseOneName);
             AlgoEnum.PhaseTwo phaseTwo = AlgoEnumConstant.nameAndPhaseTwoMap.get(phaseTwoName);
-            if (phaseOne==null||phaseTwo==null){
-             continue;
+            if (phaseOne == null || phaseTwo == null) {
+                continue;
             }
 
             String[] stepTwoAlgArr = new String[]{phaseTwo.getCategoryName(), phaseTwo.getName()};
@@ -182,14 +174,14 @@ public class ShiftSchedulingAlgorithmController {
 
         if (unCalculateAlgoGroupDtoList.size() > 0) {
             ///准备好计算数据
-            List<Instance> instanceList=new ArrayList<>();
-            List<SchedulingCalculateVo> schedulingCalculateVoList=new ArrayList<>();
-            algorithmService.multiAlgorithmInstancePrepare(unCalculateAlgoGroupDtoList,instanceList,schedulingCalculateVoList, taskId, storeId, token);
+            List<Instance> instanceList = new ArrayList<>();
+            List<SchedulingCalculateVo> schedulingCalculateVoList = new ArrayList<>();
+            algorithmService.multiAlgorithmInstancePrepare(unCalculateAlgoGroupDtoList, instanceList, schedulingCalculateVoList, taskId, storeId, token);
             CompletableFuture.runAsync(() -> {
                 //2.每一个线程都共享之前的请求数据
                 RequestContextHolder.setRequestAttributes(requestAttributes);
                 try {
-                    algorithmService.multiAlgorithmSolve(instanceList,schedulingCalculateVoList, taskId, storeId, token);
+                    algorithmService.multiAlgorithmSolve(instanceList, schedulingCalculateVoList, taskId, storeId, token);
                 } catch (SSSException e) {
                     throw new RuntimeException(e);
                 }

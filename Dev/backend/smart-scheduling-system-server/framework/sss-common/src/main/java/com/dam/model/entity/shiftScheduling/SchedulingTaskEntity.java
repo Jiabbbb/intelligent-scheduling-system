@@ -7,6 +7,9 @@ import java.math.BigDecimal;
 import java.util.Date;
 
 import com.dam.model.entity.BaseEntity;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -24,10 +27,8 @@ import lombok.NoArgsConstructor;
 public class SchedulingTaskEntity implements Serializable {
     private static final long serialVersionUID = 1L;
 
-    /**
-     * 设置主键自增
-     */
-    @TableId(value = "id", type = IdType.AUTO)
+    @TableId(value = "id", type = IdType.ASSIGN_ID)
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long id;
 
     @TableField(value = "create_time", fill = FieldFill.INSERT)
@@ -59,10 +60,12 @@ public class SchedulingTaskEntity implements Serializable {
     /**
      * 排班规则id
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long schedulingRuleId;
     /**
      * 门店id
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long storeId;
     /**
      * 以多少分钟为一段
@@ -107,6 +110,7 @@ public class SchedulingTaskEntity implements Serializable {
     /**
      * 父任务id 虚拟任务才有父id
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long parentId;
     /**
      * 是否发布任务 0：未发布 1：已经发布
@@ -117,7 +121,7 @@ public class SchedulingTaskEntity implements Serializable {
                                 Integer status, Long schedulingRuleId, Long storeId, Integer duration, Integer intervalc,
                                 String datevolist, BigDecimal calculateTime, String startDate, String endDate,
                                 String stepOneAlg, String stepTwoAlg, String stepTwoAlgParam, Integer type,
-                                Long parentId,Integer isPublish) {
+                                Long parentId, Integer isPublish) {
         this.id = id;
         this.createTime = createTime;
         this.updateTime = updateTime;
@@ -139,7 +143,7 @@ public class SchedulingTaskEntity implements Serializable {
         this.stepTwoAlgParam = stepTwoAlgParam;
         this.type = type;
         this.parentId = parentId;
-        this.isPublish=isPublish;
+        this.isPublish = isPublish;
     }
 
     @Override

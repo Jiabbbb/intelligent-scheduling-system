@@ -1,13 +1,10 @@
 package com.dam.model.entity.enterprise;
 
-import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
-
-import java.io.Serializable;
-import java.util.Date;
-
 import com.dam.model.entity.BaseEntity;
 import lombok.Data;
+
+import java.io.Serializable;
 
 /**
  * 企业表

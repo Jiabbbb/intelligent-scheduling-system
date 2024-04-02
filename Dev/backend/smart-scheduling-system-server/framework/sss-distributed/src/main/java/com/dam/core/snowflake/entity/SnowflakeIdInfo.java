@@ -17,6 +17,8 @@
 
 package com.dam.core.snowflake.entity;
 
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -34,6 +36,7 @@ public class SnowflakeIdInfo {
     /**
      * 时间戳
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long timestamp;
 
     /**

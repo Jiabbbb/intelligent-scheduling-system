@@ -1,6 +1,8 @@
 package com.dam.model.vo.shiftScheduling;
 
 import com.dam.model.vo.system.UserInfoVo;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -30,6 +32,7 @@ public class WeekViewShiftVo implements Serializable {
     /**
      * 班次时长
      */
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long shiftMinute;
     /**
      * 班次的员工信息

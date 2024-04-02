@@ -1,5 +1,7 @@
 package com.dam.model.vo.enterprise;
 
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.ser.std.ToStringSerializer;
 import lombok.Data;
 
 import java.math.BigDecimal;
@@ -10,7 +12,9 @@ import java.util.List;
  */
 @Data
 public class SchedulingRuleVo {
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long id;
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long storeId;
     /**
      * 工作场所面积
