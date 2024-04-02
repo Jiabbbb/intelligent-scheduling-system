@@ -38,6 +38,10 @@ public enum ResultCodeEnum {
 
     ////流量控制
     TOO_MANY_REQUEST(2000, "当前请求太多，请稍后再试"),
+
+    ////幂等性
+    IDEMPOTENT_TOKEN_NULL_ERROR(3000,"幂等Token为空"),
+    IDEMPOTENT_TOKEN_DELETE_ERROR(3001,"幂等Token已被使用或失效")
     ;
 
     private Integer code;
