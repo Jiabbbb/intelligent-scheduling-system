@@ -1,7 +1,5 @@
 package com.dam.config;
 
-//import com.dam.custom.CustomVerificationCodeFilter;
-
 import com.dam.configuration.IpFlowControlConfiguration;
 import com.dam.custom.CustomAccessDeniedHandler;
 import com.dam.custom.CustomMd5PasswordEncoder;
@@ -23,7 +21,6 @@ import org.springframework.security.config.annotation.web.configuration.WebSecur
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-
 
 @Configuration
 @EnableWebSecurity //@EnableWebSecurity是开启SpringSecurity的默认行为
