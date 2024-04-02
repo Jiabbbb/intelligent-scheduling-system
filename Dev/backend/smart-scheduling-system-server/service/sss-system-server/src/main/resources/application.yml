@@ -43,3 +43,7 @@ sss:
     enable: true
     time-window: 1
     max-access-count: 50
+  idempotent:
+    redis:
+      #  幂等key的过期时间
+      value_timeout: 30000
