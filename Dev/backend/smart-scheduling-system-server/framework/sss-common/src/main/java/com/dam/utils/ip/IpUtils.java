@@ -1,6 +1,5 @@
 package com.dam.utils.ip;
 
-
 import com.dam.utils.StringUtils;
 
 import javax.servlet.http.HttpServletRequest;

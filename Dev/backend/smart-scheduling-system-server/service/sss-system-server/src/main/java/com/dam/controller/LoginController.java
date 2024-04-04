@@ -305,8 +305,9 @@ public class LoginController {
     public R generateVerificationCode(HttpServletRequest request, HttpServletResponse response) {
         // 获取用户ip
         String ipAddr = IpUtils.getIpAddr(request);
+        // 调用IP限流方法对请求进行限流
         FlowLimitUtil.ipFlowLimit(ipAddr, response, redisTemplate, "1", 5L, "loginCode");
-        //将验证码存储到redis中
+        // 将验证码存储到redis中
         String uuid = UUID.randomUUID().toString().replace("-", "");
         String image = loginService.generateVerificationCode(uuid);
         return R.ok().addData("uuid", uuid).addData("image", image);
