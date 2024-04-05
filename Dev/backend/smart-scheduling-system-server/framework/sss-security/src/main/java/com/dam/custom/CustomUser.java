@@ -6,7 +6,6 @@ import org.springframework.security.core.userdetails.User;
 
 import java.util.Collection;
 
-
 /**
  * 自定义用户对象
  */

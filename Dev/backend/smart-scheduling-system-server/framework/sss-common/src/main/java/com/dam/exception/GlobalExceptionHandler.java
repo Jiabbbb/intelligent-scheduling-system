@@ -16,7 +16,11 @@ import java.util.Map;
 @Slf4j
 public class GlobalExceptionHandler {
 
-    // 指定出现什么异常执行这个方法
+    /**
+     * 指定出现什么异常执行这个方法
+     * @param e
+     * @return
+     */
     @ExceptionHandler(value = Exception.class)
     @ResponseBody //为了返回数据
     public R error(Exception e) {
@@ -24,7 +28,11 @@ public class GlobalExceptionHandler {
         return R.error(ResultCodeEnum.FAIL);
     }
 
-    // 特定异常
+    /**
+     * 特定异常
+     * @param e
+     * @return
+     */
     @ExceptionHandler(value = ArithmeticException.class)
     @ResponseBody //为了返回数据
     public R error(ArithmeticException e) {
@@ -32,7 +40,11 @@ public class GlobalExceptionHandler {
         return R.error(ResultCodeEnum.FAIL.getCode(), "执行了ArithmeticException异常处理..");
     }
 
-    // 自定义异常
+    /**
+     * 自定义异常
+     * @param e
+     * @return
+     */
     @ExceptionHandler(value = SSSException.class)
     @ResponseBody //为了返回数据
     public R error(SSSException e) {
@@ -42,7 +54,11 @@ public class GlobalExceptionHandler {
         return R.error(e.getCode(), e.getMessage());
     }
 
-    // 参数校验异常
+    /**
+     * 参数校验异常
+     * @param exception
+     * @return
+     */
     @ExceptionHandler(value = MethodArgumentNotValidException.class)
     @ResponseBody
     public R handleValidException(MethodArgumentNotValidException exception) {

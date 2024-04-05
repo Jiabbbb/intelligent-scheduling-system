@@ -10,7 +10,7 @@ import java.lang.annotation.*;
 /**
  * @author dam
  */
-@Target({ElementType.PARAMETER,ElementType.METHOD})//表示注解可以用在参数、方法上面
+@Target({ElementType.PARAMETER, ElementType.METHOD})//表示注解可以用在参数、方法上面
 @Retention(RetentionPolicy.RUNTIME)//作用范围：运行时
 @Documented
 public @interface OperationLog {

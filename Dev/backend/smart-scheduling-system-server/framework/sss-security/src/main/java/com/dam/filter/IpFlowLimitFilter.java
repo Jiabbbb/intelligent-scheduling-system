@@ -1,6 +1,6 @@
 package com.dam.filter;
 
-import com.dam.configuration.IpFlowControlConfiguration;
+import com.dam.config.IpFlowControlConfiguration;
 import com.dam.utils.FlowLimitUtil;
 import com.dam.utils.ip.IpUtils;
 import lombok.RequiredArgsConstructor;

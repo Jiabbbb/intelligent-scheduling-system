@@ -1,7 +1,7 @@
 package com.dam.utils;
 
 import com.alibaba.fastjson.JSON;
-import com.dam.configuration.IpFlowControlConfiguration;
+import com.dam.config.IpFlowControlConfiguration;
 import com.dam.constant.RedisConstant;
 import com.dam.model.enums.ResultCodeEnum;
 import com.dam.model.result.R;

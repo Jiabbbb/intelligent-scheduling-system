@@ -9,6 +9,9 @@ import java.util.Optional;
  * @create 2024/4/2 16:12
  */
 public class UserContext {
+    /**
+     * 定义一个私有的、静态的ThreadLocal变量，类型为UserInfoDTO，用于存储当前线程关联的用户信息
+     */
     private static final ThreadLocal<UserInfoDTO> USER_THREAD_LOCAL = new TransmittableThreadLocal<>();
 
     /**
@@ -27,7 +30,10 @@ public class UserContext {
      */
     public static String getUserId() {
         UserInfoDTO userInfoDTO = USER_THREAD_LOCAL.get();
-        return Optional.ofNullable(userInfoDTO).map(UserInfoDTO::getUserId).orElse(null);
+        // 使用Optional进行空值安全处理：如果userInfoDTO不为空，则提取其userId属性并返回；否则返回null
+        return Optional.ofNullable(userInfoDTO)
+                .map(UserInfoDTO::getUserId)
+                .orElse(null);
     }
 
     /**
@@ -37,13 +43,16 @@ public class UserContext {
      */
     public static String getUsername() {
         UserInfoDTO userInfoDTO = USER_THREAD_LOCAL.get();
-        return Optional.ofNullable(userInfoDTO).map(UserInfoDTO::getUserName).orElse(null);
+        return Optional.ofNullable(userInfoDTO)
+                .map(UserInfoDTO::getUserName)
+                .orElse(null);
     }
 
     /**
      * 清理用户上下文
      */
     public static void removeUser() {
+        // 从ThreadLocal变量中移除当前线程关联的用户信息，释放资源
         USER_THREAD_LOCAL.remove();
     }
 }

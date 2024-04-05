@@ -2,7 +2,7 @@ package com.dam.controller;
 
 import com.alibaba.fastjson.JSON;
 import com.dam.config.register.RegisterConfig;
-import com.dam.configuration.IpFlowControlConfiguration;
+import com.dam.config.IpFlowControlConfiguration;
 import com.dam.constant.RedisConstant;
 import com.dam.feign.ThirdPartyFeignService;
 import com.dam.model.dto.third_party.EmailDto;

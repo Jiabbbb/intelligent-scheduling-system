@@ -29,6 +29,7 @@ public class CustomMd5PasswordEncoder implements PasswordEncoder {
      */
     @Override
     public boolean matches(CharSequence rawPassword, String encodedPassword) {
+        System.out.println(">>>>> 调用 CustomMd5PasswordEncoder 的 matches");
         boolean equals = EncryptionUtil.isSaltMd5Match(rawPassword.toString(), encodedPassword);
         if (equals == true) {
             return true;
