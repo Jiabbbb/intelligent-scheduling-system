@@ -19,6 +19,8 @@ package com.dam.config;
 
 import com.dam.ApplicationContextHolder;
 import com.dam.core.snowflake.LocalRedisWorkIdChoose;
+import com.dam.core.snowflake.RandomWorkIdChoose;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
@@ -37,5 +39,14 @@ public class DistributedIdAutoConfiguration {
     @Bean
     public LocalRedisWorkIdChoose redisWorkIdChoose() {
         return new LocalRedisWorkIdChoose();
+    }
+
+    /**
+     * 随机数构建雪花 WorkId 选择器。如果项目未使用 Redis，使用该选择器
+     */
+    @Bean
+    @ConditionalOnMissingBean(LocalRedisWorkIdChoose.class)
+    public RandomWorkIdChoose randomWorkIdChoose() {
+        return new RandomWorkIdChoose();
     }
 }

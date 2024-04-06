@@ -33,7 +33,7 @@ public abstract class AbstractWorkIdChooseTemplate {
     /**
      * 是否使用 {@link SystemClock} 获取当前时间戳
      */
-    @Value("${framework.distributed.id.snowflake.is-use-system-clock:false}")
+    @Value("${sss.snowflake.is-use-system-clock:false}")
     private boolean isUseSystemClock;
 
     /**
@@ -47,10 +47,11 @@ public abstract class AbstractWorkIdChooseTemplate {
      * 选择 WorkId 并初始化雪花
      */
     public void chooseAndInit() {
-        // 模板方法模式: 通过抽象方法获取 WorkId 包装器创建雪花算法
+        // 模板方法模式: 通过调用抽象方法获取 WorkId 来创建雪花算法，抽象方法的具体实现交给子类
         WorkCenterInfo workCenterInfo = chooseWorkId();
         long workId = workCenterInfo.getWorkId();
         long dataCenterId = workCenterInfo.getDataCenterId();
+        // 生成机器标识之后，初始化工具类的雪花算法静态对象
         Snowflake snowflake = new Snowflake(workId, dataCenterId, isUseSystemClock);
         log.info("Snowflake type: {}, workId: {}, dataCenterId: {}", this.getClass().getSimpleName(), workId, dataCenterId);
         SnowflakeIdUtil.initSnowflake(snowflake);

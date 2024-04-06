@@ -42,7 +42,7 @@ public class LocalRedisWorkIdChoose extends AbstractWorkIdChooseTemplate impleme
     public LocalRedisWorkIdChoose() {
         System.out.println("执行 LocalRedisWorkIdChoose -----------------------");
         StringRedisTemplate bean = ApplicationContextHolder.getBean(StringRedisTemplate.class);
-        System.out.println("bean = " + bean);
+//        System.out.println("bean = " + bean);
         this.stringRedisTemplate = bean;
     }
 
