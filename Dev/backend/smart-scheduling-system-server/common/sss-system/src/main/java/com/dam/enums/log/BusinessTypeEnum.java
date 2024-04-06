@@ -1,4 +1,4 @@
-package com.dam.model.enums.log;
+package com.dam.enums.log;
 
 /**
  * 业务操作类型

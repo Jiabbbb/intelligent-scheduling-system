@@ -3,7 +3,7 @@ package com.dam.controller;
 import com.dam.annotation.OperationLog;
 import com.dam.dto.JobAndTriggerDto;
 import com.dam.model.enums.ResultCodeEnum;
-import com.dam.model.enums.log.BusinessTypeEnum;
+import com.dam.enums.log.BusinessTypeEnum;
 import com.dam.service.QuartzService;
 import com.github.pagehelper.PageInfo;
 import lombok.extern.slf4j.Slf4j;

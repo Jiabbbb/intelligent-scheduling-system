@@ -8,7 +8,7 @@ import java.util.Map;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.dam.annotation.OperationLog;
 import com.dam.model.entity.enterprise.FestivalEntity;
-import com.dam.model.enums.log.BusinessTypeEnum;
+import com.dam.enums.log.BusinessTypeEnum;
 import com.dam.model.result.R;
 import com.dam.utils.JwtUtil;
 import com.dam.utils.PageUtils;

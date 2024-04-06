@@ -19,7 +19,6 @@ import java.io.Serializable;
 @TableName("operation_log")
 public class OperationLogEntity extends BaseEntity implements Serializable {
     private static final long serialVersionUID = 1L;
-
     /**
      * 模块标题
      */
@@ -86,5 +85,4 @@ public class OperationLogEntity extends BaseEntity implements Serializable {
      * 错误消息
      */
     private String errorMsg;
-
 }

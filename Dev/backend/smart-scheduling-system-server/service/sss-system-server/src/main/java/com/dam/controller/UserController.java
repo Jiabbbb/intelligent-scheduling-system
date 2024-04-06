@@ -3,16 +3,11 @@ package com.dam.controller;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.TypeReference;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.dam.annotation.Idempotent;
-import com.dam.annotation.OperationLog;
-import com.dam.enums.IdempotentSceneEnum;
-import com.dam.enums.IdempotentTypeEnum;
 import com.dam.exception.SSSException;
 import com.dam.feign.ShiftSchedulingCalculateFeignService;
 import com.dam.model.entity.system.UserEntity;
 import com.dam.model.entity.system.UserRoleEntity;
 import com.dam.model.enums.ResultCodeEnum;
-import com.dam.model.enums.log.BusinessTypeEnum;
 import com.dam.model.result.R;
 import com.dam.model.vo.system.UserInfoVo;
 import com.dam.service.UserRoleService;
@@ -232,7 +227,6 @@ public class UserController {
      */
     @RequestMapping("/save")
     @PreAuthorize("hasAnyAuthority('bnt.user.add','bnt.storeUser.add')")
-    @OperationLog(title = UserController.title, businessType = BusinessTypeEnum.INSERT, detail = "新增用户")
     public R save(@RequestBody UserEntity user) {
         user.setPassword(EncryptionUtil.saltMd5Encrypt(user.getPassword()));
         user.setAvatar("https://smart-scheduling-system-13184.oss-cn-beijing.aliyuncs.com/2023-02-14/338fc2a2-62d4-4196-85f3-c479acf28ff4_头像.png");
@@ -250,7 +244,6 @@ public class UserController {
      */
     @RequestMapping("/directSave")
     @PreAuthorize("hasAnyAuthority('bnt.user.add','bnt.storeUser.add')")
-    @OperationLog(title = UserController.title, businessType = BusinessTypeEnum.INSERT, detail = "直接新增用户")
     public R directSave(@RequestBody UserEntity user) {
         userService.save(user);
         ///赋予用户角色
@@ -266,14 +259,6 @@ public class UserController {
      */
     @PostMapping("/update")
 //    @PreAuthorize("hasAnyAuthority('bnt.user.update','bnt.storeUser.update')")
-    @OperationLog(title = UserController.title, businessType = BusinessTypeEnum.UPDATE, detail = "修改用户")
-    @Idempotent(
-            uniqueKeyPrefix = "sss:idempotent:sss-system-server:lock_userInfo_update:",
-            key = "T(com.dam.context.UserContext).getUsername()",
-            message = "正在执行用户信息修改流程，请稍后...",
-            scene = IdempotentSceneEnum.RESTAPI,
-            type = IdempotentTypeEnum.SPEL
-    )
     public R update(@RequestBody UserEntity user) {
 //        System.out.println("save->user:" + user.toString());
         boolean b = userService.updateById(user);
@@ -312,7 +297,6 @@ public class UserController {
      */
     @RequestMapping("/delete/{useId}")
     @PreAuthorize("hasAnyAuthority('bnt.user.delete','bnt.storeUser.delete')")
-    @OperationLog(title = UserController.title, businessType = BusinessTypeEnum.DELETE, detail = "删除用户")
     public R delete(@PathVariable Long useId) {
         userService.removeById(useId);
 
@@ -325,7 +309,6 @@ public class UserController {
      */
     @PostMapping("/deleteBatch")
     @PreAuthorize("hasAnyAuthority('bnt.user.delete','bnt.storeUser.delete')")
-    @OperationLog(title = UserController.title, businessType = BusinessTypeEnum.DELETE, detail = "批量删除用户")
     public R deleteBatch(@RequestBody Long[] ids) {
         userService.removeByIds(Arrays.asList(ids));
 
@@ -341,7 +324,6 @@ public class UserController {
      */
     @GetMapping("updateStatus/{id}/{status}")
     @PreAuthorize("hasAnyAuthority('bnt.user.update','bnt.storeUser.update')")
-    @OperationLog(title = UserController.title, businessType = BusinessTypeEnum.UPDATE, detail = "修改用户状态")
     public R updateStatus(@PathVariable String id, @PathVariable Integer status) {
         userService.updateStatus(id, status);
         return R.ok();
@@ -426,7 +408,6 @@ public class UserController {
      * @return
      */
     @GetMapping("generateUserData")
-    @OperationLog(title = UserController.title, businessType = BusinessTypeEnum.INSERT, detail = "随机生成用户数据")
     public R generateUserData() {
         List<UserEntity> userEntityList = new UserDataGenerateUtil().generateUserData(2000);
         for (UserEntity userEntity : userEntityList) {

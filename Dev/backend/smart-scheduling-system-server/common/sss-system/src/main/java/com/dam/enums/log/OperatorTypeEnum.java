@@ -1,4 +1,4 @@
-package com.dam.model.enums.log;
+package com.dam.enums.log;
 
 public enum OperatorTypeEnum {
     /**

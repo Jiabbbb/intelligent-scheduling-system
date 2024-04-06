@@ -1,11 +1,9 @@
 package com.dam.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.dam.annotation.OperationLog;
 import com.dam.exception.SSSException;
 import com.dam.model.entity.system.RoleEntity;
 import com.dam.model.entity.system.UserEntity;
-import com.dam.model.enums.log.BusinessTypeEnum;
 import com.dam.model.enums.system.RoleCodeEnum;
 import com.dam.model.enums.system.UserCodeEnum;
 import com.dam.model.result.R;
@@ -83,7 +81,6 @@ public class RoleController {
      */
     @RequestMapping("/save")
     @PreAuthorize("hasAuthority('bnt.role.add')")
-    @OperationLog(title = RoleController.title, businessType = BusinessTypeEnum.INSERT, detail = "新增角色")
     public R save(@RequestBody RoleEntity role, HttpServletRequest httpRequest) {
         Long userId = Long.parseLong(JwtUtil.getUserId(httpRequest.getHeader("token")));
         String enterpriseId = JwtUtil.getEnterpriseId(httpRequest.getHeader("token"));
@@ -102,7 +99,6 @@ public class RoleController {
      */
     @RequestMapping("/update")
     @PreAuthorize("hasAuthority('bnt.role.update')")
-    @OperationLog(title = RoleController.title, businessType = BusinessTypeEnum.UPDATE, detail = "修改角色")
     public R update(@RequestBody RoleEntity role) {
         roleService.updateById(role);
 
@@ -114,7 +110,6 @@ public class RoleController {
      */
     @RequestMapping("/delete/{id}")
     @PreAuthorize("hasAuthority('bnt.role.delete')")
-    @OperationLog(title = RoleController.title, businessType = BusinessTypeEnum.DELETE, detail = "删除角色")
     public R delete(@PathVariable String id) {
         roleService.removeById(id);
         return R.ok();
@@ -125,7 +120,6 @@ public class RoleController {
      */
     @RequestMapping("/deleteBatch")
     @PreAuthorize("hasAuthority('bnt.role.delete')")
-    @OperationLog(title = RoleController.title, businessType = BusinessTypeEnum.DELETE, detail = "删除角色")
     public R deleteBatch(@RequestBody Long[] ids) {
         roleService.removeByIds(Arrays.asList(ids));
 
@@ -154,7 +148,6 @@ public class RoleController {
      */
     @PostMapping("/doAssign")
     @PreAuthorize("hasAuthority('bnt.role.assignAuth')")
-    @OperationLog(title = RoleController.title, businessType = BusinessTypeEnum.ASSGIN, detail = "根据用户分配角色")
     public R doAssign(@RequestBody AssginRoleVo assginRoleVo) {
         roleService.doAssign(assginRoleVo);
         return R.ok();

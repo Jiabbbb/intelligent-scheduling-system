@@ -1,12 +1,11 @@
 package com.dam.controller;
 
 import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.TypeReference;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.dam.annotation.OperationLog;
 import com.dam.model.entity.enterprise.MessageEntity;
-import com.dam.model.enums.log.BusinessTypeEnum;
+import com.dam.enums.log.BusinessTypeEnum;
 import com.dam.model.result.R;
 import com.dam.model.vo.enterprise.MessageItemVo;
 import com.dam.service.MessageService;
@@ -18,11 +17,9 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 /**
  * 发布信息

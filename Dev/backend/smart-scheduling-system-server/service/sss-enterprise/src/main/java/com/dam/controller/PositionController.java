@@ -12,16 +12,14 @@ import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.dam.annotation.OperationLog;
 import com.dam.exception.SSSException;
 import com.dam.feign.SystemFeignService;
-import com.dam.model.entity.enterprise.StoreEntity;
 import com.dam.model.entity.enterprise.UserPositionEntity;
 import com.dam.model.entity.system.UserEntity;
 import com.dam.model.enums.ResultCodeEnum;
-import com.dam.model.enums.log.BusinessTypeEnum;
+import com.dam.enums.log.BusinessTypeEnum;
 import com.dam.model.vo.enterprise.PositionVo;
 import com.dam.model.vo.system.UserInfoVo;
 import com.dam.service.UserPositionService;
 import com.dam.utils.JwtUtil;
-import org.apache.catalina.Store;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 

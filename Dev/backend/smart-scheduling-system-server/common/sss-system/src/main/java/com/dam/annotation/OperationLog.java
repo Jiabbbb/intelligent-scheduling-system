@@ -1,8 +1,7 @@
 package com.dam.annotation;
 
-
-import com.dam.model.enums.log.BusinessTypeEnum;
-import com.dam.model.enums.log.OperatorTypeEnum;
+import com.dam.enums.log.BusinessTypeEnum;
+import com.dam.enums.log.OperatorTypeEnum;
 
 import java.lang.annotation.*;
 
@@ -10,8 +9,11 @@ import java.lang.annotation.*;
 /**
  * @author dam
  */
-@Target({ElementType.PARAMETER, ElementType.METHOD})//表示注解可以用在参数、方法上面
-@Retention(RetentionPolicy.RUNTIME)//作用范围：运行时
+// 表示注解可以用在参数、方法上面
+@Target({ElementType.PARAMETER, ElementType.METHOD})
+// 设置注解的保留策略为 RUNTIME，这意味着该注解信息将在编译后的字节码中保留，并能在运行时通过反射获取
+@Retention(RetentionPolicy.RUNTIME)
+// 标记该注解将被包含在生成的 JavaDoc 文档中，便于开发者查阅和理解
 @Documented
 public @interface OperationLog {
 

@@ -2,10 +2,8 @@ package com.dam.controller;
 
 import com.alibaba.fastjson.JSON;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.dam.annotation.OperationLog;
 import com.dam.constant.RedisConstant;
 import com.dam.model.entity.system.MenuEntity;
-import com.dam.model.enums.log.BusinessTypeEnum;
 import com.dam.model.result.R;
 import com.dam.service.MenuService;
 import com.dam.service.UserService;
@@ -69,7 +67,6 @@ public class MenuController {
     /**
      * 保存
      */
-    @OperationLog(title = MenuController.title, businessType = BusinessTypeEnum.INSERT, detail = "新增菜单")
     @PreAuthorize("hasAuthority('bnt.sysMenu.add')")
     @RequestMapping("/save")
     public R save(@RequestBody MenuEntity menu) {
@@ -82,7 +79,6 @@ public class MenuController {
      * 修改
      */
     @RequestMapping("/update")
-    @OperationLog(title = MenuController.title, businessType = BusinessTypeEnum.UPDATE, detail = "更新菜单")
     @PreAuthorize("hasAuthority('bnt.sysMenu.update')")
     public R update(@RequestBody MenuEntity menu) {
         menuService.updateById(menu);
@@ -93,7 +89,6 @@ public class MenuController {
      * 删除
      */
     @RequestMapping("/delete/{id}")
-    @OperationLog(title = MenuController.title, businessType = BusinessTypeEnum.DELETE, detail = "删除菜单")
     @PreAuthorize("hasAuthority('bnt.sysMenu.delete')")
     public R delete(@PathVariable String id) {
         menuService.removeById(id);
@@ -104,7 +99,6 @@ public class MenuController {
      * 删除
      */
     @RequestMapping("/deleteBatch")
-    @OperationLog(title = MenuController.title, businessType = BusinessTypeEnum.DELETE, detail = "批量删除菜单")
     @PreAuthorize("hasAuthority('bnt.sysMenu.delete')")
     public R delete(@RequestBody Long[] ids) {
         menuService.removeByIds(Arrays.asList(ids));
@@ -155,7 +149,6 @@ public class MenuController {
      * @return
      */
     @PostMapping("/doAssign")
-    @OperationLog(title = MenuController.title, businessType = BusinessTypeEnum.ASSGIN, detail = "给角色分配菜单")
     @PreAuthorize("hasAuthority('bnt.sysMenu.doAssign')")
     public R doAssign(@RequestBody AssginMenuVo assginMenuVo) {
         menuService.doAssign(assginMenuVo);

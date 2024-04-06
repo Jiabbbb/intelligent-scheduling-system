@@ -1,30 +1,22 @@
 package com.dam.controller;
 
-import java.util.*;
-
 import com.alibaba.fastjson.TypeReference;
-import com.dam.annotation.OperationLog;
 import com.dam.feign.EnterpriseFeignService;
 import com.dam.model.entity.enterprise.EnterpriseEntity;
 import com.dam.model.entity.enterprise.StoreEntity;
 import com.dam.model.entity.system.OperationLogEntity;
 import com.dam.model.enums.ResultCodeEnum;
-import com.dam.model.enums.log.BusinessTypeEnum;
 import com.dam.model.result.R;
 import com.dam.model.vo.system.OperationLogVo;
+import com.dam.service.OperationLogService;
 import com.dam.utils.PageUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
-
-import com.dam.service.OperationLogService;
+import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
+import java.util.*;
 
 
 /**
@@ -51,7 +43,6 @@ public class OperationLogController {
     public R list(@RequestParam Map<String, Object> params, HttpServletRequest httpRequest) {
 
         String token = httpRequest.getHeader("token");
-
 
         ////查询数据
         PageUtils page = operationLogService.queryPage(params,token);
@@ -112,31 +103,30 @@ public class OperationLogController {
     /**
      * 保存
      */
-    @RequestMapping("/save")
-    @PreAuthorize("hasAuthority('bnt.operLog.add')")
-    public R save(@RequestBody OperationLogEntity operationLog) {
-        operationLogService.save(operationLog);
-
-        return R.ok();
-    }
+//    @RequestMapping("/save")
+//    @PreAuthorize("hasAuthority('bnt.operLog.add')")
+//    public R save(@RequestBody OperationLogEntity operationLog) {
+//        operationLogService.save(operationLog);
+//
+//        return R.ok();
+//    }
 
     /**
      * 修改
      */
-    @RequestMapping("/update")
-    @PreAuthorize("hasAuthority('bnt.operLog.update')")
-    public R update(@RequestBody OperationLogEntity operationLog) {
-        operationLogService.updateById(operationLog);
-
-        return R.ok();
-    }
+//    @RequestMapping("/update")
+//    @PreAuthorize("hasAuthority('bnt.operLog.update')")
+//    public R update(@RequestBody OperationLogEntity operationLog) {
+//        operationLogService.updateById(operationLog);
+//
+//        return R.ok();
+//    }
 
     /**
      * 删除
      */
     @RequestMapping("/deleteBatch")
     @PreAuthorize("hasAuthority('bnt.operLog.delete')")
-    @OperationLog(title = OperationLogController.title, businessType = BusinessTypeEnum.DELETE, detail = "删除操作日志")
     public R delete(@RequestBody Long[] ids) {
         operationLogService.removeByIds(Arrays.asList(ids));
         return R.ok();

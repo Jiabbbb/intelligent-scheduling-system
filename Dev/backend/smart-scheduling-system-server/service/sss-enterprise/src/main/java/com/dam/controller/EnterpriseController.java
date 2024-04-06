@@ -11,7 +11,7 @@ import com.dam.feign.SystemFeignService;
 import com.dam.model.entity.enterprise.EnterpriseEntity;
 import com.dam.model.entity.system.UserEntity;
 import com.dam.model.enums.ResultCodeEnum;
-import com.dam.model.enums.log.BusinessTypeEnum;
+import com.dam.enums.log.BusinessTypeEnum;
 import com.dam.model.enums.system.UserCodeEnum;
 import com.dam.model.result.R;
 import com.dam.model.vo.enterprise.EnterpriseVo;
