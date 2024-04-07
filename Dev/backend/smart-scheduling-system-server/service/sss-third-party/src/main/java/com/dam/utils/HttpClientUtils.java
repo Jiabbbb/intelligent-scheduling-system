@@ -1,4 +1,4 @@
-package com.dam.config.wechatLogin;
+package com.dam.utils;
 
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
