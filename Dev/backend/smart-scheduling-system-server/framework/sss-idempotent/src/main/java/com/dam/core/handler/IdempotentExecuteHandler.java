@@ -1,6 +1,7 @@
-package com.dam.core.aop;
+package com.dam.core.handler;
 
 import com.dam.annotation.Idempotent;
+import com.dam.core.aop.IdempotentParam;
 import org.aspectj.lang.ProceedingJoinPoint;
 
 /**
@@ -8,6 +9,8 @@ import org.aspectj.lang.ProceedingJoinPoint;
  *
  */
 public interface IdempotentExecuteHandler {
+
+    IdempotentParam buildParam(ProceedingJoinPoint joinPoint);
 
     /**
      * 幂等处理逻辑
@@ -22,7 +25,12 @@ public interface IdempotentExecuteHandler {
      * @param joinPoint  AOP 方法处理
      * @param idempotent 幂等注解
      */
-    void execute(ProceedingJoinPoint joinPoint, Idempotent idempotent);
+    default void execute(ProceedingJoinPoint joinPoint, Idempotent idempotent){
+        // 模板方法模式：构建幂等参数包装器
+        IdempotentParam idempotentParam = buildParam(joinPoint).setIdempotent(idempotent);
+        // 如果不满足幂等，handler方法会通过抛出异常来使下面的程序被中断
+        handler(idempotentParam);
+    };
 
     /**
      * 幂等异常流程处理

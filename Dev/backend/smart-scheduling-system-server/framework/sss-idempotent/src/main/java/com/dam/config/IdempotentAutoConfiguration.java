@@ -1,13 +1,14 @@
 package com.dam.config;
 
 import com.dam.core.aop.IdempotentAspect;
-import com.dam.core.param.IdempotentParamExecuteHandler;
-import com.dam.core.param.IdempotentParamService;
-import com.dam.core.spel.IdempotentSpELService;
-import com.dam.core.spel.mq.IdempotentSpELByMQExecuteHandler;
-import com.dam.core.spel.restful.IdempotentSpELByRestAPIExecuteHandler;
-import com.dam.core.token.IdempotentTokenExecuteHandler;
-import com.dam.core.token.IdempotentTokenService;
+import com.dam.core.handler.param.IdempotentParamExecuteHandler;
+import com.dam.core.handler.param.IdempotentParamService;
+import com.dam.core.handler.spel.IdempotentSpELService;
+import com.dam.core.handler.spel.mq.IdempotentSpELByMQExecuteHandler;
+import com.dam.core.handler.spel.restful.IdempotentSpELByRestAPIExecuteHandler;
+import com.dam.core.handler.token.IdempotentTokenExecuteHandler;
+import com.dam.core.handler.token.IdempotentTokenService;
+import com.dam.properties.IdempotentTokenProperties;
 import org.redisson.api.RedissonClient;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -17,9 +18,8 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 
 /**
  * 幂等自动装配
- *
  */
-@EnableConfigurationProperties(IdempotentProperties.class)
+@EnableConfigurationProperties(IdempotentTokenProperties.class)
 @Configuration
 public class IdempotentAutoConfiguration {
 
@@ -46,17 +46,17 @@ public class IdempotentAutoConfiguration {
     @Bean
     @ConditionalOnMissingBean
     public IdempotentTokenService idempotentTokenExecuteHandler(StringRedisTemplate distributedCache,
-                                                                IdempotentProperties idempotentProperties) {
-        return new IdempotentTokenExecuteHandler(distributedCache, idempotentProperties);
+                                                                IdempotentTokenProperties idempotentTokenProperties) {
+        return new IdempotentTokenExecuteHandler(distributedCache, idempotentTokenProperties);
     }
 
     /**
      * 申请幂等 Token 控制器，基于 RestAPI 场景
      */
- /*   @Bean
-    public IdempotentTokenController idempotentTokenController(IdempotentTokenService idempotentTokenService) {
-        return new IdempotentTokenController(idempotentTokenService);
-    }*/
+//    @Bean
+//    public IdempotentTokenController idempotentTokenController(IdempotentTokenService idempotentTokenService) {
+//        return new IdempotentTokenController(idempotentTokenService);
+//    }
 
     /**
      * SpEL 方式幂等实现，基于 RestAPI 场景

@@ -3,6 +3,8 @@ package com.dam.core.aop;
 import com.dam.annotation.Idempotent;
 import com.dam.core.IdempotentContext;
 import com.dam.core.exception.RepeatConsumptionException;
+import com.dam.core.handler.IdempotentExecuteHandler;
+import com.dam.core.handler.IdempotentExecuteHandlerFactory;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
@@ -12,13 +14,12 @@ import java.lang.reflect.Method;
 
 /**
  * 幂等注解 AOP 拦截器
- *
  */
 @Aspect
 public final class IdempotentAspect {
 
     /**
-     * 增强方法标记 {@link Idempotent} 注解逻辑
+     * 使用Around来对Idempotent注解标记的方法进行环绕增强
      * @param joinPoint 使用 @Around ，自定义的切入点
      * @return
      * @throws Throwable
@@ -29,6 +30,7 @@ public final class IdempotentAspect {
         Idempotent idempotent = getIdempotent(joinPoint);
         // 根据注解来获取相应的处理器
         IdempotentExecuteHandler instance = IdempotentExecuteHandlerFactory.getInstance(idempotent.scene(), idempotent.type());
+        // 存储实际方法的执行结果
         Object resultObj;
         try {
             // 当不满足幂等时，execute会报错，后面的代码不会再执行
@@ -40,8 +42,8 @@ public final class IdempotentAspect {
         } catch (RepeatConsumptionException ex) {
             /**
              * 触发幂等逻辑时可能有两种情况：
-             *    * 1. 消息还在处理，但是不确定是否执行成功，那么需要返回错误，方便 RocketMQ 再次通过重试队列投递
-             *    * 2. 消息处理成功了，该消息直接返回成功即可
+             *  1. 消息还在处理，但是不确定是否执行成功，那么需要返回错误，方便 RocketMQ 再次通过重试队列投递
+             *  2. 消息处理成功了，该消息直接返回成功即可
              */
             if (!ex.getError()) {
                 return null;
@@ -57,9 +59,19 @@ public final class IdempotentAspect {
         return resultObj;
     }
 
+    /**
+     * 从给定的ProceedingJoinPoint中获取目标方法上的Idempotent注解实例
+     *
+     * @param joinPoint 切点对象，包含方法签名等信息
+     * @return 目标方法上的Idempotent注解实例
+     * @throws NoSuchMethodException 如果找不到对应方法时抛出此异常
+     */
     public static Idempotent getIdempotent(ProceedingJoinPoint joinPoint) throws NoSuchMethodException {
+        // 获取方法签名对象，包含方法名、参数类型等信息
         MethodSignature methodSignature = (MethodSignature) joinPoint.getSignature();
+        // 通过反射获取目标类（切面所拦截的对象）上与当前方法签名匹配的Method对象
         Method targetMethod = joinPoint.getTarget().getClass().getDeclaredMethod(methodSignature.getName(), methodSignature.getMethod().getParameterTypes());
+        // 从Method对象上获取Idempotent注解实例
         return targetMethod.getAnnotation(Idempotent.class);
     }
 }

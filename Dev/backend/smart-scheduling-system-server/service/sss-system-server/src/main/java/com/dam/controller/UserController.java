@@ -3,6 +3,9 @@ package com.dam.controller;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.TypeReference;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.dam.annotation.Idempotent;
+import com.dam.enums.IdempotentSceneEnum;
+import com.dam.enums.IdempotentTypeEnum;
 import com.dam.exception.SSSException;
 import com.dam.feign.ShiftSchedulingCalculateFeignService;
 import com.dam.model.entity.system.UserEntity;
@@ -258,7 +261,19 @@ public class UserController {
      * 修改
      */
     @PostMapping("/update")
-//    @PreAuthorize("hasAnyAuthority('bnt.user.update','bnt.storeUser.update')")
+    @PreAuthorize("hasAnyAuthority('bnt.user.update','bnt.storeUser.update')")
+//    @Idempotent(
+//            uniqueKeyPrefix = "sss-system-server:lock_userInfo_update:",
+//            key = "T(com.dam.context.UserContext).getUsername()",
+//            message = "正在执行用户信息修改流程，请稍后...",
+//            scene = IdempotentSceneEnum.RESTAPI,
+//            type = IdempotentTypeEnum.SPEL
+//    )
+    @Idempotent(
+            message = "正在执行用户信息修改流程，请稍后...",
+            scene = IdempotentSceneEnum.RESTAPI,
+            type = IdempotentTypeEnum.PARAM
+    )
     public R update(@RequestBody UserEntity user) {
 //        System.out.println("save->user:" + user.toString());
         boolean b = userService.updateById(user);

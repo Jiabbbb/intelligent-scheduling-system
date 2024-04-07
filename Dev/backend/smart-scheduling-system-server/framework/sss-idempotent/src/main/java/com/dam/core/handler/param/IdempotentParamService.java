@@ -1,7 +1,6 @@
-package com.dam.core.param;
+package com.dam.core.handler.param;
 
-
-import com.dam.core.aop.IdempotentExecuteHandler;
+import com.dam.core.handler.IdempotentExecuteHandler;
 
 /**
  * 参数方式幂等实现接口

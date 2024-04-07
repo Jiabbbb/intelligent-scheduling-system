@@ -7,7 +7,6 @@ import java.lang.annotation.*;
 
 /**
  * 幂等注解
- *
  */
 @Target({ElementType.TYPE, ElementType.METHOD})
 @Retention(RetentionPolicy.RUNTIME)

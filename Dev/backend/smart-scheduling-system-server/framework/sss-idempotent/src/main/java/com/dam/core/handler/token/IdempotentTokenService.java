@@ -1,6 +1,6 @@
-package com.dam.core.token;
+package com.dam.core.handler.token;
 
-import com.dam.core.aop.IdempotentExecuteHandler;
+import com.dam.core.handler.IdempotentExecuteHandler;
 
 /**
  * Token 实现幂等接口

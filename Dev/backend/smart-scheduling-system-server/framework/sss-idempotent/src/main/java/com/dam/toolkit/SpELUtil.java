@@ -1,7 +1,6 @@
 package com.dam.toolkit;
 
-import cn.hutool.crypto.digest.DigestUtil;
-import com.alibaba.fastjson.JSON;
+import cn.hutool.core.util.ArrayUtil;
 import com.google.common.collect.Lists;
 import org.springframework.core.DefaultParameterNameDiscoverer;
 import org.springframework.expression.Expression;
@@ -19,18 +18,25 @@ import java.util.Optional;
 public class SpELUtil {
 
     /**
-     * 校验并返回实际使用的 spEL 表达式
+     * 校验并返回实际使用的 SpEL 表达式
      *
-     * @param spEl spEL 表达式
-     * @return 实际使用的 spEL 表达式
+     * @param spEl       SpEL 表达式字符串
+     * @param method     目标方法对象
+     * @param contextObj 目标方法的参数数组
+     * @return 如果传入的 SpEL 表达式包含特定符号（如 "#" 或 "T("），则解析并返回其实际值；否则直接返回传入的 SpEL 表达式字符串
      */
     public static Object parseKey(String spEl, Method method, Object[] contextObj) {
+        // 定义一个列表，存储 SpEL 表达式可能包含的特殊标志符
         ArrayList<String> spELFlag = Lists.newArrayList("#", "T(");
+        // 查找传入 SpEL 表达式是否包含这些特殊标志符中的任意一个
         Optional<String> optional = spELFlag.stream().filter(spEl::contains).findFirst();
+        // 如果找到，则需要解析 SpEL 表达式
         if (optional.isPresent()) {
+            // 调用 parse 方法解析 SpEL 表达式，并返回解析后的值
             Object parse = parse(spEl, method, contextObj);
             return parse;
         }
+        // 如果未找到特殊标志符，直接返回传入的 SpEL 表达式字符串
         return spEl;
     }
 
@@ -48,14 +54,15 @@ public class SpELUtil {
         String[] params = discoverer.getParameterNames(method);
 //        System.out.println("contextObj:" + JSON.toJSONString(contextObj));
         StandardEvaluationContext context = new StandardEvaluationContext();
-       /* if (ArrayUtil.isNotEmpty(params)) {
+        if (ArrayUtil.isNotEmpty(params)) {
             for (int len = 0; len < params.length; len++) {
                 context.setVariable(params[len], contextObj[len]);
             }
-        }*/
-        String md5Hex = DigestUtil.md5Hex(JSON.toJSONString(contextObj));
+        }
+        Object value = exp.getValue(context);
+        return value;
+//        String md5Hex = DigestUtil.md5Hex(JSON.toJSONString(contextObj));
 //        System.out.println("md5Hex:" + md5Hex);
-        return md5Hex;
-//        return exp.getValue(context);
+//        return md5Hex;
     }
 }

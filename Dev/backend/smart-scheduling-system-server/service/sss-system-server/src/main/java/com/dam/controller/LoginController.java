@@ -32,7 +32,7 @@ import java.util.concurrent.TimeUnit;
 @RestController
 @RequestMapping("/system/login")
 @RequiredArgsConstructor
-public class LoginController {
+public class  LoginController {
     private final UserService userService;
     private final StringRedisTemplate redisTemplate;
     private final RegisterConfig registerConfig;
