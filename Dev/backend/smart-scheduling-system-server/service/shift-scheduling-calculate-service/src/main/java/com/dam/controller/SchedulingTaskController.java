@@ -71,7 +71,7 @@ public class SchedulingTaskController {
             Integer year = Integer.parseInt(params.get("year").toString());
             Integer month = Integer.parseInt(params.get("month").toString());
             Date[] startAndEndDateOfMonth = DateUtil.getStartAndEndDateOfMonth(year, month);
-            wrapper.ge("create_time",startAndEndDateOfMonth[0]).le("create_time",startAndEndDateOfMonth[1]);
+            wrapper.ge("create_time", startAndEndDateOfMonth[0]).le("create_time", startAndEndDateOfMonth[1]);
         }
         //按照开始时间升序排序
         wrapper.orderByAsc("start_date");
@@ -124,6 +124,7 @@ public class SchedulingTaskController {
         schedulingTask.setStoreId(storeId);
 
         //默认复制门店的排班规则
+        System.out.println("enterpriseFeignService:" + enterpriseFeignService);
         R r = enterpriseFeignService.copySchedulingRule(storeId);
         if (r.getCode() == ResultCodeEnum.SUCCESS.getCode().intValue()) {
             Long ruleId = r.getData("ruleId", new TypeReference<Long>() {

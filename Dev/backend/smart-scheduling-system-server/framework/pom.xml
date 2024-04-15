@@ -19,6 +19,7 @@
         <module>sss-security</module>
         <module>sss-threadPool</module>
         <module>sss-idempotent</module>
+        <module>sss-feign</module>
     </modules>
 
     <properties>
