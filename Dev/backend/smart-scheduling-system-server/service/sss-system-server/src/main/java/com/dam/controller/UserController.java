@@ -278,11 +278,11 @@ public class UserController {
 //        System.out.println("save->user:" + user.toString());
         boolean b = userService.updateById(user);
 //        System.out.println("更新是否成功：" + b);
-        try {
-            Thread.sleep(10000L);
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
+//        try {
+//            Thread.sleep(10000L);
+//        } catch (InterruptedException e) {
+//            throw new RuntimeException(e);
+//        }
         return R.ok();
     }
 

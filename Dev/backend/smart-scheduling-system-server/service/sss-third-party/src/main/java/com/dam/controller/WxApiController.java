@@ -28,7 +28,7 @@ import java.util.UUID;
 @CrossOrigin
 //@RestController//创建对象，交给Spring管理，做数据返回，因为要重定向，不需要返回数据，这个注解不可以用
 @Controller//只是请求地址，不需要返回数据
-@RequestMapping("/api/ucenter/wx")
+@RequestMapping("/thirdParty/wx")
 public class WxApiController {
 
     @Autowired

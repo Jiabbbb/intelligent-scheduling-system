@@ -132,8 +132,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
                 "/thirdParty/oss/policy",
                 "/thirdParty/mail/send",
-                "/api/ucenter/wx/**",
-                "/thirdParty/mail/send"
+                "/thirdParty/wx/**"
         );
     }
 }
