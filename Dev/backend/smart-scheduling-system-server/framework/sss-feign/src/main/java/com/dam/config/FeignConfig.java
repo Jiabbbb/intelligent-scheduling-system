@@ -17,8 +17,10 @@ public class FeignConfig implements RequestInterceptor {
     @Override
     public void apply(RequestTemplate requestTemplate) {
         ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
-        HttpServletRequest request = attributes.getRequest();
-        requestTemplate.header("token", request.getHeader("token"));
+        if (attributes != null) {
+            HttpServletRequest request = attributes.getRequest();
+            requestTemplate.header("token", request.getHeader("token"));
+        }
     }
 
 }
