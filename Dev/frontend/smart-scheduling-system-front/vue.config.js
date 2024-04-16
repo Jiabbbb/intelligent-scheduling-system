@@ -14,7 +14,8 @@ const name = defaultSettings.title// page title
 // For example, Mac: sudo npm run
 // You can change the port by the following methods:
 // port = 9528 npm run dev OR npm run dev --port = 9528
-const port = process.env.FRONT_END_PORT
+const port = process.env.VUE_APP_FRONT_END_PORT
+// const port = 6090
 
 // All configuration item explanations can be find in https://cli.vuejs.org/config/
 module.exports = {

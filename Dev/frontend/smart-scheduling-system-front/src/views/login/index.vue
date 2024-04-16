@@ -205,7 +205,7 @@
 import xiaoBaiLoginStyle from '@/styles/xiaoBaiLogin/style.css'
 
 //引入js方法
-import { usernameCheck, sendMailCode, regist, generateVerificationCode, enterpriseRegister } from '@/api/login/user'
+import {usernameCheck, sendMailCode, regist, generateVerificationCode, enterpriseRegister} from '@/api/login/user'
 import enterpriseApi from '@/api/enterprise/enterprise'
 import ossApi from '@/api/thirdParty/oss'
 import uuidApi from '@/utils/uuid'
@@ -241,11 +241,11 @@ export default {
       },
       loginRules: {
         username: [
-          { required: true, message: '请输入用户名', trigger: 'blur' }
+          {required: true, message: '请输入用户名', trigger: 'blur'}
         ],
         password: [
-          { required: true, message: '请输入密码', trigger: 'blur' },
-          { min: 1, message: '密码长度最少为6位', trigger: 'blur' }
+          {required: true, message: '请输入密码', trigger: 'blur'},
+          {min: 1, message: '密码长度最少为6位', trigger: 'blur'}
         ]
       },
       ///验证码
@@ -317,7 +317,7 @@ export default {
 
     this.freshVerificationCode()
 
-    console.log("ossPath:"+this.ossPath)
+    console.log("ossPath:" + this.ossPath)
   },
 
   computed: {
@@ -340,12 +340,12 @@ export default {
       ]
     },
     showFileList: {
-      get: function() {
+      get: function () {
         return (
           this.value !== null && this.value !== '' && this.value !== undefined
         )
       },
-      set: function(newValue) {
+      set: function (newValue) {
       }
     }
   },
@@ -354,11 +354,11 @@ export default {
     /**
      * 开启星球的动画事件
      */
-    document.querySelector('.people').addEventListener('animationend', function() {
+    document.querySelector('.people').addEventListener('animationend', function () {
       this.classList.remove('p-animtion')
       this.classList.add('p-other-animtion')
     })
-    document.querySelector('.sphere').addEventListener('animationend', function() {
+    document.querySelector('.sphere').addEventListener('animationend', function () {
       this.classList.remove('s-animtion')
       this.classList.add('s-other-animtion')
     })
@@ -389,8 +389,9 @@ export default {
     },
     //跳转到微信登录页面
     toWxLogin() {
+      // console.log(process.env.VUE_APP_BASE_API + '/api/ucenter/wx/login')
       //跳转到登录扫描页面
-      location.href = 'http://localhost:8160/api/ucenter/wx/login'
+      location.href = process.env.VUE_APP_BASE_API + '/thirdParty/wx/login'
     },
     showPassword() {
       this.passwordType === ''
@@ -399,8 +400,8 @@ export default {
     },
     wxLogin(token) {
       this.$store
-        .dispatch('user/weixinLogin', token)
-      this.$router.push({ path: this.redirect || '/' })
+        .dispatch('/user/weixinLogin', token)
+      this.$router.push({path: this.redirect || '/'})
       //进入首页的时候刷新一下首页，不然样式会残留(相当于f5)
       location.reload(true)
     },

@@ -153,7 +153,7 @@
 import messageApi from '@/api/enterprise/message'
 import AddOrUpdate from './message-add-or-update'
 import TinymceEditor from '@/views/editor/tinymceEditor'
-import systemScheduledNoticeApi from '@/api/system/systemScheduledNotice'
+import systemScheduledNoticeApi from '@/api/enterprise/systemScheduledNotice'
 
 export default {
   data() {
