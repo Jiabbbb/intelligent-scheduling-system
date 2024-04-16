@@ -19,6 +19,6 @@ public interface SystemScheduledNoticeService extends IService<SystemScheduledNo
 
     public void addJob(SystemScheduledNoticeEntity systemScheduledNotice, Long storeId);
 
-    void deleteJob(SystemScheduledNoticeEntity systemScheduledNotice, Long storeId);
+    public void deleteJob(SystemScheduledNoticeEntity systemScheduledNotice, Long storeId);
 }
 

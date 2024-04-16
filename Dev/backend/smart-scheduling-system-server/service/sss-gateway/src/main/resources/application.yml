@@ -4,6 +4,6 @@ spring:
   profiles:
     # 启动项目所使用的环境
     #    active: prod
-    #    active: dev
-    active: aggregation
+    active: dev
+#    active: aggregation
 

@@ -1,15 +1,9 @@
 package com.dam.service.impl;
 
-
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.dam.custom.quartz.DamJob;
 import com.dam.dao.JobDetailMapper;
 import com.dam.dto.JobAndTriggerDto;
-import com.dam.model.entity.enterprise.UserPositionEntity;
 import com.dam.service.QuartzService;
-import com.dam.utils.PageUtils;
-import com.dam.utils.Query;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import lombok.extern.slf4j.Slf4j;
@@ -21,22 +15,27 @@ import java.util.List;
 import java.util.Map;
 
 @Slf4j
-//@Service("quartzServiceImpl")//定义实现类的Bean名称
 @Service
 public class QuartzServiceImpl implements QuartzService {
 
+    /**
+     * 该类负责与数据库交互，管理作业详情。
+     */
     @Autowired
     private JobDetailMapper jobDetailMapper;
 
+    /**
+     * Quartz Scheduler实例，负责调度、执行和管理作业与触发器。
+     */
     @Autowired
     private Scheduler scheduler;
 
     /**
      * 分页查询定时任务
      *
-     * @param pageNum
-     * @param pageSize
-     * @return
+     * @param pageNum  当前页码
+     * @param pageSize 每页记录数
+     * @return 包含分页信息的JobAndTriggerDto列表
      */
     @Override
     public PageInfo<JobAndTriggerDto> getJobAndTriggerDetails(Integer pageNum, Integer pageSize) {
@@ -46,38 +45,34 @@ public class QuartzServiceImpl implements QuartzService {
         return pageInfo;
     }
 
-
     /**
      * 新增定时任务
      */
     @Override
-    public void addJob(Map<String,Object> paramMap) {
+    public void addJob(Map<String, Object> paramMap) {
         try {
-            System.out.println("添加定时任务参数："+paramMap);
+            System.out.println("添加定时任务参数：" + paramMap);
 
-            //任务名称
+            // 任务名称
             String jName = paramMap.get("jName").toString();
-            //任务组
+            // 任务组
             String jGroup = paramMap.get("jGroup").toString();
-            //触发器名称
+            // 触发器名称
             String tName = paramMap.get("tName").toString();
-            //触发器组
+            // 触发器组
             String tGroup = paramMap.get("tGroup").toString();
+            // cron表达式
             String cron = paramMap.get("cron").toString();
-            //删除原本的定时任务
-            this.deleteJob(jName,jGroup);
-            // 构建JobDetail
+
+            // 删除同组同名的定时任务
+            this.deleteJob(jName, jGroup);
+            // 构建JobDetail对象，指定任务类为DamJob，并设置其身份（名称、组）
             JobDetail jobDetail = JobBuilder.newJob(DamJob.class)
                     .withIdentity(jName, jGroup)
                     .build();
-            //给Job传参
-//            jobDetail.getJobDataMap().put("jName", jName);
-//            jobDetail.getJobDataMap().put("jGroup", jGroup);
-//            jobDetail.getJobDataMap().put("tName", tName);
-//            jobDetail.getJobDataMap().put("tGroup", tGroup);
-            //paramMap参数保存
+            // 将传入参数存入JobDataMap中，以便在任务执行时使用
             for (Map.Entry<String, Object> entry : paramMap.entrySet()) {
-                jobDetail.getJobDataMap().put(entry.getKey(),entry.getValue().toString());
+                jobDetail.getJobDataMap().put(entry.getKey(), entry.getValue().toString());
             }
             // 按新的cronExpression表达式构建一个新的trigger
             CronTrigger trigger = TriggerBuilder.newTrigger()
@@ -87,6 +82,7 @@ public class QuartzServiceImpl implements QuartzService {
                     .build();
             // 启动调度器
             scheduler.start();
+            // 将JobDetail与Trigger关联，并提交至调度器
             scheduler.scheduleJob(jobDetail, trigger);
             log.info("添加定时任务成功");
         } catch (Exception e) {
@@ -94,32 +90,65 @@ public class QuartzServiceImpl implements QuartzService {
         }
     }
 
+    /**
+     * 根据任务名、任务组 暂停任务
+     *
+     * @param jName
+     * @param jGroup
+     * @throws SchedulerException
+     */
     @Override
     public void pauseJob(String jName, String jGroup) throws SchedulerException {
         scheduler.pauseJob(JobKey.jobKey(jName, jGroup));
     }
 
+    /**
+     * 根据任务名、任务组 恢复指定任务
+     *
+     * @param jName 任务名称
+     * @param jGroup 任务组名
+     * @throws SchedulerException 调度器操作异常
+     */
     @Override
     public void resumeJob(String jName, String jGroup) throws SchedulerException {
         scheduler.resumeJob(JobKey.jobKey(jName, jGroup));
     }
 
+    /**
+     * 重新调度指定任务，更改其cron表达式
+     *
+     * @param jName 任务名称
+     * @param jGroup 任务组名
+     * @param cron 新的cron表达式
+     * @throws SchedulerException 调度器操作异常
+     */
     @Override
     public void rescheduleJob(String jName, String jGroup, String cron) throws SchedulerException {
         TriggerKey triggerKey = TriggerKey.triggerKey(jName, jGroup);
-        // 表达式调度构建器
+        // 使用新的cron表达式，创建新的CronScheduleBuilder
         CronScheduleBuilder scheduleBuilder = CronScheduleBuilder.cronSchedule(cron);
+        // 获取原有的CronTrigger
         CronTrigger trigger = (CronTrigger) scheduler.getTrigger(triggerKey);
         // 按新的cronExpression表达式重新构建trigger
         trigger = trigger.getTriggerBuilder().withIdentity(triggerKey).withSchedule(scheduleBuilder).build();
-        // 按新的trigger重新设置job执行，重启触发器
+        // 使用新的CronTrigger重新设置任务执行计划，并重启触发器
         scheduler.rescheduleJob(triggerKey, trigger);
     }
 
+    /**
+     * 删除指定任务及其关联触发器
+     *
+     * @param jName 任务名称
+     * @param jGroup 任务组名
+     * @throws SchedulerException 调度器操作异常
+     */
     @Override
     public void deleteJob(String jName, String jGroup) throws SchedulerException {
+        // 先暂停触发器
         scheduler.pauseTrigger(TriggerKey.triggerKey(jName, jGroup));
+        // 移除触发器的调度计划
         scheduler.unscheduleJob(TriggerKey.triggerKey(jName, jGroup));
+        // 删除任务本身
         scheduler.deleteJob(JobKey.jobKey(jName, jGroup));
     }
 }

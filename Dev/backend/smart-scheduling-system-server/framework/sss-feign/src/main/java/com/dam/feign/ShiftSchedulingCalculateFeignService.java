@@ -54,7 +54,6 @@ public interface ShiftSchedulingCalculateFeignService {
      * @return
      */
     @PostMapping("/scheduling/shiftuser/listStaffWorkDtoByWorkDate")
-//    @Cacheable(value = {RedisConstant.MODULE_SHIFT_SCHEDULING_CALCULATE_SHIFT}, key = "#root.targetClass+'-'+#root.method.name+'-'+#root.args[0]", sync = true)
     public R listStaffWorkDtoByWorkDate(@RequestBody Map<String, Object> paramMap);
 
     @PostMapping("/scheduling/schedulingdate/judgeOneDateIsRest")

@@ -47,13 +47,13 @@
             <artifactId>httpcore</artifactId>
             <version>${httpcore.version}</version>
         </dependency>
-        <!--        mybatis_plus-->
+        <!--mybatis_plus-->
         <dependency>
             <groupId>com.baomidou</groupId>
             <artifactId>mybatis-plus-boot-starter</artifactId>
-            <!--            <version>3.2.0</version>-->
+            <!--    <version>3.2.0</version>-->
         </dependency>
-        <!--        人人开源的包-->
+        <!--人人开源的包-->
         <dependency>
             <groupId>commons-lang</groupId>
             <artifactId>commons-lang</artifactId>
@@ -70,8 +70,8 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
-            <!--            打包时不会打进去-->
-            <!--            <scope>provided</scope>-->
+            <!--    打包时不会打进去-->
+            <!--    <scope>provided</scope>-->
         </dependency>
         <dependency>
             <groupId>org.apache.poi</groupId>
@@ -83,25 +83,25 @@
             <artifactId>poi</artifactId>
             <version>${poi.version}</version>
         </dependency>
-        <!--        cron表达式生成器-->
+        <!--cron表达式生成器-->
         <dependency>
             <groupId>com.cronutils</groupId>
             <artifactId>cron-utils</artifactId>
             <version>${cronUtils.version}</version>
         </dependency>
-        <!--        rabbitMQ-->
+        <!--rabbitMQ-->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-amqp</artifactId>
         </dependency>
-        <!--        热部署-->
+        <!--热部署-->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-devtools</artifactId>
             <optional>true</optional>
             <scope>runtime</scope>
         </dependency>
-        <!--        service测试-->
+        <!--service测试-->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
@@ -116,7 +116,7 @@
         <dependency>
             <groupId>com.github.oshi</groupId>
             <artifactId>oshi-core</artifactId>
-            <!--            <version>${oshi.version}</version>-->
+            <!--    <version>${oshi.version}</version>-->
             <version>6.0.0</version>
         </dependency>
         <!-- NoClassDefFoundError: com/sun/jna/platform/win32/VersionHelpers-->
@@ -145,11 +145,11 @@
             <artifactId>spring-cloud-starter-alibaba-sentinel</artifactId>
         </dependency>
         <!--链路追踪可视化工具-->
-<!--        <dependency>-->
-<!--            <groupId>org.springframework.cloud</groupId>-->
-<!--            <artifactId>spring-cloud-starter-sleuth</artifactId>-->
-<!--        </dependency>-->
-        <!--        zipkin里面包含了sleuth，不需要引入sleuth了-->
+<!--<dependency>-->
+<!--    <groupId>org.springframework.cloud</groupId>-->
+<!--    <artifactId>spring-cloud-starter-sleuth</artifactId>-->
+<!--</dependency>-->
+        <!--zipkin里面包含了sleuth，不需要引入sleuth了-->
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-zipkin</artifactId>

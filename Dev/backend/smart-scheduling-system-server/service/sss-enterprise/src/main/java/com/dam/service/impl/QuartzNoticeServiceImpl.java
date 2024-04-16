@@ -4,7 +4,6 @@ import com.alibaba.fastjson.TypeReference;
 import com.dam.constant.RabbitMqConstant;
 import com.dam.feign.ShiftSchedulingCalculateFeignService;
 import com.dam.feign.SystemFeignService;
-import com.dam.feign.ThirdPartyFeignService;
 import com.dam.model.dto.scheduling_calculate_service.StaffWorkDto;
 import com.dam.model.dto.third_party.EmailDto;
 import com.dam.model.entity.enterprise.EnterpriseEntity;
@@ -40,8 +39,6 @@ public class QuartzNoticeServiceImpl implements QuartzNoticeService {
     @Autowired
     private UserMessageService userMessageService;
     @Autowired
-    private ThirdPartyFeignService thirdPartyFeignService;
-    @Autowired
     private SystemFeignService systemFeignService;
     @Autowired
     private StoreService storeService;
@@ -59,8 +56,8 @@ public class QuartzNoticeServiceImpl implements QuartzNoticeService {
     @Override
     public void sendWorkNotice(Long storeId, Integer workNoticeType) {
         log.info("发送工作通知");
-        ////查询出明天有工作的员工id
-        //当天日期
+        //// 组装要查询的日期信息
+        // 今天日期
         LocalDate today = LocalDate.now();
         LocalDate secondDay = today.plusDays(1);
         // 将LocalDate转换为Date
@@ -70,18 +67,18 @@ public class QuartzNoticeServiceImpl implements QuartzNoticeService {
         paramMap.put("storeId", storeId);
 //        System.out.println("paramMap:"+paramMap);
 
-        ////先判断那天是否需要上班
+        //// 先判断那天是否需要上班
         R r1 = shiftSchedulingCalculateFeignService.judgeOneDateIsRest(paramMap);
         Boolean isRest = r1.getData("isRest", new TypeReference<Boolean>() {
         });
         System.out.println("sendWorkNotice,isRest:" + isRest);
         System.out.println("sendWorkNotice,workNoticeType:" + workNoticeType);
         if (isRest == false) {
-            ///查询出企业和门店信息
+            /// 查询出企业和门店信息
             StoreEntity store = storeService.getById(storeId);
             EnterpriseEntity enterprise = enterpriseService.getById(store.getEnterpriseId());
 
-            ///查询出需要上班的员工及其上班时间
+            /// 查询出需要上班的员工及其上班时间
             R r2 = shiftSchedulingCalculateFeignService.listStaffWorkDtoByWorkDate(paramMap);
             List<StaffWorkDto> staffWorkDtoList = r2.getData("staffWorkDtoList", new TypeReference<List<StaffWorkDto>>() {
             });
@@ -155,9 +152,9 @@ public class QuartzNoticeServiceImpl implements QuartzNoticeService {
                 for (SchedulingShiftEntity shift : staffWorkDtoList.get(i).getShiftEntityList()) {
                     String str = "";
                     if (shift.getMealType() == 0) {
-                        str = "安排午餐";
-                    } else if (shift.getMealType() == 0) {
-                        str = "安排晚餐";
+                        str = "（安排午餐）";
+                    } else if (shift.getMealType() == 1) {
+                        str = "（安排晚餐）";
                     }
                     stringBuilder.append("<p>上班时间：" + sdf.format(shift.getStartDate()) + "至" + sdf.format(shift.getEndDate()) + str + "</p>\n");
                 }
@@ -166,14 +163,14 @@ public class QuartzNoticeServiceImpl implements QuartzNoticeService {
             }
 //            System.out.println("userIdList:" + userIdList.toString());
 
-            ///系统发送消息
+            /// 系统发送消息
             if (workNoticeType == 0 || workNoticeType == 2) {
                 System.out.println("sendWorkNotice，系统发送消息");
 
-                //存储用户和消息的绑定关系
+                // 存储用户和消息的绑定关系
                 List<UserMessageEntity> userMessageEntityList = new ArrayList<>();
                 for (int i = 0; i < staffWorkDtoList.size(); i++) {
-                    //存储消息
+                    // 存储消息
                     MessageEntity messageEntity = new MessageEntity();
                     messageEntity.setType(2);
                     messageEntity.setSubject(subject);
@@ -192,7 +189,7 @@ public class QuartzNoticeServiceImpl implements QuartzNoticeService {
                 userMessageService.saveBatch(userMessageEntityList);
             }
 
-            ///发送邮件
+            /// 发送邮件
             if (workNoticeType == 1 || workNoticeType == 2) {
                 System.out.println("sendWorkNotice，发送邮件");
                 R r3 = systemFeignService.getUserIdAndMailMapByUserIdList(userIdList);
