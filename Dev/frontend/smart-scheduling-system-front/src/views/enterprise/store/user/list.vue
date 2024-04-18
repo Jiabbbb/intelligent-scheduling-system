@@ -276,7 +276,7 @@ export default {
 
     /**
      * 查询出企业的所有门店
-     * @param {} row 
+     * @param {} row
      */
     showAssignStore(row) {
       this.dialogStoreVisible = true
@@ -402,7 +402,7 @@ export default {
     },
     /**
      * 批量删除
-     * @param {*} id 
+     * @param {*} id
      */
     removeBatch() {
       this.$confirm("此操作将永久删除该批用户, 是否继续?", "提示", {
@@ -481,7 +481,6 @@ export default {
       this.userTitle = "添加用户"
       this.sysUser = {};
       this.dialogVisible = true;
-      this.listEnterprise();
     },
     // 重置查询表单
     resetData() {
@@ -516,7 +515,7 @@ export default {
     },
     /**
      * 选择的数据发送改变执行
-     * @param {*} val 
+     * @param {*} val
      */
     handleSelectionChange(val) {
       this.multipleSelection = val;

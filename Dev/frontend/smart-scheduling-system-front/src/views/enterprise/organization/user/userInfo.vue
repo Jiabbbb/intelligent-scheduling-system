@@ -1,30 +1,32 @@
 <template>
   <el-form ref="form" :model="user" :rules="rules" label-width="80px">
     <el-form-item label="用户昵称" prop="nickname">
-      <el-input v-model="user.nickname" maxlength="30" />
+      <el-input v-model="user.nickname" maxlength="30"/>
     </el-form-item>
     <el-form-item label="用户姓名" prop="name">
-      <el-input v-model="user.name" maxlength="30" />
+      <el-input v-model="user.name" maxlength="30"/>
     </el-form-item>
     <el-form-item label="手机号码" prop="phone">
-      <el-input v-model="user.phone" maxlength="11" />
+      <el-input v-model="user.phone" maxlength="11"/>
     </el-form-item>
     <el-form-item label="QQ" prop="qq">
-      <el-input v-model="user.qq" maxlength="10" />
+      <el-input v-model="user.qq" maxlength="10"/>
     </el-form-item>
     <el-form-item label="邮箱" prop="mail">
-      <el-input v-model="user.mail" maxlength="50" />
+      <el-input v-model="user.mail" maxlength="50"/>
     </el-form-item>
     <el-form-item label="年龄" prop="age">
-      <el-input v-model="user.age" maxlength="3" />
+      <el-input v-model="user.age" maxlength="3"/>
     </el-form-item>
     <el-form-item label="微信" prop="openid">
 
       <div style="display: flex;border: 1.5px solid #DCDFE6;border-radius:3px;">
-        <el-avatar shape="medium" :size="50" :src="user.wechatAvatar" style="margin: 5px;border-radius:3px;" v-if="user.openid != null"></el-avatar>
-        <div style="margin-top: 10px;margin-left: 5px;width: :100%;" v-if="user.openid != null">{{ user.wechatName }}
+        <el-avatar shape="medium" :size="50" :src="user.wechatAvatar" style="margin: 5px;border-radius:3px;"
+                   v-if="user.openid != null&&user.openid != ''"></el-avatar>
+        <div style="margin-top: 10px;margin-left: 5px;width :100%;" v-if="user.openid != null&&user.openid != ''">
+          {{ user.wechatName }}
         </div>
-        <el-button type="text" @click="bindWechat()" v-if="user.openid == null">绑定微信</el-button>
+        <el-button type="text" @click="bindWechat()" v-if="user.openid == null||user.openid == ''">绑定微信</el-button>
       </div>
 
     </el-form-item>
@@ -41,7 +43,7 @@
 
 <script>
 import userApi from '@/api/system/user'
-import { getToken } from '@/utils/auth';
+import {getToken} from '@/utils/auth';
 
 export default {
   props: {
@@ -106,7 +108,7 @@ export default {
 
     ////绑定微信
     bindWechat() {
-      let path = 'http://localhost:8160/api/ucenter/wx/login?token=' + getToken()
+      let path = 'http://localhost:8160/thirdParty/wx/login?token=' + getToken()
       //跳转到登录扫描页面
       location.href = path;
     },

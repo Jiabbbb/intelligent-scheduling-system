@@ -212,6 +212,7 @@ import uuidApi from '@/utils/uuid'
 
 //组件
 import verificationCode from './verificationCode.vue'
+import store from "@/store";
 
 export default {
   name: 'SmartSchedulingSystemIndex',
@@ -308,16 +309,17 @@ export default {
 
   created() {
     // 获取路径token里面的值
-    this.token = this.$route.query.token
+    this.token = this.$route.query.token;
+    console.log("是否存在token：" + this.token);
     if (this.token) {//有值才判断
-      this.wxLogin(this.token)
+      this.wxLogin(this.token);
     } else if (this.$route.query.message) {
-      this.$message.error('该微信还未绑定智能排班系统的账号，请通过账号密码登录')
+      this.$message.error('该微信还未绑定智能排班系统的账号，请通过账号密码登录');
     }
 
     this.freshVerificationCode()
 
-    console.log("ossPath:" + this.ossPath)
+    // console.log("ossPath:" + this.ossPath)
   },
 
   computed: {
@@ -399,11 +401,13 @@ export default {
         : (this.passwordType = '')
     },
     wxLogin(token) {
+      console.log("存储token");
       this.$store
-        .dispatch('/user/weixinLogin', token)
-      this.$router.push({path: this.redirect || '/'})
+        .dispatch('user/weiXinLogin', token);
+      console.log("存储token完成");
+      this.$router.push({path: this.redirect || '/'});
       //进入首页的时候刷新一下首页，不然样式会残留(相当于f5)
-      location.reload(true)
+      location.reload(true);
     },
     handleLogin() {
       this.$refs.loginForm.validate((valid) => {

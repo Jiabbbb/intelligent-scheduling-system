@@ -117,9 +117,9 @@ public class WxApiController {
                 JSONObject wxUserInfoObject = JSON.parseObject(wxUserInfoJson);
                 String nickname = wxUserInfoObject.get("nickname").toString();
                 String headimgurl = wxUserInfoObject.get("headimgurl").toString().replace("\\", "");
-                System.out.println("nickname:" + nickname);
-                System.out.println("headimgurl:" + headimgurl);
-                System.out.println("token:" + token);
+//                System.out.println("nickname:" + nickname);
+//                System.out.println("headimgurl:" + headimgurl);
+//                System.out.println("token:" + token);
                 R r = systemFeignService.getUserEntityByToken(token);
                 if (r.getCode() == ResultCodeEnum.SUCCESS.getCode().intValue()) {
                     System.out.println("r:" + r);
@@ -159,7 +159,8 @@ public class WxApiController {
                     R r1 = systemFeignService.storeAuthoritiesToRedis(paramMap);
                     if (r1.getCode() == ResultCodeEnum.SUCCESS.getCode().intValue()) {
                         //返回首页面，通过路径传递token字符串
-                        return "redirect:http://localhost:6090/#/login?token=" + token;
+                        System.out.println("http://localhost:6090/?#/login?token=" + token);
+                        return "redirect:http://localhost:6090/?#/login?token=" + token;
                     } else {
                         throw new SSSException(ResultCodeEnum.Feign_ERROR.getCode(), "调用远程服务存储权限到redis中失败");
                     }
