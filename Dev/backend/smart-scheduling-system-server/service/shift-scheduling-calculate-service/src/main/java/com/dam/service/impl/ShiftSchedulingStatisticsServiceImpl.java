@@ -4,19 +4,18 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.TypeReference;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.dam.constant.RedisConstant;
-import com.dam.exception.SSSException;
-import com.dam.feign.SystemFeignService;
-import com.dam.model.entity.shiftScheduling.ShiftUserEntity;
-import com.dam.model.entity.system.UserEntity;
-import com.dam.model.vo.scheduling_calculate_service.DateVo;
-import com.dam.model.vo.scheduling_calculate_service.PassengerFlowVo;
 import com.dam.feign.EnterpriseFeignService;
+import com.dam.feign.SystemFeignService;
 import com.dam.model.entity.enterprise.StoreEntity;
 import com.dam.model.entity.shiftScheduling.SchedulingDateEntity;
 import com.dam.model.entity.shiftScheduling.SchedulingShiftEntity;
 import com.dam.model.entity.shiftScheduling.SchedulingTaskEntity;
+import com.dam.model.entity.shiftScheduling.ShiftUserEntity;
+import com.dam.model.entity.system.UserEntity;
 import com.dam.model.enums.ResultCodeEnum;
 import com.dam.model.result.R;
+import com.dam.model.vo.scheduling_calculate_service.DateVo;
+import com.dam.model.vo.scheduling_calculate_service.PassengerFlowVo;
 import com.dam.model.vo.statistics.enterpriseManager.*;
 import com.dam.model.vo.statistics.storeManager.AverageWorkTimeVo;
 import com.dam.model.vo.statistics.storeManager.MonthAverageStaffWorkTimeVo;
@@ -261,17 +260,12 @@ public class ShiftSchedulingStatisticsServiceImpl implements ShiftSchedulingStat
         }
         StatisticsVo statisticsVo = new StatisticsVo();
 
-        try {
-
-            statisticsVo.setTotalTaskInYear(schedulingTaskService.getTotalTaskByEnterpriseId(enterpriseId, firstDateOfYear, endDateOfYear));
-            statisticsVo.setTotalTaskInMonth(schedulingTaskService.getTotalTaskByEnterpriseId(enterpriseId, firstDateOfMonth, endDateOfMonth));
-            statisticsVo.setTotalPassengerFlowInYear(schedulingTaskService.getTotalPassengerFlowByEnterpriseId(enterpriseId, firstDateOfYear, endDateOfYear));
-            statisticsVo.setTotalPassengerFlowInMonth(schedulingTaskService.getTotalPassengerFlowByEnterpriseId(enterpriseId, firstDateOfMonth, endDateOfMonth));
-            statisticsVo.setTotalShiftNumInYear(shiftService.getTotalShiftNumByEnterpriseId(enterpriseId, firstDateOfYear, endDateOfYear));
-            statisticsVo.setTotalShiftNumInMonth(shiftService.getTotalShiftNumByEnterpriseId(enterpriseId, firstDateOfMonth, endDateOfMonth));
-        } catch (SSSException e) {
-            throw new RuntimeException(e);
-        }
+        statisticsVo.setTotalTaskInYear(schedulingTaskService.getTotalTaskByEnterpriseId(enterpriseId, firstDateOfYear, endDateOfYear));
+        statisticsVo.setTotalTaskInMonth(schedulingTaskService.getTotalTaskByEnterpriseId(enterpriseId, firstDateOfMonth, endDateOfMonth));
+        statisticsVo.setTotalPassengerFlowInYear(schedulingTaskService.getTotalPassengerFlowByEnterpriseId(enterpriseId, firstDateOfYear, endDateOfYear));
+        statisticsVo.setTotalPassengerFlowInMonth(schedulingTaskService.getTotalPassengerFlowByEnterpriseId(enterpriseId, firstDateOfMonth, endDateOfMonth));
+        statisticsVo.setTotalShiftNumInYear(shiftService.getTotalShiftNumByEnterpriseId(enterpriseId, firstDateOfYear, endDateOfYear));
+        statisticsVo.setTotalShiftNumInMonth(shiftService.getTotalShiftNumByEnterpriseId(enterpriseId, firstDateOfMonth, endDateOfMonth));
 
         return statisticsVo;
     }
@@ -299,12 +293,12 @@ public class ShiftSchedulingStatisticsServiceImpl implements ShiftSchedulingStat
         }
         StatisticsVo statisticsVo = new StatisticsVo();
 
-            statisticsVo.setTotalTaskInYear(schedulingTaskService.getTotalTaskByStoreId(storeId, firstDateOfYear, endDateOfYear));
-            statisticsVo.setTotalTaskInMonth(schedulingTaskService.getTotalTaskByStoreId(storeId, firstDateOfMonth, endDateOfMonth));
-            statisticsVo.setTotalPassengerFlowInYear(schedulingTaskService.getTotalPassengerFlowByStoreId(storeId, firstDateOfYear, endDateOfYear));
-            statisticsVo.setTotalPassengerFlowInMonth(schedulingTaskService.getTotalPassengerFlowByStoreId(storeId, firstDateOfMonth, endDateOfMonth));
-            statisticsVo.setTotalShiftNumInYear(shiftService.getTotalShiftNumByStoreId(storeId, firstDateOfYear, endDateOfYear));
-            statisticsVo.setTotalShiftNumInMonth(shiftService.getTotalShiftNumByStoreId(storeId, firstDateOfMonth, endDateOfMonth));
+        statisticsVo.setTotalTaskInYear(schedulingTaskService.getTotalTaskByStoreId(storeId, firstDateOfYear, endDateOfYear));
+        statisticsVo.setTotalTaskInMonth(schedulingTaskService.getTotalTaskByStoreId(storeId, firstDateOfMonth, endDateOfMonth));
+        statisticsVo.setTotalPassengerFlowInYear(schedulingTaskService.getTotalPassengerFlowByStoreId(storeId, firstDateOfYear, endDateOfYear));
+        statisticsVo.setTotalPassengerFlowInMonth(schedulingTaskService.getTotalPassengerFlowByStoreId(storeId, firstDateOfMonth, endDateOfMonth));
+        statisticsVo.setTotalShiftNumInYear(shiftService.getTotalShiftNumByStoreId(storeId, firstDateOfYear, endDateOfYear));
+        statisticsVo.setTotalShiftNumInMonth(shiftService.getTotalShiftNumByStoreId(storeId, firstDateOfMonth, endDateOfMonth));
 
 
         return statisticsVo;
@@ -424,7 +418,7 @@ public class ShiftSchedulingStatisticsServiceImpl implements ShiftSchedulingStat
      * @return
      */
     @Override
-    public List<AverageWorkTimeVo> getAverageUserWorkTime(Integer year, Integer month, Long storeId, int type,int n) {
+    public List<AverageWorkTimeVo> getAverageUserWorkTime(Integer year, Integer month, Long storeId, int type, int n) {
 
         Date[] dateArr = DateUtil.getStartAndEndDateOfMonth(year, month);
         List<SchedulingDateEntity> shiftDateEntityList = schedulingDateService.getWorkDayList(dateArr[0], dateArr[1], storeId);
@@ -454,7 +448,7 @@ public class ShiftSchedulingStatisticsServiceImpl implements ShiftSchedulingStat
         //封装对象集合
         List<AverageWorkTimeVo> averageWorkTimeVoList = new ArrayList<>();
         for (Map.Entry<Long, Integer> entry : userIdAndWorkMinuteMap.entrySet()) {
-            averageWorkTimeVoList.add(new AverageWorkTimeVo(entry.getKey(), "", entry.getValue() * 1.0 /(shiftDateEntityList.size()*60) ));
+            averageWorkTimeVoList.add(new AverageWorkTimeVo(entry.getKey(), "", entry.getValue() * 1.0 / (shiftDateEntityList.size() * 60)));
         }
         //集合排序
         if (type == 0) {
