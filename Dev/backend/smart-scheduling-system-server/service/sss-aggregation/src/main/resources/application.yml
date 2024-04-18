@@ -1,3 +1,5 @@
+server:
+  port: 6010
 spring:
   application:
     name: sss-aggregation
