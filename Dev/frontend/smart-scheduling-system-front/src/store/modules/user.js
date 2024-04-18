@@ -59,7 +59,7 @@ const actions = {
   },
 
   //微信登录方法
-  weixinLogin({ commit }, token) {
+  weiXinLogin({ commit }, token) {
     console.log("设置token信息:" + token)
     commit('SET_TOKEN', token)
     setToken(token)
