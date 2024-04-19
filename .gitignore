@@ -24,3 +24,4 @@ buildNumber.properties
 **/node_modules/
 **/dist/
 **/logs/
+**/.DS_Store
