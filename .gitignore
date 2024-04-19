@@ -22,6 +22,6 @@ buildNumber.properties
 .idea
 
 **/node_modules/
-**/dist/
+**/smart-scheduling-system-front/dist/
 **/logs/
 **/.DS_Store
