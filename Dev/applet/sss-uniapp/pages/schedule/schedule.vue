@@ -275,12 +275,12 @@
 			this.getWeekTasks()
 		},
 		onReady() {
-			this.user = uni.getStorageSync('user')
-			this.getLocationInfo()
-			this.getCurrWeekList(new Date())
-			this.realtoday = this.today
-			this.cur_day = this.today
-			this.getWeekTasks()
+			// this.user = uni.getStorageSync('user')
+			// this.getLocationInfo()
+			// this.getCurrWeekList(new Date())
+			// this.realtoday = this.today
+			// this.cur_day = this.today
+			// this.getWeekTasks()
 		},
 		// onLoad() {
 		// 	this.user = uni.getStorageSync('user')
@@ -290,6 +290,14 @@
 		// 	this.cur_day = this.today
 		// 	this.getWeekTasks()
 		// },
+		created() {
+			this.user = uni.getStorageSync('user')
+			this.getLocationInfo()
+			this.getCurrWeekList(new Date())
+			this.realtoday = this.today
+			this.cur_day = this.today
+			this.getWeekTasks()
+		},
 		methods: {
 			getLocationInfo() {
 				let self = this

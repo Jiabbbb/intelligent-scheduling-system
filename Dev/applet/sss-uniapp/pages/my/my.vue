@@ -23,7 +23,7 @@
 						<view style="margin:0px 10rpx;"></view>
 						<view style="float: right;margin-right: 35rpx;" @click="mysetting">
 							<view style="display: flex;flex-direction: column;align-items: center;">
-								<view class="userinfo-card"><text>个人设置</text></view>
+								<!-- <view class="userinfo-card"><text>个人设置</text></view> -->
 								<uni-icons type="gear" size="50" color="#fff"></uni-icons>
 							</view>
 						</view>
@@ -62,14 +62,14 @@
 			<van-toast id="van-toast2" />
 		</view> -->
 
-		<view class="inform-box" id="inform-box" :style="[{height:windowHeight-myUserHeight-CustomBar-20+'px'}]">
-			<view class="inform-title">
+		<!-- <view class="inform-box" id="inform-box" :style="[{height:windowHeight-myUserHeight-CustomBar-20+'px'}]"> -->
+		<view class="inform-box" id="inform-box" :style="[{height:calc(windowHeight-myUserHeight-CustomBar-20)}]">
+			<!-- 			<view class="inform-title">
 				<text style="font-size: 18px;font-weight: bold;">通知</text>
 			</view>
-			<van-divider />
-			<scroll-view v-if="user!=''" class="message-box" id="scroll-box" scroll-y="true"
-				style="height: calc(100% - 90px);" :scroll-top="scrollTop" @scroll="scroll"
-				:scroll-with-animation="true">
+			<van-divider /> -->
+			<scroll-view v-if="user!=''" class="message-box" id="scroll-box" scroll-y="true" style="height: calc(100%);"
+				:scroll-top="scrollTop" @scroll="scroll" :scroll-with-animation="true">
 				<view class="message-content" v-for="(message,index) in messageList" :key="index">
 					<view class="mes-avater">
 						<image :src="message.publishAvatar" class="avater"></image>
@@ -780,12 +780,12 @@
 	.inform-box {
 		// display: flex;
 		background-color: #fff;
-		width: 90%;
-		margin: 20rpx auto;
+		// width: 100%;
+		margin: 20rpx 20rpx;
 		// text-align: center;
 		// align-items: center;
 		// padding: 20rpx;
-		border-radius: 20px;
+		border-radius: 3px;
 		box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.2);
 	}
 
@@ -806,8 +806,7 @@
 		display: flex;
 		align-items: flex-start;
 		padding: 10px;
-		margin: 15px;
-		padding: 10px;
+		margin: 5px;
 		border-radius: 5px;
 	}
 
