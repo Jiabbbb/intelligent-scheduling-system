@@ -343,7 +343,7 @@
 				this.getMonthWeek(data)
 				console.log(this.showmonth)
 				console.log(date.getFullYear())
-				console.log(this.weeksList)
+				console.log("this.weeksList："+JSON.stringify(this.weeksList))
 			},
 			getMonthWeek(data) {
 				let date = new Date(data);
@@ -395,13 +395,13 @@
 				console.log(this.weeksList)
 				console.log(this.weeksList[0])
 				// const baseurl = 'http://localhost:6001'
-				const baseurl = 'http://192.168.43.213:6001'
+				// const baseurl = 'http://192.168.43.213:6001'
 				const token = uni.getStorageSync('user')
 				let startDateStr = this.weeksList[0]
 				let endDateStr = this.weeksList[6]
 				schedulingshiftApi.getWeekShiftListOfUser(startDateStr, endDateStr)
 					.then((res) => {
-						console.log(res)
+						console.log("res：" + res)
 						this.earliestStartTime = res.earliestStartTime
 						this.latestEndTime = res.latestEndTime
 						this.earliestAndLatestOffset = res.earliestAndLatestOffset
