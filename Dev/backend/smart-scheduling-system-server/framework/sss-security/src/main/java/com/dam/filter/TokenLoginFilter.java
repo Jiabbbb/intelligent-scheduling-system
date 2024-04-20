@@ -4,6 +4,8 @@ package com.dam.filter;
 import com.alibaba.fastjson.JSON;
 import com.dam.constant.RedisConstant;
 import com.dam.custom.CustomUser;
+import com.dam.exception.CaptchaExpiredException;
+import com.dam.exception.CaptchaValidationException;
 import com.dam.model.entity.system.UserEntity;
 import com.dam.model.enums.ResultCodeEnum;
 import com.dam.model.result.R;
@@ -79,10 +81,10 @@ public class TokenLoginFilter extends UsernamePasswordAuthenticationFilter {
             String redisKey = RedisConstant.Verification_Code + loginVo.getUuid();
             String verificationCode = redisTemplate.opsForValue().get(redisKey);
             if (verificationCode == null) {
-                throw new AuthenticationServiceException("验证码已经失效，请刷新之后再重新登录");
+                throw new CaptchaExpiredException("验证码已经失效，请刷新之后再重新登录");
             }
             if (!verificationCode.toLowerCase().equals(loginVo.getVerificationCode().toLowerCase())) {
-                throw new AuthenticationServiceException("验证码输入不正确");
+                throw new CaptchaValidationException("验证码输入不正确");
             }
             // 创建UsernamePasswordAuthenticationToken，封装登录信息
             Authentication authenticationToken = new UsernamePasswordAuthenticationToken(loginVo.getUsername(), loginVo.getPassword());
@@ -159,6 +161,10 @@ public class TokenLoginFilter extends UsernamePasswordAuthenticationFilter {
             errorMessage = "账户已被禁用，请联系管理员";
         } else if (e instanceof LockedException) {
             errorMessage = "账户已被锁定，请联系管理员";
+        } else if (e instanceof CaptchaExpiredException) {
+            errorMessage = e.getMessage();
+        } else if (e instanceof CaptchaValidationException) {
+            errorMessage = e.getMessage();
         } else if (e instanceof AuthenticationServiceException) {
             errorMessage = "认证服务异常，请稍后重试";
         } else {

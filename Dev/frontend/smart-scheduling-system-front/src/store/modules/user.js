@@ -44,12 +44,14 @@ const actions = {
       // debugger;
       login({ username: username.trim(), password: password, uuid: uuid, verificationCode: verificationCode}).then(response => {
         console.log("登录成功")
+        // alert("登录成功")
         const { data } = response
         commit('SET_TOKEN', data.token)
         setToken(data.token)
         resolve()
       }).catch(error => {
         console.log("登录失败")
+        // alert("登录失败")
         alert("response:" + JSON.stringify(response))
         debugger
         reject(error)
