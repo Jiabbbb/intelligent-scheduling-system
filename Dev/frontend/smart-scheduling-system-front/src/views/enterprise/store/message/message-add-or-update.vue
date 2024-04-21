@@ -1,5 +1,5 @@
 <template>
-  <div style="margin: 20px;">
+  <div class="contentClass">
     <el-card class="box-card">
       <div slot="header" class="clearfix">
         <span>{{ !dataForm.id ? '新建消息' : '修改消息' }}</span>
@@ -120,25 +120,68 @@ export default {
 </script>
 
 <style lang="scss" scoped>
-.text {
-  font-size: 14px;
+
+.contentClass{
+  margin: 20px;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  .text {
+    font-size: 14px;
+  }
+
+  .item {
+    margin-bottom: 18px;
+  }
+
+  .clearfix:before,
+  .clearfix:after {
+    display: table;
+    content: "";
+  }
+
+  .clearfix:after {
+    clear: both
+  }
+
+  .box-card {
+    width: 100%;
+  }
+
 }
 
-.item {
-  margin-bottom: 18px;
+/* 定义滚动条的轨道和滑块样式 */
+.contentClass:hover::-webkit-scrollbar-track {
+  background-color: #f1f1f1;
 }
 
-.clearfix:before,
-.clearfix:after {
-  display: table;
-  content: "";
+.contentClass:hover::-webkit-scrollbar-thumb {
+  background-color: #D2D2D2;
+  border-radius: 5px;
 }
 
-.clearfix:after {
-  clear: both
+.contentClass:hover::-webkit-scrollbar-button {
+  background-color: #D2D2D2;
+  height: 5px;
 }
 
-.box-card {
-  width: 100%;
+/* 隐藏滚动条 */
+.contentClass::-webkit-scrollbar {
+  // 隐藏滚动条宽度
+  // width: 0 !important;
+  // 隐藏滚动条高度
+  // height: 0 !important;
+  // 隐藏滚动条背景
+  background-color: transparent;
+  width: 10px;
+  height: 5px;
 }
+
+/* 鼠标进来的时候显示滚动条 */
+.contentClass:hover::-webkit-scrollbar {
+  // background-color: #f1f1f1;
+  width: 10px;
+  height: 5px;
+}
+
 </style>
