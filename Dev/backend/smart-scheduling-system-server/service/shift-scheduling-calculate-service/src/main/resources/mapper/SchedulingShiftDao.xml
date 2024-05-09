@@ -22,13 +22,13 @@
                                        AND store_id = #{storeId})
     </select>
     <select id="listShiftIdBetweenStartDateAndEndDate" resultType="java.lang.Long">
-        SELECT scheduling_shift.id
-        FROM scheduling_shift
-        WHERE scheduling_date_id IN (SELECT id
-                                     FROM scheduling_date
-                                     WHERE scheduling_date.date BETWEEN #{startDate} and #{endDate}
-
-                                       AND store_id = #{storeId})
+        SELECT ss.id
+        FROM scheduling_shift ss
+                 JOIN scheduling_date sd ON ss.scheduling_date_id = sd.id
+                 JOIN scheduling_task st ON sd.task_id = st.id
+        WHERE sd.date BETWEEN #{startDate} AND #{endDate}
+          AND sd.store_id = #{storeId}
+          AND st.is_publish = 1;
     </select>
     <select id="listShiftIdOfShift" resultType="com.dam.model.entity.shiftScheduling.SchedulingShiftEntity">
         SELECT *

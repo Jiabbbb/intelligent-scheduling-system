@@ -34,11 +34,13 @@
         SELECT
             distinct *
         FROM
-            scheduling_date
+            scheduling_date sd
+        JOIN scheduling_task st ON sd.task_id = st.id
         WHERE
-            scheduling_date.date BETWEEN #{startDate} and #{endDate}
-          AND scheduling_date.store_id = #{storeId}
-        ORDER BY scheduling_date.date ASC
+            sd.date BETWEEN #{startDate} and #{endDate}
+          AND sd.store_id = #{storeId}
+          AND st.is_publish = 1
+        ORDER BY sd.date ASC
     </select>
 
     <select id="judgeOneDateIsRest" resultType="java.lang.Integer">
