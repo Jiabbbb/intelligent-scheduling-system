@@ -7,17 +7,17 @@
             <div class="titleDiv" style="justify-content: space-between;">
               <span style="margin-right: 20px;margin-left:15px;font-weight: bold;">任务时间</span>
               <div>
-                  <el-button class="iconfont icon-quanbu" @click="searchAll()" type="text"
-                             style="font-weight: bold;font-size: 18px;" id="button-black"
-                  ></el-button>
-                  <el-button id="button-black" style="font-weight: bold;" type="text"
-                             icon="iconfont icon-expand" v-if="isExpand == false" size="mini"
-                             @click="foldOrExpand()"
-                  ></el-button>
-                  <el-button id="button-black" style="font-weight: bold;" type="text"
-                             icon="iconfont icon-zhedie" v-if="isExpand == true" size="mini"
-                             @click="foldOrExpand()"
-                  ></el-button>
+                <el-button class="iconfont icon-quanbu" @click="searchAll()" type="text"
+                           style="font-weight: bold;font-size: 18px;" id="button-black"
+                ></el-button>
+                <el-button id="button-black" style="font-weight: bold;" type="text"
+                           icon="iconfont icon-expand" v-if="isExpand == false" size="mini"
+                           @click="foldOrExpand()"
+                ></el-button>
+                <el-button id="button-black" style="font-weight: bold;" type="text"
+                           icon="iconfont icon-zhedie" v-if="isExpand == true" size="mini"
+                           @click="foldOrExpand()"
+                ></el-button>
               </div>
             </div>
             <div class="insideContainer">
@@ -70,7 +70,7 @@
               <div class="taskElTableDiv">
                 <el-table :data="taskList" @selection-change="handleSelectionChange" height="100%">
                   <el-table-column type="selection" width="50" align="center" fixed/>
-                  <el-table-column label="任务编号" key="id" prop="id" fixed/>
+                  <el-table-column label="任务编号" key="id" prop="id" fixed width="180" :show-overflow-tooltip="true"/>
                   <el-table-column label="任务名称" key="name" prop="name" width="150"/>
                   <el-table-column label="时间段长（分钟）" key="duration" prop="duration" width="150"/>
                   <el-table-column label="排班时间（时间段）" key="intervalc" prop="intervalc" width="150"/>
@@ -82,10 +82,10 @@
                     </template>
                   </el-table-column>
                   <el-table-column label="起始日期" key="startDate" prop="startDate" :formatter="formatDate"
-                                   width="120"
+                                   width="130"
                   />
                   <el-table-column label="结束日期" key="endDate" prop="endDate" :formatter="formatDate"
-                                   width="120"
+                                   width="130"
                   />
                   <el-table-column label="任务状态" key="status" prop="status">
                     <template slot-scope="scope">
@@ -109,8 +109,10 @@
                       </el-switch>
                     </template>
                   </el-table-column>
-                  <el-table-column label="创建时间" key="createTime" prop="createTime" width="150" sortable/>
-                  <el-table-column label="更新时间" key="updateTime" prop="updateTime" width="150"/>
+                  <el-table-column label="创建时间" key="createTime" prop="createTime" width="160" sortable
+                                   :show-overflow-tooltip="true"/>
+                  <el-table-column label="更新时间" key="updateTime" prop="updateTime" width="160" sortable
+                                   :show-overflow-tooltip="true"/>
                   <el-table-column label="操作" align="center" width="100"
                                    class-name="small-padding fixed-width" fixed="right"
                   >
@@ -596,8 +598,8 @@
 import schedulingTaskApi from '@/api/shiftScheduling/schedulingTask'
 import shiftSchedulingCalculateApi from '@/api/shiftScheduling/shiftSchedulingCalculate'
 import festivalApi from '@/api/enterprise/festival'
-import { BASE_URL } from '@/utils/request'
-import { getToken } from '@/utils/auth'
+import {BASE_URL} from '@/utils/request'
+import {getToken} from '@/utils/auth'
 import shiftSchedulingUtil from '@/utils/shiftScheduling/shiftSchedulingUtil'
 import ResultView from '../result/result.vue'
 // import backgroundCss from '@/styles/background/backgroundCss.css'
@@ -612,7 +614,7 @@ let socket
 
 export default {
   name: 'SmartSchedulingSystemList',
-  components: { ResultView },
+  components: {ResultView},
   data() {
     return {
       //查看任务结果的路由
@@ -654,7 +656,7 @@ export default {
       // 表单校验
       rules: {
         name: [
-          { required: true, message: '任务名称不能为空', trigger: 'blur' }
+          {required: true, message: '任务名称不能为空', trigger: 'blur'}
         ]
       },
 
@@ -882,9 +884,9 @@ export default {
       //排序类型
       orderType: 0,
       orderOptions: [
-        { value: 0, label: '按照总班次时长升序排序' },
-        { value: 1, label: '按照分配率降序排序' },
-        { value: 2, label: '按照计算时间升序排序' }
+        {value: 0, label: '按照总班次时长升序排序'},
+        {value: 1, label: '按照分配率降序排序'},
+        {value: 2, label: '按照计算时间升序排序'}
       ],
       algoGroupOptions: [],
       algoGroupCheckAll: false,
@@ -1064,7 +1066,7 @@ export default {
       // if(this.queryParams.itemTypeId != 0){
       //     this.form.itemTypeId = this.queryParams.itemTypeId;
       // }
-      this.listOtherTaskList({ taskId: -1 }).then(() => {
+      this.listOtherTaskList({taskId: -1}).then(() => {
         this.getMaxEndDateOfTask().then(
           () => {
             this.dateArr = []
@@ -1079,7 +1081,7 @@ export default {
     },
     /** 修改按钮操作 */
     handleUpdate(row) {
-      this.listOtherTaskList({ taskId: row.id }).then(
+      this.listOtherTaskList({taskId: row.id}).then(
         () => {
           schedulingTaskApi.info(row.id).then(response => {
             // console.log("任务数据：" + JSON.stringify(response.schedulingTask))
@@ -1287,7 +1289,7 @@ export default {
     },
     // 任务详情
     taskDetails(row) {
-      this.$router.push({ path: '../result/result.vue' })
+      this.$router.push({path: '../result/result.vue'})
     },
     // 多选框选中数据
     handleSelectionChange(val) {
@@ -1674,11 +1676,11 @@ export default {
         // 开启一个websocket服务
         socket = new WebSocket(socketUrl)
         //打开日志事件
-        socket.onopen = function() {
+        socket.onopen = function () {
           console.log('websocket已打开')
         }
         //浏览器端收消息，获得从服务端发送过来的文本消息
-        socket.onmessage = function(msg) {
+        socket.onmessage = function (msg) {
           // console.log("收到数据====" + msg.data);
           // msg.data={"taskId":15,"isSuccess":1}
           let mesage = JSON.parse(msg.data)
@@ -1696,11 +1698,11 @@ export default {
 
         }
         //关闭事件
-        socket.onclose = function() {
+        socket.onclose = function () {
           console.log('websocket已关闭')
         }
         //发生了错误事件
-        socket.onerror = function() {
+        socket.onerror = function () {
           console.log('websocket发生了错误')
         }
       }
@@ -1875,7 +1877,7 @@ export default {
         cancelButtonText: '取消',
         type: 'warning'
       }).then(() => {
-        schedulingTaskApi.updateTaskPublishStatus({ taskId: taskId, isPublish: isPublish == true ? 1 : 0 }).then(
+        schedulingTaskApi.updateTaskPublishStatus({taskId: taskId, isPublish: isPublish == true ? 1 : 0}).then(
           res => {
             if (isPublish == false) {
               this.$message.success('任务撤销成功')
