@@ -545,6 +545,9 @@ public class UserServiceImpl extends ServiceImpl<UserDao, UserEntity> implements
 
     @Override
     public List<String> listAllMailByUserIdList(List<Long> userIdList) {
+        if (userIdList == null || userIdList.size() == 0) {
+            return new ArrayList<>();
+        }
         return baseMapper.listAllMailByUserIdList(userIdList);
     }
 
