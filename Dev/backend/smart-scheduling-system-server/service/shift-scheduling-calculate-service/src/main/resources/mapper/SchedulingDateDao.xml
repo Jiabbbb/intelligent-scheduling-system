@@ -32,14 +32,16 @@
     <select id="listDateBetweenStartDateAndEndDate"
             resultType="com.dam.model.entity.shiftScheduling.SchedulingDateEntity">
         SELECT
-            distinct *
+        distinct *
         FROM
-            scheduling_date sd
+        scheduling_date sd
         JOIN scheduling_task st ON sd.task_id = st.id
         WHERE
-            sd.date BETWEEN #{startDate} and #{endDate}
-          AND sd.store_id = #{storeId}
-          AND st.is_publish = 1
+        sd.date BETWEEN #{startDate} and #{endDate}
+        AND sd.store_id = #{storeId}
+        <if test="taskId == null">
+            AND st.is_publish = 1
+        </if>
         ORDER BY sd.date ASC
     </select>
 

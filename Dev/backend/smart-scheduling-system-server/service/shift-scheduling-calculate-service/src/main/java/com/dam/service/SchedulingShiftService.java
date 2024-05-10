@@ -32,7 +32,7 @@ public interface SchedulingShiftService extends IService<SchedulingShiftEntity> 
 
     WeekViewVo listWeekViewShiftVoBetweenStartDateAndEndDate(Date startDate, Date endDate,
                                                              Integer realStartIndex, Integer realEndIndex ,
-                                                             long storeId, Map<Long, List<SchedulingShiftEntity>> userIdAndShiftList);
+                                                             Long storeId, Long taskId, Map<Long, List<SchedulingShiftEntity>> userIdAndShiftList);
 
     List<Long> listDateIdByUserIdList(List<Long> userIdList, List<Long> curMonthDateList);
 

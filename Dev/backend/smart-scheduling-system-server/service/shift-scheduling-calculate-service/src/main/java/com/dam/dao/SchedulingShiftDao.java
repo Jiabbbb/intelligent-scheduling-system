@@ -21,7 +21,10 @@ public interface SchedulingShiftDao extends BaseMapper<SchedulingShiftEntity> {
 
     List<SchedulingShiftEntity> listShiftBetweenStartDateAndEndDate(@Param("startDate") String startDate, @Param("endDate") String endDate, @Param("storeId") long storeId);
 
-    List<Long> listShiftIdBetweenStartDateAndEndDate(@Param("startDate") String startDate, @Param("endDate") String endDate, @Param("storeId") long storeId);
+    List<Long> listShiftIdBetweenStartDateAndEndDate(@Param("startDate") String startDate, @Param("endDate") String endDate, @Param("storeId") long storeId, Long taskId);
+
+    List<Long> listPublishedShiftIdBetweenStartDateAndEndDate(@Param("format") String format, @Param("format1") String format1, @Param("storeId") Long storeId);
+
 
     List<SchedulingShiftEntity> listShiftIdOfShift(@Param("shiftStartDate") Date shiftStartDate, @Param("shiftEndDate") Date shiftEndDate, @Param("storeId") Long storeId);
 
@@ -30,4 +33,5 @@ public interface SchedulingShiftDao extends BaseMapper<SchedulingShiftEntity> {
     List<SchedulingShiftEntity> selectUnAssignedShiftsByDateId(@Param("dateId") Long dateId);
 
     List<SchedulingShiftEntity> getOneDayShiftListOfUser(@Param("date") Date date, @Param("userId") Long userId);
+
 }

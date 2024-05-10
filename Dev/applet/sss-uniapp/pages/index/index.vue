@@ -5,6 +5,9 @@
 				<view class="action" style="color:#FFF">智能排班系统</view>
 			</view>
 		</view>
+		<view @click="moveToLocation" style="width: 100px;height: 60px;background: #08d8d1;">
+			按钮
+		</view>
 		<image class="backgroundTexture" mode="scaleToFill" :style="[{ height: CustomBar + 130 + 'px' }]"
 			src="/static/mainBG.png" />
 		<view class="ev-mainBody">
@@ -154,6 +157,20 @@
 			this.getTodayTask()
 		},
 		methods: {
+
+			moveToLocation() {
+				console.log("获取定位");
+				let that = this; //防止this指向问题
+				uni.chooseLocation({
+					type: 'gcj02',
+					success: (res) => {
+						console.log('位置名称：' + res.name);
+						console.log('详细地址：' + res.address);
+						console.log('纬度：' + res.latitude);
+						console.log('经度：' + res.longitude);
+					}
+				});
+			},
 			getTodayTask() {
 				console.log('获取今天的排班信息')
 				this.scheduleInfo = []

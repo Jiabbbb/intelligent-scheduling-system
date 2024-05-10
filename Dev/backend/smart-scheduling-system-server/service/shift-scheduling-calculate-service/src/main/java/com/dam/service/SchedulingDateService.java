@@ -19,7 +19,7 @@ public interface SchedulingDateService extends IService<SchedulingDateEntity> {
 
     PageUtils queryPage(Map<String, Object> params);
 
-    List<SchedulingDateEntity> listDateBetweenStartDateAndEndDate(Date startDate, Date endDate, long storeId);
+    List<SchedulingDateEntity> listDateBetweenStartDateAndEndDate(Date startDate, Date endDate, Long storeId, Long taskId);
 
     Boolean judgeOneDateIsRest(Long storeId, Date workDate);
 

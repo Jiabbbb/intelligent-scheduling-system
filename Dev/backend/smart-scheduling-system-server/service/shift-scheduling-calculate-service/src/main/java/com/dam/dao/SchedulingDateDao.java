@@ -17,7 +17,7 @@ import java.util.List;
  */
 @Mapper
 public interface SchedulingDateDao extends BaseMapper<SchedulingDateEntity> {
-    List<SchedulingDateEntity> listDateBetweenStartDateAndEndDate(@Param("startDate") Date startDate, @Param("endDate") Date endDate, @Param("storeId") long storeId);
+    List<SchedulingDateEntity> listDateBetweenStartDateAndEndDate(@Param("startDate") Date startDate, @Param("endDate") Date endDate, @Param("storeId") long storeId, @Param("taskId") Long taskId);
 
     Integer judgeOneDateIsRest(@Param("storeId") Long storeId, @Param("workDate") Date workDate);
 }

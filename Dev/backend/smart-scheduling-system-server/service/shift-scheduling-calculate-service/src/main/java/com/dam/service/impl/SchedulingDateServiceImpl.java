@@ -38,8 +38,8 @@ public class SchedulingDateServiceImpl extends ServiceImpl<SchedulingDateDao, Sc
     }
 
     @Override
-    public List<SchedulingDateEntity> listDateBetweenStartDateAndEndDate(Date startDate, Date endDate, long storeId) {
-        return baseMapper.listDateBetweenStartDateAndEndDate(startDate, endDate, storeId);
+    public List<SchedulingDateEntity> listDateBetweenStartDateAndEndDate(Date startDate, Date endDate, Long storeId, Long taskId) {
+        return baseMapper.listDateBetweenStartDateAndEndDate(startDate, endDate, storeId, taskId);
     }
 
     @Override

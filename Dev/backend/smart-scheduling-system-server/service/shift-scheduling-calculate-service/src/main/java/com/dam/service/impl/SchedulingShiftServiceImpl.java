@@ -1,7 +1,10 @@
 package com.dam.service.impl;
 
 import com.alibaba.fastjson.TypeReference;
-import com.baomidou.mybatisplus.core.conditions.Wrapper;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.dam.dao.SchedulingShiftDao;
 import com.dam.exception.SSSException;
 import com.dam.feign.EnterpriseFeignService;
 import com.dam.feign.SystemFeignService;
@@ -18,6 +21,7 @@ import com.dam.model.vo.shiftScheduling.WeekViewShiftVo;
 import com.dam.model.vo.shiftScheduling.WeekViewVo;
 import com.dam.model.vo.system.UserInfoVo;
 import com.dam.service.SchedulingDateService;
+import com.dam.service.SchedulingShiftService;
 import com.dam.service.ShiftUserService;
 import com.dam.utils.PageUtils;
 import com.dam.utils.Query;
@@ -25,6 +29,8 @@ import com.dam.utils.StringUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.context.request.RequestAttributes;
+import org.springframework.web.context.request.RequestContextHolder;
 
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
@@ -35,15 +41,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.stream.Collectors;
-
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.baomidou.mybatisplus.core.metadata.IPage;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
-
-import com.dam.dao.SchedulingShiftDao;
-import com.dam.service.SchedulingShiftService;
-import org.springframework.web.context.request.RequestAttributes;
-import org.springframework.web.context.request.RequestContextHolder;
 
 
 @Service("schedulingShiftService")
@@ -579,137 +576,156 @@ public class SchedulingShiftServiceImpl extends ServiceImpl<SchedulingShiftDao, 
      * @param realStartIndex 真正要开始查询的索引
      * @param realEndIndex   真正要结束查询的索引
      * @param storeId
+     * @param taskId
      * @return
      */
     @Override
     public WeekViewVo listWeekViewShiftVoBetweenStartDateAndEndDate(Date startDate, Date endDate,
                                                                     Integer realStartIndex, Integer realEndIndex,
-                                                                    long storeId, Map<Long, List<SchedulingShiftEntity>> userIdAndShiftList) {
+                                                                    Long storeId, Long taskId, Map<Long, List<SchedulingShiftEntity>> userIdAndShiftList) {
         long start = System.currentTimeMillis();
-
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        // 存储每一天的班次数据
         List<List<WeekViewShiftVo>> shiftListOfEachDay = new ArrayList<>();
-        //查询出周视图两个日期之间的所有shift
-        List<Long> totalShiftIdList = baseMapper.listShiftIdBetweenStartDateAndEndDate(sdf.format(startDate), sdf.format(endDate), storeId);
-        List<ShiftUserEntity> shiftUserEntityList = new ArrayList<>();
-        if (totalShiftIdList.size() > 0) {
-            shiftUserEntityList.addAll(shiftUserService.list(new QueryWrapper<ShiftUserEntity>().in("shift_id", totalShiftIdList)));
-        }
-//        System.out.println("listWeekViewShiftVoBetweenStartDateAndEndDate查询时间1："+(System.currentTimeMillis()-start)+"ms");
-
-        //查询出这些班次涉及的所有用户信息
-        Set<Long> userIdSet = new HashSet<>();
-        Map<Long, Long> shiftIdAndUserIdMap = new HashMap<>();
-        for (ShiftUserEntity shiftUserEntity : shiftUserEntityList) {
-            userIdSet.add(shiftUserEntity.getUserId());
-            shiftIdAndUserIdMap.put(shiftUserEntity.getShiftId(), shiftUserEntity.getUserId());
-        }
-//        System.out.println("listWeekViewShiftVoBetweenStartDateAndEndDate查询时间2："+(System.currentTimeMillis()-start)+"ms");
-        R r = systemFeignService.listUserInfoVoByUserIds(new ArrayList<>(userIdSet));
-//        System.out.println("listWeekViewShiftVoBetweenStartDateAndEndDate查询时间3："+(System.currentTimeMillis()-start)+"ms");
-        Map<Long, UserInfoVo> userIdAndUserInfoVoMap = new HashMap<>();
-        if (r.getCode() == ResultCodeEnum.SUCCESS.getCode().intValue()) {
-            for (UserInfoVo userInfoVo : r.getData("userInfoVoList", new TypeReference<List<UserInfoVo>>() {
-            })) {
-                userIdAndUserInfoVoMap.put(userInfoVo.getId(), userInfoVo);
-            }
-        }
-//        System.out.println("listWeekViewShiftVoBetweenStartDateAndEndDate查询时间4："+(System.currentTimeMillis()-start)+"ms");
-
-        //查询出两个日期之间的date
-        List<SchedulingDateEntity> dateEntityList = dateService.listDateBetweenStartDateAndEndDate(startDate, endDate, storeId);
+        // 查询出两个日期之间的date
+        List<SchedulingDateEntity> dateEntityList = dateService.listDateBetweenStartDateAndEndDate(startDate, endDate, storeId, taskId);
         HashMap<String, SchedulingDateEntity> strAndDateMap = new HashMap<>();
         HashMap<Integer, SchedulingDateEntity> indexAndDateMap = new HashMap<>();
+        Map<Long, Long> shiftIdAndUserIdMap = new HashMap<>();
+        Map<Long, UserInfoVo> userIdAndUserInfoVoMap = new HashMap<>();
+        boolean isExist = false;
         if (dateEntityList.size() > 0) {
-            strAndDateMap = new HashMap<>();
+            // --if-- 有效工作日，如果任务还没有发布的话，有效工作日的数量是0
+            isExist = true;
             for (SchedulingDateEntity schedulingDateEntity : dateEntityList) {
                 strAndDateMap.put(sdf.format(schedulingDateEntity.getDate()), schedulingDateEntity);
             }
+
+            // 查询出周视图两个日期之间的所有班次id
+            List<Long> totalShiftIdList = baseMapper.listShiftIdBetweenStartDateAndEndDate(sdf.format(startDate), sdf.format(endDate), storeId, taskId);
+            // 查询这些班次分配了哪些用户
+            List<ShiftUserEntity> shiftUserEntityList = new ArrayList<>();
+            if (totalShiftIdList.size() > 0) {
+                shiftUserEntityList.addAll(shiftUserService.list(new QueryWrapper<ShiftUserEntity>().in("shift_id", totalShiftIdList)));
+            }
+//        System.out.println("listWeekViewShiftVoBetweenStartDateAndEndDate查询时间1："+(System.currentTimeMillis()-start)+"ms");
+            // 查询出这些班次涉及的所有用户信息
+            Set<Long> userIdSet = new HashSet<>();
+            for (ShiftUserEntity shiftUserEntity : shiftUserEntityList) {
+                userIdSet.add(shiftUserEntity.getUserId());
+                shiftIdAndUserIdMap.put(shiftUserEntity.getShiftId(), shiftUserEntity.getUserId());
+            }
+//        System.out.println("listWeekViewShiftVoBetweenStartDateAndEndDate查询时间2："+(System.currentTimeMillis()-start)+"ms");
+            // 调用远程服务，根据id查询用户的具体信息
+            R r = systemFeignService.listUserInfoVoByUserIds(new ArrayList<>(userIdSet));
+//        System.out.println("listWeekViewShiftVoBetweenStartDateAndEndDate查询时间3："+(System.currentTimeMillis()-start)+"ms");
+            if (r.getCode() == ResultCodeEnum.SUCCESS.getCode().intValue()) {
+                for (UserInfoVo userInfoVo : r.getData("userInfoVoList", new TypeReference<List<UserInfoVo>>() {
+                })) {
+                    userIdAndUserInfoVoMap.put(userInfoVo.getId(), userInfoVo);
+                }
+            }
+//        System.out.println("listWeekViewShiftVoBetweenStartDateAndEndDate查询时间4："+(System.currentTimeMillis()-start)+"ms");
         }
 
+        // 将起始日期Date类型转化为LocalDate类型，方便做日期相加
+        LocalDate localDate = startDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+        SimpleDateFormat sdf1 = new SimpleDateFormat("HH:mm");
         for (int i = 0; i < 7; i++) {
-            ///获取日期
-            //ZoneId.systemDefault() 系统默认时区
-            LocalDate localDate = startDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+            /// 获取日期
+            // ZoneId.systemDefault() 系统默认时区
             LocalDate newLocalDate = localDate.plusDays(i);
-            Date newDate = Date.from(newLocalDate.atStartOfDay(ZoneId.systemDefault()).toInstant());
-            SchedulingDateEntity dateEntity = strAndDateMap.get(sdf.format(newDate));
+//            Date newDate = Date.from(newLocalDate.atStartOfDay(ZoneId.systemDefault()).toInstant());
+//            SchedulingDateEntity dateEntity = strAndDateMap.get(sdf.format(newDate));
+            SchedulingDateEntity dateEntity = strAndDateMap.get(newLocalDate.toString());
+            if (dateEntity == null) {
+                Date newDate = Date.from(newLocalDate.atStartOfDay(ZoneId.systemDefault()).toInstant());
+                dateEntity = new SchedulingDateEntity();
+                dateEntity.setDate(newDate);
+            }
             indexAndDateMap.put(i, dateEntity);
 
-            //realStartIndex、realEndIndex取值范围：[1,7]
-            if ((realStartIndex != null && realEndIndex != null && !((realStartIndex - 1) <= i && i <= (realEndIndex - 1))) || dateEntity == null) {
-                //如果存在真实日期范围的索引，且当前日期不在索引里面，就直接添加空数据
+            if (dateEntityList.size() > 0) {
+                // realStartIndex、realEndIndex取值范围：[1,7]
+                if ((realStartIndex != null && realEndIndex != null && !((realStartIndex - 1) <= i && i <= (realEndIndex - 1))) || dateEntity == null) {
+                    // 如果存在真实日期范围的索引，且当前日期不在索引里面，就直接添加空数据
+                    List<WeekViewShiftVo> shiftVoList = new ArrayList<>();
+                    shiftListOfEachDay.add(shiftVoList);
+                    continue;
+                }
+
+                /// 设置当天的排班信息及人员信息
+                List<SchedulingShiftEntity> shiftList = baseMapper.selectList(new QueryWrapper<SchedulingShiftEntity>()
+                        .eq("scheduling_date_id", dateEntity.getId())
+                        .orderByAsc("start_date"));
+                List<List<SchedulingShiftEntity>> shiftListGroup = this.groupShiftByStartDateAndEndDate(shiftList);
                 List<WeekViewShiftVo> shiftVoList = new ArrayList<>();
-                shiftListOfEachDay.add(shiftVoList);
-                continue;
-            }
-
-            ///设置当天的排班信息及人员信息
-            Wrapper<SchedulingShiftEntity> queryWrapper = new QueryWrapper<SchedulingShiftEntity>()
-                    .eq("scheduling_date_id", dateEntity.getId())
-                    .orderByAsc("start_date");
-            List<SchedulingShiftEntity> shiftList = baseMapper.selectList(queryWrapper);
-            List<List<SchedulingShiftEntity>> shiftListGroup = this.groupShiftByStartDateAndEndDate(shiftList);
-            SimpleDateFormat sdf1 = new SimpleDateFormat("HH:mm");
-            List<WeekViewShiftVo> shiftVoList = new ArrayList<>();
-            for (List<SchedulingShiftEntity> group : shiftListGroup) {
-                WeekViewShiftVo shiftVo = new WeekViewShiftVo();
-                Date shiftStartDate = group.get(0).getStartDate();
-                Date shiftEndDate = group.get(0).getEndDate();
-                shiftVo.setStartTime(sdf1.format(shiftStartDate));
-                shiftVo.setEndTime(sdf1.format(shiftEndDate));
-                shiftVo.setShiftMinute((shiftEndDate.getTime() - shiftStartDate.getTime()) / (1000 * 60));
-                if (group.get(0).getMealType() != 2) {
-                    shiftVo.setMealType(group.get(0).getMealType());
-                    shiftVo.setMealStartTime(sdf1.format(group.get(0).getMealStartDate()));
-                    shiftVo.setMealEndTime(sdf1.format(group.get(0).getMealEndDate()));
-                }
-                List<UserInfoVo> userInfoVoList = new ArrayList<>();
-                for (SchedulingShiftEntity shift : group) {
-                    Long userId = shiftIdAndUserIdMap.get(shift.getId());
-                    if (!userIdAndShiftList.containsKey(userId)) {
-                        List<SchedulingShiftEntity> shiftEntityList = new ArrayList<>();
-                        shiftEntityList.add(shift);
-                        if (userId != null) {
-                            userIdAndShiftList.put(userId, shiftEntityList);
-                        }
-                    } else {
-                        userIdAndShiftList.get(userId).add(shift);
+                for (List<SchedulingShiftEntity> group : shiftListGroup) {
+                    // 设置班次的基础信息
+                    WeekViewShiftVo shiftVo = new WeekViewShiftVo();
+                    Date shiftStartDate = group.get(0).getStartDate();
+                    Date shiftEndDate = group.get(0).getEndDate();
+                    shiftVo.setStartTime(sdf1.format(shiftStartDate));
+                    shiftVo.setEndTime(sdf1.format(shiftEndDate));
+                    shiftVo.setShiftMinute((shiftEndDate.getTime() - shiftStartDate.getTime()) / (1000 * 60));
+                    if (group.get(0).getMealType() != 2) {
+                        shiftVo.setMealType(group.get(0).getMealType());
+                        shiftVo.setMealStartTime(sdf1.format(group.get(0).getMealStartDate()));
+                        shiftVo.setMealEndTime(sdf1.format(group.get(0).getMealEndDate()));
                     }
-                    userInfoVoList.add(userIdAndUserInfoVoMap.get(shiftIdAndUserIdMap.get(shift.getId())));
+                    // 给班次设置人员
+                    List<UserInfoVo> userInfoVoList = new ArrayList<>();
+                    for (SchedulingShiftEntity shift : group) {
+                        Long userId = shiftIdAndUserIdMap.get(shift.getId());
+                        if (!userIdAndShiftList.containsKey(userId)) {
+                            List<SchedulingShiftEntity> shiftEntityList = new ArrayList<>();
+                            shiftEntityList.add(shift);
+                            if (userId != null) {
+                                userIdAndShiftList.put(userId, shiftEntityList);
+                            }
+                        } else {
+                            userIdAndShiftList.get(userId).add(shift);
+                        }
+                        userInfoVoList.add(userIdAndUserInfoVoMap.get(shiftIdAndUserIdMap.get(shift.getId())));
+                    }
+                    shiftVo.setUserInfoVoList(userInfoVoList);
+                    shiftVoList.add(shiftVo);
                 }
-                shiftVo.setUserInfoVoList(userInfoVoList);
-                shiftVoList.add(shiftVo);
+                shiftListOfEachDay.add(shiftVoList);
+            } else {
+                // 添加null，是为了方便前端的显示
+                shiftListOfEachDay.add(null);
             }
-            shiftListOfEachDay.add(shiftVoList);
-        }
-//        System.out.println("listWeekViewShiftVoBetweenStartDateAndEndDate查询时间5："+(System.currentTimeMillis()-start)+"ms");
-
-        //排序每个用户对应的班次信息
-        for (Map.Entry<Long, List<SchedulingShiftEntity>> entry : userIdAndShiftList.entrySet()) {
-            List<SchedulingShiftEntity> shiftEntityList = entry.getValue();
-            //按照开始时间对班次升序排序
-            Collections.sort(shiftEntityList, ((o1, o2) -> {
-                Long o1StartTime = o1.getStartDate().getTime();
-                Long o2StartTime = o2.getStartDate().getTime();
-                return Long.compare(o1StartTime, o2StartTime);
-            }));
         }
 
-        WeekViewVo weekViewVo = new WeekViewVo(shiftListOfEachDay, indexAndDateMap);
+        if (dateEntityList.size() > 0) {
+            // 排序每个用户对应的班次信息
+            for (Map.Entry<Long, List<SchedulingShiftEntity>> entry : userIdAndShiftList.entrySet()) {
+                List<SchedulingShiftEntity> shiftEntityList = entry.getValue();
+                // 按照开始时间对班次升序排序
+                Collections.sort(shiftEntityList, ((o1, o2) -> {
+                    Long o1StartTime = o1.getStartDate().getTime();
+                    Long o2StartTime = o2.getStartDate().getTime();
+                    return Long.compare(o1StartTime, o2StartTime);
+                }));
+            }
+        }
+
+        WeekViewVo weekViewVo = new WeekViewVo(isExist, shiftListOfEachDay, indexAndDateMap);
         System.out.println("listWeekViewShiftVoBetweenStartDateAndEndDate查询时间：" + (System.currentTimeMillis() - start) + "ms");
         return weekViewVo;
+//        System.out.println("listWeekViewShiftVoBetweenStartDateAndEndDate查询时间5："+(System.currentTimeMillis()-start)+"ms");
     }
 
 
     /**
-     * 按照起始时间-结束时间 对班次进行分组
+     * 按照起始时间-结束时间 对班次进行分组并排序
      *
      * @param shiftList
      * @return 按照时间段分组之后的班次信息
      */
     private List<List<SchedulingShiftEntity>> groupShiftByStartDateAndEndDate(List<SchedulingShiftEntity> shiftList) {
-        //按照时间戳对班次进行分组
+        // 按照时间戳对班次进行分组
         Map<Long, List<SchedulingShiftEntity>> timeStampAndShiftListMap = new HashMap<>();
         List<List<SchedulingShiftEntity>> groupList = new ArrayList<>();
 
@@ -725,7 +741,7 @@ public class SchedulingShiftServiceImpl extends ServiceImpl<SchedulingShiftDao, 
         }
 
         List<Long> keyList = new ArrayList<>(timeStampAndShiftListMap.keySet());
-        //升序排序
+        // 升序排序
         Collections.sort(keyList);
 
         for (Long key : keyList) {

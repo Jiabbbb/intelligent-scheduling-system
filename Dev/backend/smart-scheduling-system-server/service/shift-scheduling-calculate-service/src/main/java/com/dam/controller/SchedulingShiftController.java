@@ -1,33 +1,25 @@
 package com.dam.controller;
 
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.util.*;
-
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.dam.constant.RedisConstant;
 import com.dam.exception.SSSException;
-import com.dam.model.entity.shiftScheduling.SchedulingDateEntity;
 import com.dam.model.entity.shiftScheduling.SchedulingShiftEntity;
 import com.dam.model.enums.ResultCodeEnum;
 import com.dam.model.result.R;
 import com.dam.model.vo.shiftScheduling.GanttShiftVo;
 import com.dam.model.vo.shiftScheduling.GanttStatisticsVo;
-import com.dam.model.vo.shiftScheduling.WeekViewShiftVo;
 import com.dam.model.vo.shiftScheduling.WeekViewVo;
 import com.dam.model.vo.shiftScheduling.applet.WeeklyTaskVo;
 import com.dam.model.vo.shiftScheduling.applet.WeeklyViewDayVo;
+import com.dam.service.SchedulingShiftService;
 import com.dam.utils.JwtUtil;
 import com.dam.utils.PageUtils;
 import com.dam.utils.date.DateUtil;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cache.annotation.Cacheable;
 import org.springframework.web.bind.annotation.*;
 
-
-import com.dam.service.SchedulingShiftService;
-
 import javax.servlet.http.HttpServletRequest;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.*;
 
 
 /**
@@ -134,12 +126,17 @@ public class SchedulingShiftController {
             Date endDate = sdf.parse(params.get("endDate"));
             Integer realStartIndex = null;
             Integer realEndIndex = null;
+            Long taskId = null;
             if (params.containsKey("realStartIndex")) {
                 realStartIndex = Integer.parseInt(params.get("realStartIndex"));
             }
             if (params.containsKey("realEndIndex")) {
                 realEndIndex = Integer.parseInt(params.get("realEndIndex"));
             }
+            if (params.containsKey("taskId")) {
+                taskId = Long.parseLong(params.get("taskId"));
+            }
+
             Map<Long, List<SchedulingShiftEntity>> userIdAndShiftList = new HashMap<>();
             WeekViewVo weekViewVo = schedulingShiftService.listWeekViewShiftVoBetweenStartDateAndEndDate(
                     startDate,
@@ -147,9 +144,11 @@ public class SchedulingShiftController {
                     realStartIndex,
                     realEndIndex,
                     storeId,
+                    taskId,
                     userIdAndShiftList);
-
-            return R.ok().addData("shiftListOfEachDay", weekViewVo.getShiftListOfEachDay())
+            return R.ok()
+                    .addData("isExist", weekViewVo.isExist())
+                    .addData("shiftListOfEachDay", weekViewVo.getShiftListOfEachDay())
                     .addData("indexAndDateMap", weekViewVo.getIndexAndDateMap() != null && weekViewVo.getIndexAndDateMap().size() > 0 ? weekViewVo.getIndexAndDateMap() : null)
                     .addData("userIdAndShiftList", userIdAndShiftList);
         } catch (ParseException e) {
