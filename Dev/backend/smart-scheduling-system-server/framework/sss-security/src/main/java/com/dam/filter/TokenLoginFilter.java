@@ -120,7 +120,7 @@ public class TokenLoginFilter extends UsernamePasswordAuthenticationFilter {
         // 保存权限数据到redis
         String redisKey = RedisConstant.AUTHORITY_PERMISSION + customUser.getUsername();
         System.out.println("保存用户权限到redis中，redisKey：" + redisKey);
-        //设置缓存过期时间是十五天
+        // 设置缓存过期时间是十五天
         redisTemplate.opsForValue().set(redisKey,
                 JSON.toJSONString(customUser.getAuthorities()),
                 15,

@@ -13,7 +13,6 @@ public class LoginVo {
      * 手机号
      */
     private String username;
-
     /**
      * 密码
      */
@@ -26,5 +25,6 @@ public class LoginVo {
      * 验证码
      */
     private String verificationCode;
+
 
 }
