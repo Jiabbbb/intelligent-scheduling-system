@@ -28,7 +28,7 @@
                         </el-table-column>
                         <el-table-column prop="username" header-align="center" align="center" label="用户名">
                         </el-table-column>
-                        <el-table-column prop="ipaddr" header-align="center" align="center" label="ip地址">
+                        <el-table-column prop="ipaddr" header-align="center" align="center" label="ip地址" width="150">
                         </el-table-column>
                         <el-table-column prop="status" header-align="center" align="center" label="状态">
                             <template slot-scope="scope">
@@ -38,13 +38,13 @@
                         </el-table-column>
                         <el-table-column prop="msg" header-align="center" align="center" label="消息">
                         </el-table-column>
-                        <el-table-column prop="browser" header-align="center" align="center" label="浏览器">
+                        <el-table-column prop="browser" header-align="center" align="center" label="浏览器" width="150">
                         </el-table-column>
-                        <el-table-column prop="os" header-align="center" align="center" label="操作系统">
+                        <el-table-column prop="os" header-align="center" align="center" label="操作系统" width="150">
                         </el-table-column>
-                        <el-table-column prop="createTime" header-align="center" align="center" label="创建时间">
+                        <el-table-column prop="createTime" header-align="center" align="center" label="创建时间" width="200">
                         </el-table-column>
-                        <el-table-column prop="updateTime" header-align="center" align="center" label="更新时间">
+                        <el-table-column prop="updateTime" header-align="center" align="center" label="更新时间" width="200">
                         </el-table-column>
                         <el-table-column fixed="right" header-align="center" align="center" width="150" label="操作">
                             <template slot-scope="scope">
@@ -68,7 +68,7 @@
         <add-or-update v-if="addOrUpdateVisible" ref="addOrUpdate" @refreshDataList="getDataList"></add-or-update>
     </div>
 </template>
-  
+
 <script>
 import loginLogApi from '@/api/system/loginLog'
 import AddOrUpdate from './loginlog-add-or-update'
@@ -212,4 +212,3 @@ export default {
     }
 }
 </style>
-  
