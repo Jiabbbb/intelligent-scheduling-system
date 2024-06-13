@@ -1639,9 +1639,12 @@ export default {
       // console.log("修改任务状态，taskId："+taskId+",isSuccess:"+isSuccess)
       for (let i = 0; i < this.taskList.length; i++) {
         let task = this.taskList[i]
-        if (task.id === taskId) {
-          // console.log("task:"+JSON.stringify(task))
-          if (isSuccess === 1) {
+        // console.log("task:"+JSON.stringify(task));
+        // console.log("task.id :" + task.id)
+        // console.log("taskId :" + taskId)
+        if (task.id == taskId) {
+          if (isSuccess == 1) {
+            // console.log("计算成功")
             this.$message.success('任务 ' + taskId + ' 计算完成')
             this.$notify({
               title: '成功',
@@ -1682,15 +1685,15 @@ export default {
         //浏览器端收消息，获得从服务端发送过来的文本消息
         socket.onmessage = function (msg) {
           // console.log("收到数据====" + msg.data);
-          // msg.data={"taskId":15,"isSuccess":1}
-          let mesage = JSON.parse(msg.data)
-          if (mesage.type == 0) {
-            _this.editTaskStatus(mesage.taskId, mesage.isSuccess, mesage.cause)
-          } else if (mesage.type == 1) {
+          let message = _this.parseWithBigInt(msg.data);
+          if (message.type === 0) {
+            // console.log("message.taskId" + message.taskId);
+            _this.editTaskStatus(message.taskId, message.isSuccess, message.cause)
+          } else if (message.type === 1) {
             console.log('多算法计算完成')
             _this.$notify({
               title: '成功',
-              message: '任务 ' + mesage.taskId + ' 多算法计算完成',
+              message: '任务 ' + message.taskId + ' 多算法计算完成',
               type: 'success',
               duration: 0
             })
@@ -1712,6 +1715,15 @@ export default {
      */
     webSocketSend(message) {
       socket.send(JSON.stringify(message))
+    },
+
+    parseWithBigInt(jsonString) {
+      return JSON.parse(jsonString, (key, value) => {
+        if (key === 'taskId') {
+          return BigInt(value);
+        }
+        return value;
+      });
     },
 
     ////算法组合勾选计算
