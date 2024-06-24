@@ -51,88 +51,85 @@ public class ShiftSchedulingAlgorithmController {
     private WebSocketServer webSocketServer;
     private static final String title = "消息管理";
 
-    /**
-     * 计算
-     *
-     * @param taskIdList         要计算的任务id集合
-     * @param httpServletRequest
-     * @return
-     */
-    @PostMapping("/solve")
-    //重新计算，影响日历和班次
-    @CacheEvict(value = {RedisConstant.MODULE_SHIFT_SCHEDULING_CALCULATE_DATE, RedisConstant.MODULE_SHIFT_SCHEDULING_CALCULATE_SHIFT}, allEntries = true)
-    @OperationLog(title = ShiftSchedulingAlgorithmController.title, businessType = BusinessTypeEnum.OTHER, detail = "对任务进行排班计算")
-    public R solve(@RequestBody Long[] taskIdList, HttpServletRequest httpServletRequest) throws SSSException {
-        String token = httpServletRequest.getHeader("token");
-        Long storeId = Long.parseLong(JwtUtil.getStoreId(token));
-        List<SchedulingCalculateVo> schedulingCalculateVoList = new ArrayList<>();
+/**
+ * 执行计算
+ *
+ * @param taskIdList         要计算的任务id集合
+ * @param httpServletRequest http请求对象
+ * @return
+ * @throws SSSException
+ */
+@PostMapping("/solve")
+//重新计算，影响日历和班次
+@CacheEvict(value = {RedisConstant.MODULE_SHIFT_SCHEDULING_CALCULATE_DATE, RedisConstant.MODULE_SHIFT_SCHEDULING_CALCULATE_SHIFT}, allEntries = true)
+@OperationLog(title = ShiftSchedulingAlgorithmController.title, businessType = BusinessTypeEnum.OTHER, detail = "对任务进行排班计算")
+public R solve(@RequestBody Long[] taskIdList, HttpServletRequest httpServletRequest) throws SSSException {
+    String token = httpServletRequest.getHeader("token");
+    Long storeId = Long.parseLong(JwtUtil.getStoreId(token));
+    List<SchedulingCalculateVo> schedulingCalculateVoList = new ArrayList<>();
 
-        //// 修改任务状态为计算状态，并获取
-        for (Long taskId : taskIdList) {
-            SchedulingTaskEntity schedulingTaskEntity = schedulingTaskService.getById(taskId);
-            // 修改任务状态
-            schedulingTaskEntity.setStatus(1);
-            schedulingTaskService.updateById(schedulingTaskEntity);
-            // 获取schedulingCalculateVo
-            SchedulingCalculateVo schedulingCalculateVo = new SchedulingCalculateVo();
-            BeanUtils.copyProperties(schedulingTaskEntity, schedulingCalculateVo);
-            schedulingCalculateVo.setDuration(schedulingTaskEntity.getDuration());
-            schedulingCalculateVo.setIntervalC(schedulingTaskEntity.getIntervalc());
-            schedulingCalculateVo.setDateVoList(JSON.parseObject(schedulingTaskEntity.getDatevolist(), new TypeReference<List<DateVo>>() {
-            }));
-            schedulingCalculateVo.setTaskId(taskId);
-            schedulingCalculateVo.setSchedulingRuleId(schedulingTaskEntity.getSchedulingRuleId());
-            schedulingCalculateVoList.add(schedulingCalculateVo);
-        }
+    //// 修改任务状态为计算状态
+    for (Long taskId : taskIdList) {
+        SchedulingTaskEntity schedulingTaskEntity = schedulingTaskService.getById(taskId);
+        // 修改任务状态
+        schedulingTaskEntity.setStatus(1);
+        schedulingTaskService.updateById(schedulingTaskEntity);
+        // 获取schedulingCalculateVo
+        SchedulingCalculateVo schedulingCalculateVo = new SchedulingCalculateVo();
+        BeanUtils.copyProperties(schedulingTaskEntity, schedulingCalculateVo);
+        schedulingCalculateVo.setDuration(schedulingTaskEntity.getDuration());
+        schedulingCalculateVo.setIntervalC(schedulingTaskEntity.getIntervalc());
+        schedulingCalculateVo.setDateVoList(JSON.parseObject(schedulingTaskEntity.getDatevolist(), new TypeReference<List<DateVo>>() {
+        }));
+        schedulingCalculateVo.setTaskId(taskId);
+        schedulingCalculateVo.setSchedulingRuleId(schedulingTaskEntity.getSchedulingRuleId());
+        schedulingCalculateVoList.add(schedulingCalculateVo);
+    }
 
-        // 1.获取之前的请求头数据
-        RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
-        for (SchedulingCalculateVo schedulingCalculateVo : schedulingCalculateVoList) {
-            Instance instance = algorithmService.buildInstance(schedulingCalculateVo, storeId);
-            CompletableFuture.runAsync(() -> {
-                //2.每一个线程都共享之前的请求数据
-                RequestContextHolder.setRequestAttributes(requestAttributes);
-
-                long start = System.currentTimeMillis();
-
-                //判断计算vo是否有效
+    // 1.获取之前的请求头数据
+    RequestAttributes requestAttributes = RequestContextHolder.getRequestAttributes();
+    for (SchedulingCalculateVo schedulingCalculateVo : schedulingCalculateVoList) {
+        Instance instance = algorithmService.buildInstance(schedulingCalculateVo, storeId);
+        CompletableFuture.runAsync(() -> {
+            // 2.每一个线程都共享之前的请求数据
+            RequestContextHolder.setRequestAttributes(requestAttributes);
+            long start = System.currentTimeMillis();
+            // 判断计算vo是否有效
+            try {
+                algorithmService.judgeWhetherSchedulingCalculateVoEffective(schedulingCalculateVo);
                 try {
-                    algorithmService.judgeWhetherSchedulingCalculateVoEffective(schedulingCalculateVo);
-                    try {
-                        algorithmService.caculate(schedulingCalculateVo, instance, storeId, token, true);
-                    } catch (SSSException e) {
-                        e.printStackTrace();
-                        throw new RuntimeException(e);
-                    }
+                    algorithmService.caculate(schedulingCalculateVo, instance, storeId, token, true);
                 } catch (SSSException e) {
-                    HashMap<String, Object> message = new HashMap<>();
-                    message.put("taskId", schedulingCalculateVo.getTaskId());
-                    message.put("type", WebSocketEnum.CalculateEnd.getType());
-                    message.put("isSuccess", 0);
-                    message.put("cause", e.getMessage());
-                    SchedulingTaskEntity schedulingTaskEntity = schedulingTaskService.getById(schedulingCalculateVo.getTaskId());
-                    //todo 判断是计算成功还是失败
-                    //修改任务状态
-                    schedulingTaskEntity.setStatus(3);
-                    schedulingTaskService.updateById(schedulingTaskEntity);
-                    message.put("calculateTime", System.currentTimeMillis() - start);
-                    webSocketServer.sendMessage(JSON.toJSONString(message), WebSocketServer.tokenAndSessionMap.get(token));
                     e.printStackTrace();
                     throw new RuntimeException(e);
                 }
-            }, executor).whenComplete((res, e) -> {
-            }).exceptionally(throwable -> {
-                throwable.printStackTrace();
-                try {
-                    throw new SSSException(ResultCodeEnum.FAIL.getCode(), throwable.getMessage());
-                } catch (SSSException e) {
-                    throw new RuntimeException(e);
-                }
-            });
-        }
-
-        return R.ok();
+            } catch (SSSException e) {
+                HashMap<String, Object> message = new HashMap<>();
+                message.put("taskId", schedulingCalculateVo.getTaskId());
+                message.put("type", WebSocketEnum.CalculateEnd.getType());
+                message.put("isSuccess", 0);
+                message.put("cause", e.getMessage());
+                SchedulingTaskEntity schedulingTaskEntity = schedulingTaskService.getById(schedulingCalculateVo.getTaskId());
+                // 修改任务状态
+                schedulingTaskEntity.setStatus(3);
+                schedulingTaskService.updateById(schedulingTaskEntity);
+                message.put("calculateTime", System.currentTimeMillis() - start);
+                webSocketServer.sendMessage(JSON.toJSONString(message), WebSocketServer.tokenAndSessionMap.get(token));
+                e.printStackTrace();
+                throw new RuntimeException(e);
+            }
+        }, executor).whenComplete((res, e) -> {
+        }).exceptionally(throwable -> {
+            throwable.printStackTrace();
+            try {
+                throw new SSSException(ResultCodeEnum.FAIL.getCode(), throwable.getMessage());
+            } catch (SSSException e) {
+                throw new RuntimeException(e);
+            }
+        });
     }
+    return R.ok();
+}
 
     /**
      * 多算法计算

@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 
 public interface ShiftSchedulingAlgorithmService {
-    void caculate(SchedulingCalculateVo schedulingCalculateVo, Instance instance, Long storeId, String token, Boolean isSendMessage) throws SSSException;
+    public void caculate(SchedulingCalculateVo schedulingCalculateVo, Instance instance, Long storeId, String token, Boolean isSendMessage) throws SSSException;
 
     /**
      * 删除任务相关数据，班次、工作日、useshift

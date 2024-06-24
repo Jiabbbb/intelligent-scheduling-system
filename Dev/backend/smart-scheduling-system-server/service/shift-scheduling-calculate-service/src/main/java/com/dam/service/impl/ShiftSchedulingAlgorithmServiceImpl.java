@@ -44,7 +44,6 @@ import java.util.stream.Collectors;
 
 @Service
 public class ShiftSchedulingAlgorithmServiceImpl implements ShiftSchedulingAlgorithmService {
-
     @Autowired
     private EnterpriseFeignService enterpriseFeignService;
     @Autowired
@@ -287,7 +286,7 @@ public class ShiftSchedulingAlgorithmServiceImpl implements ShiftSchedulingAlgor
      * @param solution
      */
     @Transactional
-    //开始事务
+//开始事务
     public void saveSolutionToDatabase(Long storeId, SchedulingCalculateVo schedulingCalculateVo, Instance instance, Solution solution, long calculateTime) {
 
         Employee[] employees = instance.getEmployees();
@@ -296,11 +295,11 @@ public class ShiftSchedulingAlgorithmServiceImpl implements ShiftSchedulingAlgor
             staffIdList.add(employee.getId());
         }
 
-        ////获取solution信息
-        //排班班次信息
+        //// 获取solution信息
+        // 排班班次信息
         List<List<ShiftPlanning>> shiftPlanningListList = solution.getShiftPlanningListList();
 
-        ////存储排班任务相关数据
+        //// 存储排班任务相关数据
         SchedulingTaskEntity task = new SchedulingTaskEntity();
         task.setId(schedulingCalculateVo.getTaskId());
 //        System.out.println("schedulingCalculateVo.getTaskId():"+schedulingCalculateVo.getTaskId());
@@ -314,10 +313,10 @@ public class ShiftSchedulingAlgorithmServiceImpl implements ShiftSchedulingAlgor
         boolean b = schedulingTaskService.updateById(task);
         System.out.println("更新数据是否成功：" + b);
 
-        ////删除相关数据
+        //// 删除相关数据
         deleteRelevantDataOfTask(schedulingCalculateVo.getTaskId());
 
-        ////声明变量
+        //// 声明变量
         List<DateVo> dateVoList = schedulingCalculateVo.getDateVoList();
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy/M/d");
         List<SchedulingDateEntity> dateEntityList = new ArrayList<>();
@@ -326,8 +325,7 @@ public class ShiftSchedulingAlgorithmServiceImpl implements ShiftSchedulingAlgor
         List<ShiftUserEntity> shiftUserEntityList = new ArrayList<>();
 
         for (int i = 0; i < shiftPlanningListList.size(); i++) {
-            ////存储排班工作日相关数据
-            ///存储数据
+            /// 存储排班工作日相关数据
             DateVo dateVo = dateVoList.get(i);
             SchedulingDateEntity schedulingDateEntity = new SchedulingDateEntity();
             try {
@@ -341,42 +339,33 @@ public class ShiftSchedulingAlgorithmServiceImpl implements ShiftSchedulingAlgor
             schedulingDateEntity.setStoreId(storeId);
             schedulingDateEntity.setTaskId(schedulingCalculateVo.getTaskId());
             dateEntityList.add(schedulingDateEntity);
-//            schedulingDateService.save(schedulingDateEntity);
-            ////存储每天对应班次相关数据
+            /// 存储每天对应班次相关数据
             String[] timeFrameArr = dateVo.getTimeFrameArr();
             SimpleDateFormat sdf1 = new SimpleDateFormat("yyyy-MM-dd HH:mm");
-            //存储已分配的班次
+            // 存储已分配的班次
             this.saveAssignedShifts(instance, solution, staffIdList, assignedShiftEntityList, shiftUserEntityList, i, timeFrameArr, sdf1);
-//            System.out.println("---------------------------------------------------------------------------------------------------");
-//            System.out.println("存储已分配班次，班次数量:" + assignedShiftEntityList.size());
-            //未分配的班次
+            // 未分配的班次
             this.saveUnAssignedShifts(instance, solution, unAssignedShiftEntityList, i, timeFrameArr, sdf1);
-//            System.out.println("存储未分配班次，班次数量:" + assignedShiftEntityList.size());
         }
 
-        ////批量存储
-        ///先批量存储任务
+        //// 批量存储
+        /// 先批量存储任务
         schedulingDateService.saveBatch(dateEntityList);
-        ///给班次设置dateId，存储已经分配的班次
+        /// 给班次设置dateId，存储已经分配的班次
         for (SchedulingShiftEntity schedulingShiftEntity : assignedShiftEntityList) {
             schedulingShiftEntity.setSchedulingDateId(dateEntityList.get(Integer.parseInt(schedulingShiftEntity.getSchedulingDateId().toString())).getId());
         }
         schedulingShiftService.saveBatch(assignedShiftEntityList);
-        ///给shiftUser设置班次id
+        /// 给shiftUser设置班次id
         for (int i = 0; i < assignedShiftEntityList.size(); i++) {
             shiftUserEntityList.get(i).setShiftId(assignedShiftEntityList.get(i).getId());
         }
         shiftUserService.saveBatch(shiftUserEntityList);
-        ///给班次设置dateId，存储未分配的班次
+        /// 给班次设置dateId，存储未分配的班次
         for (SchedulingShiftEntity schedulingShiftEntity : unAssignedShiftEntityList) {
             schedulingShiftEntity.setSchedulingDateId(dateEntityList.get(Integer.parseInt(schedulingShiftEntity.getSchedulingDateId().toString())).getId());
         }
         schedulingShiftService.saveBatch(unAssignedShiftEntityList);
-    /*    System.out.println("没有任务班次的员工-------------------------------------------------------------------------------------------");
-        for (String s : staffIdList) {
-            System.out.println(s);
-        }*/
-
     }
 
     /**

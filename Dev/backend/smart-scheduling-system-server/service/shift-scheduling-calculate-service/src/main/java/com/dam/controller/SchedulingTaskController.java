@@ -13,7 +13,6 @@ import com.dam.model.result.R;
 import com.dam.model.vo.scheduling_calculate_service.PassengerFlowVo;
 import com.dam.model.vo.shiftScheduling.TaskCreateTimeTreeItemVo;
 import com.dam.service.SchedulingTaskService;
-import com.dam.service.ShiftSchedulingAlgorithmService;
 import com.dam.utils.JwtUtil;
 import com.dam.utils.PageUtils;
 import com.dam.utils.date.DateUtil;
@@ -40,7 +39,7 @@ import java.util.Map;
  *
  * @author dam
  * @email 1782067308@qq.com
- * @date 2023-03-01 13:58:33
+ * @date 2024-05-24 13:58:33
  */
 @RestController
 @RequestMapping("/scheduling/schedulingTask")
@@ -49,8 +48,6 @@ public class SchedulingTaskController {
     private SchedulingTaskService schedulingTaskService;
     @Autowired
     private EnterpriseFeignService enterpriseFeignService;
-    @Autowired
-    private ShiftSchedulingAlgorithmService shiftSchedulingAlgorithmService;
     private static final String title = "任务管理";
 
     /**
@@ -98,7 +95,6 @@ public class SchedulingTaskController {
     public R listAllDate(HttpServletRequest httpServletRequest) {
         long storeId = Long.parseLong(JwtUtil.getStoreId(httpServletRequest.getHeader("token")));
         List<TaskCreateTimeTreeItemVo> createTimeTreeItemVoList = schedulingTaskService.listAllDate(storeId);
-
         return R.ok().addData("createTimeTreeItemVoList", createTimeTreeItemVoList);
     }
 
@@ -182,7 +178,7 @@ public class SchedulingTaskController {
      * @return
      */
     @RequestMapping("/update/{updateType}")
-    //任务的数据更新，会影响到日历和班次
+    // 任务的数据更新，会影响到日历和班次
     @CacheEvict(value = {RedisConstant.MODULE_SHIFT_SCHEDULING_CALCULATE_SHIFT, RedisConstant.MODULE_SHIFT_SCHEDULING_CALCULATE_DATE}, allEntries = true)
     @OperationLog(title = SchedulingTaskController.title, businessType = BusinessTypeEnum.UPDATE, detail = "#root.args[1]==1?'修改任务信息':'修改工作日数据'")
     public R update(@RequestBody SchedulingTaskEntity schedulingTask, @PathVariable("updateType") Integer updateType) {
