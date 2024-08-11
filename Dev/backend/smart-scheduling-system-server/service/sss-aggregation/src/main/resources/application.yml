@@ -48,6 +48,8 @@ ribbon:
   ConnectTimeout: 30000
 #多线程配置
 sss:
+  register:
+    codeExpiration: 100 #注册验证码过期时间
   thread:
     core-size: 20
     max-size: 200
