@@ -38,6 +38,7 @@
         <validator.version>8.0.0.Final</validator.version>
         <hutool.version>5.8.23</hutool.version>
         <spring-cloud.version>Greenwich.SR6</spring-cloud.version>
+        <hibernate-validator.version>6.2.5.Final</hibernate-validator.version>
     </properties>
 
     <!--配置dependencyManagement锁定依赖的版本，只用来锁定版本，不会执行导入-->
@@ -137,6 +138,11 @@
                 <version>${spring-cloud.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.hibernate.validator</groupId>
+                <artifactId>hibernate-validator</artifactId>
+                <version>${hibernate-validator.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

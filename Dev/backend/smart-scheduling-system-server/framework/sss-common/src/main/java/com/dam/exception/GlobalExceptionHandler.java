@@ -18,6 +18,7 @@ public class GlobalExceptionHandler {
 
     /**
      * 指定出现什么异常执行这个方法
+     *
      * @param e
      * @return
      */
@@ -30,6 +31,7 @@ public class GlobalExceptionHandler {
 
     /**
      * 特定异常
+     *
      * @param e
      * @return
      */
@@ -42,6 +44,7 @@ public class GlobalExceptionHandler {
 
     /**
      * 自定义异常
+     *
      * @param e
      * @return
      */
@@ -83,5 +86,7 @@ public class GlobalExceptionHandler {
         System.out.println(sb.toString());
         return R.error(ResultCodeEnum.ARGUMENT_VALID_ERROR.getCode(), ResultCodeEnum.ARGUMENT_VALID_ERROR.getMessage() + ":<br/>" + sb.toString());
     }
+
+
 
 }

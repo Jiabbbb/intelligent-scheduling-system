@@ -1,28 +1,24 @@
 package com.dam.controller;
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.dam.annotation.OperationLog;
+import com.dam.enums.log.BusinessTypeEnum;
+import com.dam.model.entity.enterprise.FestivalEntity;
+import com.dam.model.result.R;
+import com.dam.service.FestivalService;
+import com.dam.utils.JwtUtil;
+import com.dam.utils.PageUtils;
+import com.dam.valid.groups.AddGroup;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+
+import javax.servlet.http.HttpServletRequest;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.dam.annotation.OperationLog;
-import com.dam.model.entity.enterprise.FestivalEntity;
-import com.dam.enums.log.BusinessTypeEnum;
-import com.dam.model.result.R;
-import com.dam.utils.JwtUtil;
-import com.dam.utils.PageUtils;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
-
-import com.dam.service.FestivalService;
-
-import javax.servlet.http.HttpServletRequest;
 
 
 /**
@@ -82,10 +78,10 @@ public class FestivalController {
     /**
      * 保存
      */
-    @RequestMapping("/save")
+    @PostMapping("/save")
     @OperationLog(title = FestivalController.title, businessType = BusinessTypeEnum.INSERT, detail = "新增节日")
     @PreAuthorize("hasAuthority('bnt.festival.add')")
-    public R save(@RequestBody FestivalEntity festival, HttpServletRequest httpServletRequest) {
+    public R save(@Validated({AddGroup.class}) @RequestBody FestivalEntity festival, HttpServletRequest httpServletRequest) {
         long storeId = Long.parseLong(JwtUtil.getStoreId(httpServletRequest.getHeader("token")));
         festival.setStoreId(storeId);
         festivalService.save(festival);
