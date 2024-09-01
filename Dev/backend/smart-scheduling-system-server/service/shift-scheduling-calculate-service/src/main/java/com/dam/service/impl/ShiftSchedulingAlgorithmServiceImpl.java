@@ -87,8 +87,6 @@ public class ShiftSchedulingAlgorithmServiceImpl implements ShiftSchedulingAlgor
             Solution solution = new IntelligentSchedulingPureAlgo().solve(instance, phaseOne, phaseTwo, parameter);
             long end = System.currentTimeMillis();
             this.saveSolutionToDatabase(storeId, schedulingCalculateVo, instance, solution, end - start);
-//            System.out.println(solution.getTotalMinute());
-//            System.out.println(solution.getShiftPlanningListList().size());
             message.put("isSuccess", 1);
             message.put("calculateTime", end - start);
         } catch (Exception e) {
@@ -96,13 +94,12 @@ public class ShiftSchedulingAlgorithmServiceImpl implements ShiftSchedulingAlgor
             message.put("isSuccess", 0);
             message.put("cause", e.getMessage());
             SchedulingTaskEntity schedulingTaskEntity = schedulingTaskService.getById(schedulingCalculateVo.getTaskId());
-            //todo 判断是计算成功还是失败
-            //修改任务状态
+            // 修改任务状态
             schedulingTaskEntity.setStatus(3);
             schedulingTaskService.updateById(schedulingTaskEntity);
             message.put("calculateTime", System.currentTimeMillis() - start);
         }
-        //发送消息给前端
+        // 发送消息给前端
         if (isSendMessage) {
             webSocketServer.sendMessage(JSON.toJSONString(message), WebSocketServer.tokenAndSessionMap.get(token));
         }
