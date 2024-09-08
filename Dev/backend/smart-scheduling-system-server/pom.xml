@@ -83,12 +83,12 @@
                 <scope>import</scope>
             </dependency>
             <!-- 使用配置文件，该工具可以起到提示作用-->
-            <dependency>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-configuration-processor</artifactId>
-                <optional>true</optional>
-                <version>${processor.version}</version>
-            </dependency>
+<!--            <dependency>-->
+<!--                <groupId>org.springframework.boot</groupId>-->
+<!--                <artifactId>spring-boot-configuration-processor</artifactId>-->
+<!--                <optional>true</optional>-->
+<!--                <version>${processor.version}</version>-->
+<!--            </dependency>-->
             <!-- 必须要在父工程这里管理这个，不然会出现两个版本的包-->
             <dependency>
                 <groupId>net.java.dev.jna</groupId>

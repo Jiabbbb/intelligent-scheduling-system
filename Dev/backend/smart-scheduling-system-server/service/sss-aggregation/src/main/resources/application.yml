@@ -58,3 +58,7 @@ sss:
     enable: true
     time-window: 1
     max-access-count: 100
+  cache:
+    redis:
+      value-timeout: 5
+      value-time-unit: days
