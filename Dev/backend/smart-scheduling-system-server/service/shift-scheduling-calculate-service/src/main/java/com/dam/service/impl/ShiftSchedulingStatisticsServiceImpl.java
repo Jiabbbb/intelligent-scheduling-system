@@ -56,7 +56,7 @@ public class ShiftSchedulingStatisticsServiceImpl implements ShiftSchedulingStat
      * @return
      */
     @Override
-    @Cacheable(value = {RedisConstant.MODULE_SHIFT_SCHEDULING_CALCULATE_ENTERPRISE_STATISTIC}, key = "#root.targetClass+'-'+#root.method.name+'-'+#root.args[0]+'-'+#root.args[1]+'-'+#root.args[2]", sync = true)
+//    @Cacheable(value = {RedisConstant.MODULE_SHIFT_SCHEDULING_CALCULATE_ENTERPRISE_STATISTIC}, key = "#root.targetClass+'-'+#root.method.name+'-'+#root.args[0]+'-'+#root.args[1]+'-'+#root.args[2]", sync = true)
     public List<StoreAverageStaffWorkTimeVo> getStoreAverageStaffWorkTime(Integer year, Integer month, Long enterpriseId) {
 
         List<StoreAverageStaffWorkTimeVo> storeAverageStaffWorkTimeVoList = new ArrayList<>();
@@ -105,7 +105,7 @@ public class ShiftSchedulingStatisticsServiceImpl implements ShiftSchedulingStat
      * @return
      */
     @Override
-    @Cacheable(value = {RedisConstant.MODULE_SHIFT_SCHEDULING_CALCULATE_ENTERPRISE_STATISTIC}, key = "#root.targetClass+'-'+#root.method.name+'-'+#root.args[0]+'-'+#root.args[1]+'-'+#root.args[2]", sync = true)
+//    @Cacheable(value = {RedisConstant.MODULE_SHIFT_SCHEDULING_CALCULATE_ENTERPRISE_STATISTIC}, key = "#root.targetClass+'-'+#root.method.name+'-'+#root.args[0]+'-'+#root.args[1]+'-'+#root.args[2]", sync = true)
     public List<StoreShiftNumAndAllocationRateVo> getStoreShiftNumAndAllocationRate(Integer year, Integer month, Long enterpriseId) {
         List<StoreShiftNumAndAllocationRateVo> storeShiftNumAndAllocationRateVoList = new ArrayList<>();
         Date[] dateArr = DateUtil.getStartAndEndDateOfMonth(year, month);
@@ -145,7 +145,7 @@ public class ShiftSchedulingStatisticsServiceImpl implements ShiftSchedulingStat
      * @return
      */
     @Override
-    @Cacheable(value = {RedisConstant.MODULE_SHIFT_SCHEDULING_CALCULATE_ENTERPRISE_STATISTIC}, key = "#root.targetClass+'-'+#root.method.name+'-'+#root.args[0]+'-'+#root.args[1]+'-'+#root.args[2]", sync = true)
+//    @Cacheable(value = {RedisConstant.MODULE_SHIFT_SCHEDULING_CALCULATE_ENTERPRISE_STATISTIC}, key = "#root.targetClass+'-'+#root.method.name+'-'+#root.args[0]+'-'+#root.args[1]+'-'+#root.args[2]", sync = true)
     public List<StoreAveragePassengerFlowVo> getAveragePassengerFlow(Integer year, Integer month, Long enterpriseId) {
         List<StoreAveragePassengerFlowVo> storeAveragePassengerFlowVoList = new ArrayList<>();
         Date[] dateArr = DateUtil.getStartAndEndDateOfMonth(year, month);
@@ -199,7 +199,7 @@ public class ShiftSchedulingStatisticsServiceImpl implements ShiftSchedulingStat
      * @return
      */
     @Override
-    @Cacheable(value = {RedisConstant.MODULE_SHIFT_SCHEDULING_CALCULATE_ENTERPRISE_STATISTIC}, key = "#root.targetClass+'-'+#root.method.name+'-'+#root.args[0]+'-'+#root.args[1]+'-'+#root.args[2]", sync = true)
+//    @Cacheable(value = {RedisConstant.MODULE_SHIFT_SCHEDULING_CALCULATE_ENTERPRISE_STATISTIC}, key = "#root.targetClass+'-'+#root.method.name+'-'+#root.args[0]+'-'+#root.args[1]+'-'+#root.args[2]", sync = true)
     public List<TotalLunchNumAndDinnerNumVo> getTotalLunchNumAndDinnerNum(Integer year, Integer month, Long enterpriseId) {
         List<TotalLunchNumAndDinnerNumVo> totalLunchNumAndDinnerNumVoList = new ArrayList<>();
         Date[] dateArr = DateUtil.getStartAndEndDateOfMonth(year, month);
@@ -238,7 +238,7 @@ public class ShiftSchedulingStatisticsServiceImpl implements ShiftSchedulingStat
      * @return
      */
     @Override
-    @Cacheable(value = {RedisConstant.MODULE_SHIFT_SCHEDULING_CALCULATE_ENTERPRISE_STATISTIC}, key = "#root.targetClass+'-'+#root.method.name+'-'+#root.args[0]", sync = true)
+//    @Cacheable(value = {RedisConstant.MODULE_SHIFT_SCHEDULING_CALCULATE_ENTERPRISE_STATISTIC}, key = "#root.targetClass+'-'+#root.method.name+'-'+#root.args[0]", sync = true)
     public StatisticsVo getStatisticsVoByEnterpriseId(Long enterpriseId) {
         Date date = new Date();
         DateUtil.DateEntity dateEntity = DateUtil.parseDate(date);
