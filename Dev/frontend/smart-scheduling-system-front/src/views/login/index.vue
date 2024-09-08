@@ -213,6 +213,7 @@ import uuidApi from '@/utils/uuid'
 //组件
 import verificationCode from './verificationCode.vue'
 import store from "@/store";
+import mouseStar from "@/utils/mouseStar";
 
 export default {
   name: 'SmartSchedulingSystemIndex',
@@ -353,6 +354,7 @@ export default {
   },
 
   mounted() {
+    mouseStar.drawStar();
     /**
      * 开启星球的动画事件
      */
