@@ -1,12 +1,12 @@
 package com.dam;
 
 import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.TypeReference;
 import com.dam.config.RedisDistributedProperties;
 import com.dam.core.CacheGetFilter;
 import com.dam.core.CacheGetIfAbsent;
 import com.dam.core.CacheLoader;
 import com.dam.toolkit.CacheUtil;
-import com.dam.toolkit.FastJson2Util;
 import com.google.common.collect.Lists;
 import lombok.RequiredArgsConstructor;
 import org.redisson.api.RBloomFilter;
@@ -43,22 +43,21 @@ public class StringRedisTemplateProxy implements DistributedCache {
     /**
      * 从Redis缓存中获取指定类型的对象。
      *
-     * @param key   缓存键名，用于标识缓存条目
-     * @param clazz 指定的类类型，用于将字符串形式的缓存转换为目标对象类型
-     * @param <T>   泛型类型，表示期望的返回对象类型
+     * @param key           缓存键名，用于标识缓存条目
+     * @param typeReference 指定的类类型，用于将字符串形式的缓存转换为目标对象类型
      * @return 转换后的对象，如果缓存中没有对应键的值，则返回null
      */
-    @Override
-    public <T> T get(String key, Class<T> clazz) {
+    public Object get(String key, TypeReference typeReference) {
         String value = stringRedisTemplate.opsForValue().get(key);
 
+        Class rawType = typeReference.getRawType();
         // 如果目标类型是String，直接返回获取到的字符串值
-        if (String.class.isAssignableFrom(clazz)) {
-            return (T) value;
+        if (String.class.isAssignableFrom(rawType)) {
+            return value;
         }
 
         // 否则，使用Fastjson2将JSON格式的字符串解析为目标类型对象
-        return JSON.parseObject(value, FastJson2Util.buildType(clazz));
+        return JSON.parseObject(value, typeReference);
     }
 
     /**
@@ -67,7 +66,7 @@ public class StringRedisTemplateProxy implements DistributedCache {
      * @param keys
      * @return
      */
-    @Override
+
     public Boolean putIfAllAbsent(@NotNull Collection<String> keys) {
         // 创建或获取一个单例的Lua脚本实例，该脚本用于在Redis中执行特定的操作
         // 如果单例中还没有这个脚本，则创建一个新的脚本实例
@@ -81,12 +80,10 @@ public class StringRedisTemplateProxy implements DistributedCache {
         return result != null && result;
     }
 
-    @Override
     public Boolean delete(String key) {
         return stringRedisTemplate.delete(key);
     }
 
-    @Override
     public Boolean deleteByPrefix(String keyPrefix) {
         // 根据给定的前缀构建匹配模式，* 是一个通配符，匹配任意数量的字符
         String pattern = keyPrefix + "*";
@@ -126,7 +123,6 @@ public class StringRedisTemplateProxy implements DistributedCache {
         return true;
     }
 
-    @Override
     public Long delete(Collection<String> keys) {
         return stringRedisTemplate.delete(keys);
     }
@@ -135,18 +131,17 @@ public class StringRedisTemplateProxy implements DistributedCache {
      * 定义一个泛型方法，该方法用于从缓存中获取数据，如果缓存中没有数据，则通过提供的加载器加载数据
      *
      * @param key
-     * @param clazz
+     * @param typeReference
      * @param cacheLoader
      * @param timeout
      * @param timeUnit
      * @param <T>
      * @return
      */
-    @Override
-    public <T> T get(@NotBlank String key, Class<T> clazz, CacheLoader<T> cacheLoader, long timeout, TimeUnit timeUnit) {
+    public <T> Object get(@NotBlank String key, TypeReference typeReference, CacheLoader<T> cacheLoader, long timeout, TimeUnit timeUnit) {
 
         // 尝试从缓存中获取与给定键 'key' 相关的对象，并将它转换为类型 'clazz'
-        T result = get(key, clazz);
+        Object result = get(key, typeReference);
 
         // 检查获取到的结果是否非空或非空白字符串（如果 'result' 是字符串的话）
         if (!CacheUtil.isNullOrBlank(result)) {
@@ -165,7 +160,7 @@ public class StringRedisTemplateProxy implements DistributedCache {
      *
      * @param <T>              泛型类型，指定返回值的数据类型
      * @param key              缓存键名
-     * @param clazz            返回值的类类型，用于反序列化缓存值
+     * @param typeReference    返回值的类类型，用于反序列化缓存值
      * @param cacheLoader      缓存加载器，当缓存中没有数据时用于加载数据
      * @param timeout          设置缓存项的有效期
      * @param timeUnit         指定有效期的时间单位
@@ -174,11 +169,11 @@ public class StringRedisTemplateProxy implements DistributedCache {
      * @param cacheGetIfAbsent 当缓存及数据库均无数据时，执行的操作
      * @return 缓存中的数据或者通过缓存加载器加载的数据
      */
-    @Override
-    public <T> T safeGet(String key, Class<T> clazz, CacheLoader<T> cacheLoader, long timeout, TimeUnit timeUnit,
-                         RBloomFilter<String> bloomFilter, CacheGetFilter<String> cacheGetFilter, CacheGetIfAbsent<String> cacheGetIfAbsent) {
+
+    public <T> Object safeGet(String key, TypeReference typeReference, CacheLoader<T> cacheLoader, long timeout, TimeUnit timeUnit,
+                              RBloomFilter<String> bloomFilter, CacheGetFilter<String> cacheGetFilter, CacheGetIfAbsent<String> cacheGetIfAbsent) {
         // 尝试从缓存中获取与给定键 'key' 相关联的对象，并尝试将其转换为 'clazz' 类型
-        T result = get(key, clazz);
+        Object result = get(key, typeReference);
 
         // 缓存结果不等于空或空字符串直接返回；
         // 通过函数判断是否返回空，为了适配布隆过滤器无法删除的场景；
@@ -195,7 +190,7 @@ public class StringRedisTemplateProxy implements DistributedCache {
         lock.lock();
         try {
             // 双重判定锁，减轻获得分布式锁后线程访问数据库压力
-            if (CacheUtil.isNullOrBlank(result = get(key, clazz))) {
+            if (CacheUtil.isNullOrBlank(result = get(key, typeReference))) {
                 // 如果访问 cacheLoader 加载数据为空，执行后续操作
                 if (CacheUtil.isNullOrBlank(result = loadAndSet(key, cacheLoader, timeout, timeUnit, true, bloomFilter))) {
                     // 后续操作
@@ -209,7 +204,7 @@ public class StringRedisTemplateProxy implements DistributedCache {
         return result;
     }
 
-    @Override
+
     public void put(String key, Object value, long timeout, TimeUnit timeUnit) {
         String actual = value instanceof String ? (String) value : JSON.toJSONString(value);
         stringRedisTemplate.opsForValue().set(key, actual, timeout, timeUnit);
@@ -224,7 +219,7 @@ public class StringRedisTemplateProxy implements DistributedCache {
      * @param timeUnit
      * @param bloomFilter
      */
-    @Override
+
     public void safePut(String key, Object value, long timeout, TimeUnit timeUnit, RBloomFilter<String> bloomFilter) {
         put(key, value, timeout, timeUnit);
         if (bloomFilter != null) {
@@ -232,12 +227,12 @@ public class StringRedisTemplateProxy implements DistributedCache {
         }
     }
 
-    @Override
+
     public Boolean hasKey(String key) {
         return stringRedisTemplate.hasKey(key);
     }
 
-    @Override
+
     public Object getInstance() {
         return stringRedisTemplate;
     }
@@ -248,7 +243,7 @@ public class StringRedisTemplateProxy implements DistributedCache {
      * @param keys
      * @return
      */
-    @Override
+
     public Long countExistingKeys(String... keys) {
         // countExistingKeys 方法接受一个键的列表，并返回这些键中存在于 Redis 中的数量
         return stringRedisTemplate.countExistingKeys(Lists.newArrayList(keys));
@@ -287,61 +282,62 @@ public class StringRedisTemplateProxy implements DistributedCache {
     }
 
     //--------------------------------------------重载方法--------------------------------------------
-    @Override
-    public <T> T safeGet(@NotBlank String key, Class<T> clazz, CacheLoader<T> cacheLoader, long timeout) {
-        return safeGet(key, clazz, cacheLoader, timeout, redisProperties.getValueTimeUnit());
-    }
 
     @Override
-    public <T> T safeGet(@NotBlank String key, Class<T> clazz, CacheLoader<T> cacheLoader, long timeout, TimeUnit timeUnit) {
-        return safeGet(key, clazz, cacheLoader, timeout, timeUnit, null);
+    public <T> Object get(String key, TypeReference typeReference, CacheLoader<T> cacheLoader, long timeout) {
+        return get(key, typeReference, cacheLoader, timeout, redisProperties.getValueTimeUnit());
+
     }
 
-    @Override
-    public <T> T safeGet(@NotBlank String key, Class<T> clazz, CacheLoader<T> cacheLoader, long timeout, RBloomFilter<String> bloomFilter) {
-        return safeGet(key, clazz, cacheLoader, timeout, bloomFilter, null, null);
+    public <T> Object safeGet(@NotBlank String key, TypeReference typeReference, CacheLoader<T> cacheLoader, long timeout) {
+        return safeGet(key, typeReference, cacheLoader, timeout, redisProperties.getValueTimeUnit());
     }
 
-    @Override
-    public <T> T safeGet(@NotBlank String key, Class<T> clazz, CacheLoader<T> cacheLoader, long timeout, TimeUnit timeUnit, RBloomFilter<String> bloomFilter) {
-        return safeGet(key, clazz, cacheLoader, timeout, timeUnit, bloomFilter, null, null);
+
+    public <T> Object safeGet(@NotBlank String key, TypeReference typeReference, CacheLoader<T> cacheLoader, long timeout, TimeUnit timeUnit) {
+        return safeGet(key, typeReference, cacheLoader, timeout, timeUnit, null);
     }
 
-    @Override
-    public <T> T safeGet(String key, Class<T> clazz, CacheLoader<T> cacheLoader, long timeout, RBloomFilter<String> bloomFilter, CacheGetFilter<String> cacheCheckFilter) {
-        return safeGet(key, clazz, cacheLoader, timeout, redisProperties.getValueTimeUnit(), bloomFilter, cacheCheckFilter, null);
+
+    public <T> Object safeGet(@NotBlank String key, TypeReference typeReference, CacheLoader<T> cacheLoader, long timeout, RBloomFilter<String> bloomFilter) {
+        return safeGet(key, typeReference, cacheLoader, timeout, bloomFilter, null, null);
     }
 
-    @Override
-    public <T> T safeGet(String key, Class<T> clazz, CacheLoader<T> cacheLoader, long timeout, TimeUnit timeUnit, RBloomFilter<String> bloomFilter, CacheGetFilter<String> cacheCheckFilter) {
-        return safeGet(key, clazz, cacheLoader, timeout, timeUnit, bloomFilter, cacheCheckFilter, null);
+
+    public <T> Object safeGet(@NotBlank String key, TypeReference typeReference, CacheLoader<T> cacheLoader, long timeout, TimeUnit timeUnit, RBloomFilter<String> bloomFilter) {
+        return safeGet(key, typeReference, cacheLoader, timeout, timeUnit, bloomFilter, null, null);
     }
 
-    @Override
-    public <T> T safeGet(String key, Class<T> clazz, CacheLoader<T> cacheLoader, long timeout,
-                         RBloomFilter<String> bloomFilter, CacheGetFilter<String> cacheGetFilter, CacheGetIfAbsent<String> cacheGetIfAbsent) {
-        return safeGet(key, clazz, cacheLoader, timeout, redisProperties.getValueTimeUnit(), bloomFilter, cacheGetFilter, cacheGetIfAbsent);
+
+    public <T> Object safeGet(String key, TypeReference typeReference, CacheLoader<T> cacheLoader, long timeout, RBloomFilter<String> bloomFilter, CacheGetFilter<String> cacheCheckFilter) {
+        return safeGet(key, typeReference, cacheLoader, timeout, redisProperties.getValueTimeUnit(), bloomFilter, cacheCheckFilter, null);
     }
 
-    @Override
+
+    public <T> Object safeGet(String key, TypeReference typeReference, CacheLoader<T> cacheLoader, long timeout, TimeUnit timeUnit, RBloomFilter<String> bloomFilter, CacheGetFilter<String> cacheCheckFilter) {
+        return safeGet(key, typeReference, cacheLoader, timeout, timeUnit, bloomFilter, cacheCheckFilter, null);
+    }
+
+
+    public <T> Object safeGet(String key, TypeReference typeReference, CacheLoader<T> cacheLoader, long timeout,
+                              RBloomFilter<String> bloomFilter, CacheGetFilter<String> cacheGetFilter, CacheGetIfAbsent<String> cacheGetIfAbsent) {
+        return safeGet(key, typeReference, cacheLoader, timeout, redisProperties.getValueTimeUnit(), bloomFilter, cacheGetFilter, cacheGetIfAbsent);
+    }
+
+
     public void safePut(String key, Object value, long timeout, RBloomFilter<String> bloomFilter) {
         safePut(key, value, timeout, redisProperties.getValueTimeUnit(), bloomFilter);
     }
 
-    @Override
+
     public void put(String key, Object value) {
         // 将数据存入缓存，因为没有设置过期时间，默认使用配置文件中的过期时间
         put(key, value, redisProperties.getValueTimeout());
     }
 
-    @Override
+
     public void put(String key, Object value, long timeout) {
         put(key, value, timeout, redisProperties.getValueTimeUnit());
-    }
-
-    @Override
-    public <T> T get(@NotBlank String key, Class<T> clazz, CacheLoader<T> cacheLoader, long timeout) {
-        return get(key, clazz, cacheLoader, timeout, redisProperties.getValueTimeUnit());
     }
 
 }

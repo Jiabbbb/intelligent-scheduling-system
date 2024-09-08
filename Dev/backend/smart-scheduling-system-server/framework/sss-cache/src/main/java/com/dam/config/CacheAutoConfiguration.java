@@ -1,7 +1,6 @@
 package com.dam.config;
 
 import com.dam.RedisKeySerializer;
-import com.dam.StringRedisTemplateDamProxy;
 import com.dam.StringRedisTemplateProxy;
 import lombok.AllArgsConstructor;
 import org.redisson.api.RBloomFilter;
@@ -70,24 +69,13 @@ public class CacheAutoConfiguration {
      * @return 增强后的StringRedisTemplate代理实例
      */
     @Bean(name = "distributedCache")
-    public StringRedisTemplateProxy stringRedisTemplateProxy(RedisKeySerializer redisKeySerializer,
-                                                             StringRedisTemplate stringRedisTemplate,
-                                                             RedissonClient redissonClient) {
-        System.out.println("配置distributedCache");
-        // 设置StringRedisTemplate的Key序列化器
-        stringRedisTemplate.setKeySerializer(redisKeySerializer);
-        // 返回StringRedisTemplate的代理对象
-        return new StringRedisTemplateProxy(stringRedisTemplate, redisDistributedProperties, redissonClient);
-    }
-
-    @Bean(name = "damDistributedCache")
-    public StringRedisTemplateDamProxy StringRedisTemplateDamProxy(RedisKeySerializer redisKeySerializer,
+    public StringRedisTemplateProxy StringRedisTemplateDamProxy(RedisKeySerializer redisKeySerializer,
                                                                 StringRedisTemplate stringRedisTemplate,
                                                                 RedissonClient redissonClient) {
 //        System.out.println("配置distributedCache");
         // 设置StringRedisTemplate的Key序列化器
         stringRedisTemplate.setKeySerializer(redisKeySerializer);
         // 返回StringRedisTemplate的代理对象
-        return new StringRedisTemplateDamProxy(stringRedisTemplate, redisDistributedProperties, redissonClient);
+        return new StringRedisTemplateProxy(stringRedisTemplate, redisDistributedProperties, redissonClient);
     }
 }

@@ -1,5 +1,7 @@
 package com.dam;
 
+import com.alibaba.fastjson2.TypeReference;
+
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import java.util.Collection;
@@ -12,7 +14,7 @@ public interface Cache {
     /**
      * 获取缓存
      */
-    <T> T get(@NotBlank String key, Class<T> clazz);
+    <T> Object get(@NotBlank String key, TypeReference typeReference);
 
     /**
      * 放入缓存

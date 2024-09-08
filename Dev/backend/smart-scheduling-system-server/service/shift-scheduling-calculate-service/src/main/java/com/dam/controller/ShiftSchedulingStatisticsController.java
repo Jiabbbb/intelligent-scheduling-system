@@ -1,7 +1,7 @@
 package com.dam.controller;
 
 import com.alibaba.fastjson2.TypeReference;
-import com.dam.StringRedisTemplateDamProxy;
+import com.dam.StringRedisTemplateProxy;
 import com.dam.model.result.R;
 import com.dam.model.vo.statistics.enterpriseManager.*;
 import com.dam.model.vo.statistics.storeManager.AverageWorkTimeVo;
@@ -34,8 +34,8 @@ public class ShiftSchedulingStatisticsController {
     @Autowired
     private ShiftSchedulingStatisticsService shiftSchedulingStatisticsService;
     @Autowired
-    @Qualifier("damDistributedCache")
-    private StringRedisTemplateDamProxy damDistributedCache;
+    @Qualifier("distributedCache")
+    private StringRedisTemplateProxy distributedCache;
 
     /**
      * 获取指定月份的各门店的员工日均工作时长 员工日均工作时长 = ∑(当天班次总工作时长/当天参与工作的员工数量)/该月工作日数量
@@ -49,7 +49,7 @@ public class ShiftSchedulingStatisticsController {
         long start = System.currentTimeMillis();
         Long enterpriseId = Long.parseLong(JwtUtil.getEnterpriseId(httpServletRequest.getHeader("token")));
 
-        Map<String, Object> resultMap = (Map<String, Object>) damDistributedCache.safeGet(
+        Map<String, Object> resultMap = (Map<String, Object>) distributedCache.safeGet(
                 MODULE_SHIFT_SCHEDULING_CALCULATE_ENTERPRISE_STATISTIC + "getStoreAverageStaffWorkTime:" + enterpriseId + "_" + year + "_" + month,
                 new TypeReference<Map<String, Object>>() {
                 },
@@ -87,7 +87,7 @@ public class ShiftSchedulingStatisticsController {
         long start = System.currentTimeMillis();
         Long enterpriseId = Long.parseLong(JwtUtil.getEnterpriseId(httpServletRequest.getHeader("token")));
 
-        Map<String, Object> resultMap = (Map<String, Object>) damDistributedCache.safeGet(
+        Map<String, Object> resultMap = (Map<String, Object>) distributedCache.safeGet(
                 MODULE_SHIFT_SCHEDULING_CALCULATE_ENTERPRISE_STATISTIC + "getStoreShiftNumAndAllocationRate:" + enterpriseId + "_" + year + "_" + month,
                 new TypeReference<Map<String, Object>>() {
                 },
@@ -129,7 +129,7 @@ public class ShiftSchedulingStatisticsController {
         long start = System.currentTimeMillis();
         Long enterpriseId = Long.parseLong(JwtUtil.getEnterpriseId(httpServletRequest.getHeader("token")));
 
-        Map<String, Object> resultMap = (Map<String, Object>) damDistributedCache.safeGet(
+        Map<String, Object> resultMap = (Map<String, Object>) distributedCache.safeGet(
                 MODULE_SHIFT_SCHEDULING_CALCULATE_ENTERPRISE_STATISTIC + "getAveragePassengerFlow:" + enterpriseId + "_" + year + "_" + month,
                 new TypeReference<Map<String, Object>>() {
                 },
@@ -167,7 +167,7 @@ public class ShiftSchedulingStatisticsController {
         long start = System.currentTimeMillis();
         Long enterpriseId = Long.parseLong(JwtUtil.getEnterpriseId(httpServletRequest.getHeader("token")));
 
-        Map<String, Object> resultMap = (Map<String, Object>) damDistributedCache.safeGet(
+        Map<String, Object> resultMap = (Map<String, Object>) distributedCache.safeGet(
                 MODULE_SHIFT_SCHEDULING_CALCULATE_ENTERPRISE_STATISTIC + "getTotalLunchNumAndDinnerNum:" + enterpriseId + "_" + year + "_" + month,
                 new TypeReference<Map<String, Object>>() {
                 },
@@ -206,7 +206,7 @@ public class ShiftSchedulingStatisticsController {
     public R getStatisticsVoByEnterpriseId(HttpServletRequest httpServletRequest) {
         long start = System.currentTimeMillis();
         Long enterpriseId = Long.parseLong(JwtUtil.getEnterpriseId(httpServletRequest.getHeader("token")));
-        StatisticsVo statisticsVo = (StatisticsVo) damDistributedCache.safeGet(
+        StatisticsVo statisticsVo = (StatisticsVo) distributedCache.safeGet(
                 MODULE_SHIFT_SCHEDULING_CALCULATE_ENTERPRISE_STATISTIC + "getStatisticsVoByEnterpriseId:" + enterpriseId,
                 new TypeReference<StatisticsVo>() {
                 },
@@ -228,7 +228,7 @@ public class ShiftSchedulingStatisticsController {
         long start = System.currentTimeMillis();
         Long storeId = Long.parseLong(JwtUtil.getStoreId(httpServletRequest.getHeader("token")));
 
-        StatisticsVo statisticsVo = (StatisticsVo) damDistributedCache.safeGet(
+        StatisticsVo statisticsVo = (StatisticsVo) distributedCache.safeGet(
                 MODULE_SHIFT_SCHEDULING_CALCULATE_STORE_STATISTIC + "getStatisticsVoByStoreId:" + storeId,
                 new TypeReference<StatisticsVo>() {
                 },
@@ -251,7 +251,7 @@ public class ShiftSchedulingStatisticsController {
         long start = System.currentTimeMillis();
         Long storeId = Long.parseLong(JwtUtil.getStoreId(httpServletRequest.getHeader("token")));
 
-        Map<String, Object> resultMap = (Map<String, Object>) damDistributedCache.safeGet(
+        Map<String, Object> resultMap = (Map<String, Object>) distributedCache.safeGet(
                 MODULE_SHIFT_SCHEDULING_CALCULATE_STORE_STATISTIC + "getMonthAverageStaffWorkTime:" + storeId + "_" + year,
                 new TypeReference<Map<String, Object>>() {
                 },
@@ -288,7 +288,7 @@ public class ShiftSchedulingStatisticsController {
         long start = System.currentTimeMillis();
         Long storeId = Long.parseLong(JwtUtil.getStoreId(httpServletRequest.getHeader("token")));
 
-        Map<String, Object> resultMap = (Map<String, Object>) damDistributedCache.safeGet(
+        Map<String, Object> resultMap = (Map<String, Object>) distributedCache.safeGet(
                 MODULE_SHIFT_SCHEDULING_CALCULATE_STORE_STATISTIC + "getMonthTotalLunchNumAndDinnerNum:" + storeId + "_" + year,
                 new TypeReference<Map<String, Object>>() {
                 },
@@ -329,7 +329,7 @@ public class ShiftSchedulingStatisticsController {
         long start = System.currentTimeMillis();
         Long storeId = Long.parseLong(JwtUtil.getStoreId(httpServletRequest.getHeader("token")));
 
-        Map<String, Object> resultMap = (Map<String, Object>) damDistributedCache.safeGet(
+        Map<String, Object> resultMap = (Map<String, Object>) distributedCache.safeGet(
                 MODULE_SHIFT_SCHEDULING_CALCULATE_STORE_STATISTIC + "getMonthShiftNumAndAllocationRate:" + storeId + "_" + year,
                 new TypeReference<Map<String, Object>>() {
                 },
@@ -372,7 +372,7 @@ public class ShiftSchedulingStatisticsController {
         long start = System.currentTimeMillis();
         Long storeId = Long.parseLong(JwtUtil.getStoreId(httpServletRequest.getHeader("token")));
 
-        Map<String, Object> resultMap = (Map<String, Object>) damDistributedCache.safeGet(
+        Map<String, Object> resultMap = (Map<String, Object>) distributedCache.safeGet(
                 MODULE_SHIFT_SCHEDULING_CALCULATE_STORE_STATISTIC + "getUserWorkTime:" + storeId + "_" + year,
                 new TypeReference<Map<String, Object>>() {
                 },
