@@ -1,6 +1,6 @@
 <template>
     <div class="by-app-footer">
-        Copyright&nbsp;&nbsp;&copy;2023&nbsp;&nbsp;智能排班系统&nbsp;&nbsp;All&nbsp;Rights&nbsp;Reserved
+        Copyright&nbsp;&nbsp;&copy;2024&nbsp;&nbsp;HelloDam&nbsp;&nbsp;All&nbsp;Rights&nbsp;Reserved
     </div>
 </template>
 
