@@ -82,3 +82,9 @@
 页面代码仓库：[页面源码仓库](https://gitee.com/mao-yongyao/login-page-seven)
 
 (项目开源之前已经和博主沟通)
+
+##### 后端代码
+后端中的部分组件代码来源于马哥开源项目 12306、shortlink 的代码，本人只是根据自己的理解进行少量修改，添加详细注释后应用到智能排班系统中。项目含金量较高，推荐感兴趣的朋友们去学习一下。
+> https://gitee.com/nageoffer/shortlink
+> https://gitee.com/nageoffer/12306
+
