@@ -99,7 +99,7 @@
 #### 引用说明
 ##### 前端页面
 
-<img src="Picture/%E5%B0%8F%E7%99%BD%E7%99%BB%E5%BD%95%E9%A1%B5.png" width="400" height="auto" />
+<img src="Picture/%E5%B0%8F%E7%99%BD%E7%99%BB%E5%BD%95%E9%A1%B5.png" width="800" height="auto" />
 
 
 
