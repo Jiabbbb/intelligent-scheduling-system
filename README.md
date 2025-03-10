@@ -16,7 +16,8 @@
 
 #### 软件架构
 
-![输入图片说明](Picture/%E6%9E%B6%E6%9E%84%E5%9B%BE.png){width=50% height=50%}
+![输入图片说明](Picture/%E6%9E%B6%E6%9E%84%E5%9B%BE.png)
+<img src="Picture/%E6%9E%B6%E6%9E%84%E5%9B%BE.png" width="300" height="200" />
 
 #### 使用说明
 关于项目文件结构说明、启动说明、环境说明……，请查看下面文章
