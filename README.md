@@ -16,12 +16,12 @@
 
 #### 软件架构
 
-![输入图片说明](Picture/%E6%9E%B6%E6%9E%84%E5%9B%BE.png)
+![输入图片说明](Picture/%E6%9E%B6%E6%9E%84%E5%9B%BE.png){width=50% height=50%}
 
 #### 使用说明
 关于项目文件结构说明、启动说明、环境说明……，请查看下面文章
 
-- [智能排班系统 【后端项目结构介绍+开发环境介绍+项目启动】](https://blog.csdn.net/laodanqiu/article/details/130779899){width=50% height=50%}
+- [智能排班系统 【后端项目结构介绍+开发环境介绍+项目启动】](https://blog.csdn.net/laodanqiu/article/details/130779899)
 - [智能排班系统 【前端项目结构介绍+开发环境介绍+项目启动】](https://blog.csdn.net/laodanqiu/article/details/131071836)
 - [智能排班系统 【技术选型与工具版本】](https://blog.csdn.net/laodanqiu/article/details/130774792)
 - [智能排班系统 【数据库设计】](https://blog.csdn.net/laodanqiu/article/details/130772798)
