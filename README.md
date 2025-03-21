@@ -25,15 +25,28 @@
 #### 使用说明
 关于项目文件结构说明、启动说明、环境说明……，请查看下面文章
 
-- [智能排班系统 【后端项目结构介绍+开发环境介绍+项目启动】](https://blog.csdn.net/laodanqiu/article/details/130779899)
-- [智能排班系统 【前端项目结构介绍+开发环境介绍+项目启动】](https://blog.csdn.net/laodanqiu/article/details/131071836)
-- [智能排班系统 【技术选型与工具版本】](https://blog.csdn.net/laodanqiu/article/details/130774792)
-- [智能排班系统 【数据库设计】](https://blog.csdn.net/laodanqiu/article/details/130772798)
-- [智能排班系统 【系统功能介绍、操作说明】(一)](https://blog.csdn.net/laodanqiu/article/details/130772663)
-- [智能排班系统 【系统功能介绍、操作说明】(二)](https://blog.csdn.net/laodanqiu/article/details/130890043)
-- [智能排班系统 【系统功能介绍、操作说明】(三)](https://blog.csdn.net/laodanqiu/article/details/130890625)
-- [智能排班系统 【管理系统部署上线】](https://blog.csdn.net/laodanqiu/article/details/130359161)
-- [智能排班系统 【聚合服务开发】](https://blog.csdn.net/laodanqiu/article/details/136473242)
+- [开源说明](https://hellodam.blog.csdn.net/article/details/130762971)
+- [管理系统功能、操作说明（上篇）](https://hellodam.blog.csdn.net/article/details/130772663)
+- [管理系统功能、操作说明（中篇）](https://hellodam.blog.csdn.net/article/details/130890043)
+- [管理系统功能、操作说明（下篇）](https://hellodam.blog.csdn.net/article/details/130890625)
+- [后端项目结构介绍+开发环境介绍+项目启动](https://hellodam.blog.csdn.net/article/details/130779899)
+- [web前端/小程序结构介绍+开发环境介绍+项目启动](https://hellodam.blog.csdn.net/article/details/131071836)
+- [技术选型与工具版本](https://hellodam.blog.csdn.net/article/details/130774792)
+- [数据库设计](https://hellodam.blog.csdn.net/article/details/130772798)
+- [门店地址设置：省市区数据树形结构构建及其前端展示(级联选择器)【java+vue】](https://hellodam.blog.csdn.net/article/details/128985662)
+- [SpringBoot整合邮件发送服务](https://hellodam.blog.csdn.net/article/details/141120582)
+- [基于AOP和自定义注解实现接口幂等性、消息队列消费幂等性](https://hellodam.blog.csdn.net/article/details/137435495)
+- [快速消费线程池](https://hellodam.blog.csdn.net/article/details/137358034)
+- [雪花算法生成分布式ID](https://hellodam.blog.csdn.net/article/details/137411557)
+- [排班任务异步计算，WebSocket实时通知任务的计算状态](https://hellodam.blog.csdn.net/article/details/129406400)
+- [Quartz结合Cron-Utils自定义时间发送上班、休息提醒](https://hellodam.blog.csdn.net/article/details/137497497)
+- [基于SpringSecurity实现登录验证、权限验证](https://hellodam.blog.csdn.net/article/details/137405144)
+- [AOP + 自定义注解 实现操作日志自动记录](https://hellodam.blog.csdn.net/article/details/137429013)
+- [基于Redis的increment命令和lua脚本实现IP限流](https://hellodam.blog.csdn.net/article/details/137369008)
+- [缓存组件封装](https://hellodam.blog.csdn.net/article/details/142033956)
+- [Hibernate Validator 参数校验](https://hellodam.blog.csdn.net/article/details/141760431)
+- [聚合服务开发](https://hellodam.blog.csdn.net/article/details/136473242)
+
 
 #### 系统页面
 ![输入图片说明](Picture/%E7%99%BB%E5%BD%95%E9%A1%B5%E9%9D%A2.png)
