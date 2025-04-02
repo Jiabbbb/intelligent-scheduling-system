@@ -139,7 +139,7 @@
 
 后端中的部分组件代码来源于马哥开源项目 12306、shortlink 的代码，本人只是根据自己的理解进行少量修改，添加详细注释后应用到智能排班系统中。项目含金量较高，推荐感兴趣的朋友们去学习一下。
 
-- [短连接](https://gitee.com/nageoffer/shortlink)
+- [短链接](https://gitee.com/nageoffer/shortlink)
 - [12306](https://gitee.com/nageoffer/12306)
 
 
