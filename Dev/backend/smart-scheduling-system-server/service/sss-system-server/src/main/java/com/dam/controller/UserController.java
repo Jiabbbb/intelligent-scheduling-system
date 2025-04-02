@@ -446,10 +446,12 @@ public class UserController {
     @PostMapping("getUserIdAndMailMapByUserIdList")
     public R getUserIdAndMailMapByUserIdList(@RequestBody List<Long> userIdList) {
         System.out.println("getUserIdAndMailMapByUserIdList，userIdList：" + userIdList.toString());
-        List<UserEntity> userEntityList = userService.list(new QueryWrapper<UserEntity>().in("id", userIdList));
         Map<Long, String> userIdAndMailMap = new HashMap<>();
-        for (UserEntity userEntity : userEntityList) {
-            userIdAndMailMap.put(userEntity.getId(), userEntity.getMail());
+        if (userIdList.size() > 0) {
+            List<UserEntity> userEntityList = userService.list(new QueryWrapper<UserEntity>().in("id", userIdList));
+            for (UserEntity userEntity : userEntityList) {
+                userIdAndMailMap.put(userEntity.getId(), userEntity.getMail());
+            }
         }
         System.out.println("userIdAndMailMap:" + userIdAndMailMap.toString());
         return R.ok().addData("userIdAndMailMap", userIdAndMailMap);
