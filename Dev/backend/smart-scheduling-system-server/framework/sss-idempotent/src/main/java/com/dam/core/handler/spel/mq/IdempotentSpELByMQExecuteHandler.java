@@ -70,17 +70,22 @@ public final class IdempotentSpELByMQExecuteHandler implements IdempotentSpELSer
             String consumeStatus = redisTemplate.opsForValue().get(uniqueKey);
             // 判断是否消费失败
             boolean error = IdempotentMQConsumeStatusEnum.isError(consumeStatus);
+            if (error) {
+                // 记录警告日志
+                LogUtil.getLog(wrapper.getJoinPoint()).warn("[{}] MQ 重复消费, {}.", uniqueKey, "等待客户端延迟消费");
+                // 抛出异常，删除幂等性键，待消息队列重新投递来消费
+                throw new RepeatConsumptionException(error);
+            }
             // 记录警告日志
-            LogUtil.getLog(wrapper.getJoinPoint()).warn("[{}] MQ 重复消费, {}.", uniqueKey, error ? "等待客户端延迟消费" : "消费已完成");
-            // 抛出异常，表示消费重复
-            throw new RepeatConsumptionException(error);
+            LogUtil.getLog(wrapper.getJoinPoint()).warn("[{}] MQ 重复消费, {}.", uniqueKey, "消费已完成");
+
         }
         // 将包装对象存入上下文
         IdempotentContext.put(WRAPPER, wrapper);
     }
 
     /**
-     * 客户端消费存在异常，需要删除幂等标识方便下次 RocketMQ 再次通过重试队列投递
+     * 在客户端消费过程中发生异常时，需要清理幂等标识以便下次消息重试时能正常处理
      */
     @Override
     public void exceptionProcessing() {
