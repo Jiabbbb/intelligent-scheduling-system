@@ -1,8 +1,8 @@
 🌟<font  color="#0F4C75">“**场快订**” 场馆预定平台是我个人匠心打造的全栈<font  color="#D53F8C">免费开源</font>项目，使用 Spring Cloud + Uniapp 开发，包含**高并发**设计（缓存击穿、缓存穿透处理）、大数据量查询优化、**分库分表**、IP 流量管控、**分布式事务**、分布式 ID、**幂等处理**、WebSocket 双向通信、消息队列异步执行、延时队列等内容，此外还包括**域名购买与解析**、**项目打包上线**、**HTTP升级HTTPS**等手把手教程，项目代码简洁，部分代码使用**设计模式**重构，非常**适用于学习后端技术、毕业设计、相关计算机竞赛**，感兴趣的朋友可以从以下链接进行学习：
 
-📦 源码仓库：<https://gitee.com/HelloDam/venue-reservation>  
-📚 技术专栏：<https://blog.csdn.net/laodanqiu/category_12877044.html>
-📱 在线体验：<https://hellodam.website>（建议手机访问）
+📦 源码仓库：[https://gitee.com/HelloDam/venue-reservation](https://gitee.com/HelloDam/venue-reservation) 
+📚 技术专栏：[https://blog.csdn.net/laodanqiu/category_12877044.html](https://blog.csdn.net/laodanqiu/category_12877044.html)
+📱 在线体验：[https://hellodam.website](https://hellodam.website)（建议手机访问）
 ![输入图片说明](image312312312312.png)
 ---
 
