@@ -129,7 +129,7 @@
 - dam（前后端设计与开发），博客：https://blog.csdn.net/laodanqiu
 - wskh（算法设计与开发），博客：https://wskh0929.blog.csdn.net/
 - ljy（小程序前端开发、视频策划与制作、参与管理系统前端的甘特图、月视图、周视图等页面的设计和开发）
-- wq（数据生成，前端部分页面美化）
+- quincy（管理系统前端、uniapp开发）
 - lsn（视频策划）
 
 #### 引用说明
