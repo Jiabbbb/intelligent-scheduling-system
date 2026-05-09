@@ -24,4 +24,5 @@ buildNumber.properties
 **/node_modules/
 **/smart-scheduling-system-front/dist/
 **/logs/
+.run-logs/
 **/.DS_Store
