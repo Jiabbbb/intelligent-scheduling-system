@@ -1,0 +1,2 @@
+stopCPURecording
+saveSnapshot "D:\MyProject\Soft_test\intelligent-scheduling-system\Dev\performance\jprofiler\reports\20260602-complete\jprofiler-complete-core-workload-cpu-20260602.jps"

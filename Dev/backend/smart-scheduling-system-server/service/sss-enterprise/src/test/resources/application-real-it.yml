@@ -1,0 +1,29 @@
+server:
+  port: 0
+
+spring:
+  datasource:
+    driverClassName: com.mysql.cj.jdbc.Driver
+    url: ${REAL_IT_MYSQL_URL:jdbc:mysql://127.0.0.1:3306/smart_scheduling_system_it?allowPublicKeyRetrieval=true&useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai}
+    username: ${REAL_IT_MYSQL_USERNAME:root}
+    password: ${REAL_IT_MYSQL_PASSWORD:123456}
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${REAL_IT_NACOS_ADDR:127.0.0.1:8848}
+  rabbitmq:
+    host: ${REAL_IT_RABBIT_HOST:127.0.0.1}
+    port: ${REAL_IT_RABBIT_PORT:5672}
+    username: ${REAL_IT_RABBIT_USERNAME:guest}
+    password: ${REAL_IT_RABBIT_PASSWORD:guest}
+    virtual-host: ${REAL_IT_RABBIT_VHOST:/}
+    listener:
+      simple:
+        acknowledge-mode: manual
+  redis:
+    host: ${REAL_IT_REDIS_HOST:127.0.0.1}
+    port: ${REAL_IT_REDIS_PORT:6379}
+    database: ${REAL_IT_REDIS_DATABASE:0}
+    timeout: 1800000
+  zipkin:
+    enabled: false

@@ -26,3 +26,19 @@ buildNumber.properties
 **/logs/
 .run-logs/
 **/.DS_Store
+
+# Local tool installations and generated runtime artifacts
+.tools/
+.github/java-upgrade/
+6001
+jmeter.log
+**/.venv/
+**/__pycache__/
+**/*.pyc
+
+# Large profiling snapshots are kept locally; commit scripts, CSV summaries and screenshots instead.
+**/*.hprof
+**/*.hprof.analysis/
+**/*.jps
+**/*.jtl
+**/*-html/

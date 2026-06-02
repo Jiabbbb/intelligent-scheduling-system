@@ -3,6 +3,7 @@ import com.alibaba.fastjson.JSONObject;
 import com.dam.model.entity.enterprise.ProvinceCityRegionEntity;
 import com.dam.service.ProvinceCityRegionService;
 import com.dam.service.impl.ProvinceCityRegionServiceImpl;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
@@ -14,6 +15,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+@Ignore("Manual data import utility that depends on a developer-local file path.")
 public class SaveCityDataTest {
     @Autowired
     private ProvinceCityRegionService provinceCityRegionService;

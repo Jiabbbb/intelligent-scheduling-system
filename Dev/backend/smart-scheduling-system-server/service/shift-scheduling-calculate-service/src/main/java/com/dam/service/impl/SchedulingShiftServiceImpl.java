@@ -74,7 +74,7 @@ public class SchedulingShiftServiceImpl extends ServiceImpl<SchedulingShiftDao, 
         List<Long> shiftIdList = shiftUserService.list(new QueryWrapper<ShiftUserEntity>().select("DISTINCT shift_id").in("position_id", positionIdList)).stream().map(item -> {
             return item.getShiftId();
         }).collect(Collectors.toList());
-        List<Long> dateIdList = null;
+        List<Long> dateIdList = new ArrayList<>();
         if (shiftIdList.size() > 0 && curMonthDateList.size() > 0) {
             //查询这些班次所对应的Date
             dateIdList = baseMapper.selectList(new QueryWrapper<SchedulingShiftEntity>().select("DISTINCT scheduling_date_id").

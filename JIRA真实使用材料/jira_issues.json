@@ -1,0 +1,79 @@
+[
+  {
+    "issueType": "Task",
+    "summary": "完成智能排班系统测试环境搭建",
+    "priority": "High",
+    "labels": ["env", "test-management"],
+    "description": "配置并验证 JDK、Maven、MySQL、Redis、Nacos、RabbitMQ、后端微服务和前端管理端。环境需要支持单元测试、集成测试、功能测试、性能测试和自动化测试执行。交付物包括环境配置说明、启动截图、端口和账号说明。",
+    "evidence": "测试方案.md；项目启动文档.md；环境启动记录和服务访问截图"
+  },
+  {
+    "issueType": "Task",
+    "summary": "执行 JUnit 单元测试和 Mock 高级单元测试",
+    "priority": "High",
+    "labels": ["unit-test", "mockito"],
+    "description": "完成基础类、Service 业务逻辑、外部依赖 Mock、排班核心算法和 Controller 接口级单元测试。Mock 工具使用 Mockito，模拟 Redis、邮件服务、RabbitMQ、远程服务等外部依赖，不直接 Mock 核心 DAO/Mapper。",
+    "evidence": "第4章单元测试完整用例表格版.md"
+  },
+  {
+    "issueType": "Task",
+    "summary": "执行后端集成测试和 CI 式回归验证",
+    "priority": "High",
+    "labels": ["integration-test", "ci"],
+    "description": "完成 DAO/Mapper、Spring 容器、Controller-Service-Mapper 链路、微服务调用契约和真实数据库环境下的集成测试。通过 Maven 命令和 GitHub Actions 工作流形成持续集成式回归验证。",
+    "evidence": "第5章集成测试完整文档.md；.github/workflows/backend-integration-tests.yml"
+  },
+  {
+    "issueType": "Task",
+    "summary": "执行系统功能测试",
+    "priority": "High",
+    "labels": ["functional-test", "system-test"],
+    "description": "完成登录认证、角色权限、系统管理、企业管理、门店管理、岗位管理、员工管理、排班规则、节假日、排班任务、排班结果展示、统计分析、基础接口和小程序端补充页面测试。功能测试点共整理 188 项，回归后全部通过。",
+    "evidence": "第3.1与第6章系统功能测试完整文档.md；Material/成员6；Material/成员7"
+  },
+  {
+    "issueType": "Task",
+    "summary": "执行 Selenium Web 自动化功能回放",
+    "priority": "Medium",
+    "labels": ["selenium", "uft-replacement", "automation"],
+    "description": "由于实验环境未安装 UFT/QTP，使用 Selenium 作为 Web 自动化回放替代方案。执行 Web 管理端 33 条自动化功能用例，覆盖登录、首页、个人中心、系统管理、企业门店、职位、规则、节假日、门店员工、消息、排班任务、排班结果和退出登录，结果 33 PASS、0 FAIL。",
+    "evidence": "Dev/performance/selenium/reports/20260601-120856"
+  },
+  {
+    "issueType": "Task",
+    "summary": "执行 JMeter 性能测试",
+    "priority": "Medium",
+    "labels": ["jmeter", "performance"],
+    "description": "使用 JMeter 对登录、查询、排班相关接口进行性能测试，记录响应时间、吞吐量、错误率和并发执行情况。性能测试结果用于支撑报告第 3.2 节和第 6 章系统测试。",
+    "evidence": "Dev/performance/jmeter；第3.2与第6章系统测试-成员4性能资源自动化.md"
+  },
+  {
+    "issueType": "Task",
+    "summary": "执行 JProfiler 资源使用分析",
+    "priority": "Medium",
+    "labels": ["jprofiler", "resource-analysis"],
+    "description": "使用 JProfiler 观察系统运行时 CPU、内存、线程和方法调用热点，分析系统资源使用情况，为性能评价和优化建议提供依据。",
+    "evidence": "Dev/performance/jprofiler；第3.2与第6章系统测试-成员4性能资源自动化.md"
+  },
+  {
+    "issueType": "Bug",
+    "summary": "listDateIdByPositionIdList 方法在部分情况下返回 null",
+    "priority": "Medium",
+    "labels": ["bug", "scheduling-result", "regression-closed"],
+    "description": "执行 TC-RES-007 根据职位 ID 查询日期 ID 用例时，发现 listDateIdByPositionIdList 方法在部分条件下返回 null，导致 assertNotNull 断言失败。预期结果为即使没有匹配数据也应返回空列表。原因是 dateIdList 初始化为 null，当查询条件不满足时直接返回 null。修复方式为将 dateIdList 初始化为 new ArrayList<>()。回归结果：REG-RES-007 通过，排班业务 96 条回归用例全部通过。",
+    "evidence": "Material/成员7/缺陷报告.md；Material/成员7/回归测试记录.md；第3.1与第6章系统功能测试完整文档.md",
+    "testCase": "TC-RES-007",
+    "expected": "返回日期 ID 列表；无匹配数据时返回空列表，不能返回 null",
+    "actual": "部分条件下返回 null，导致 assertNotNull 断言失败",
+    "fix": "SchedulingShiftServiceImpl.java 中将 List<Long> dateIdList = null 修改为 new ArrayList<>()",
+    "regression": "REG-RES-007 通过；排班业务 96 条用例回归通过"
+  },
+  {
+    "issueType": "Task",
+    "summary": "完成缺陷回归和测试总结",
+    "priority": "High",
+    "labels": ["regression", "jira", "report"],
+    "description": "对 JIRA 中记录的有效缺陷进行回归验证，确认缺陷状态关闭，并汇总测试任务、缺陷统计、测试评价和遗留风险。最终形成第 7 章测试总结和评价。",
+    "evidence": "第7章测试总结和评价（JIRA）完整文档.md"
+  }
+]

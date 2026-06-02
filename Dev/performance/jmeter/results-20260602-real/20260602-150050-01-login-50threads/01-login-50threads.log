@@ -1,0 +1,233 @@
+2026-06-02 15:00:52,476 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-06-02 15:00:52,493 INFO o.a.j.JMeter: Loading user properties from: D:\MyProject\Soft_test\intelligent-scheduling-system\.tools\apache-jmeter-5.6.3\bin\user.properties
+2026-06-02 15:00:52,494 INFO o.a.j.JMeter: Loading system properties from: D:\MyProject\Soft_test\intelligent-scheduling-system\.tools\apache-jmeter-5.6.3\bin\system.properties
+2026-06-02 15:00:52,495 INFO o.a.j.JMeter: Setting JMeter property: gatewayProtocol=http
+2026-06-02 15:00:52,495 INFO o.a.j.JMeter: Setting JMeter property: gatewayHost=127.0.0.1
+2026-06-02 15:00:52,495 INFO o.a.j.JMeter: Setting JMeter property: gatewayPort=6010
+2026-06-02 15:00:52,496 INFO o.a.j.JMeter: Setting JMeter property: data.file=D:\MyProject\Soft_test\intelligent-scheduling-system\Dev\performance\jmeter\test-data.csv
+2026-06-02 15:00:52,496 INFO o.a.j.JMeter: Setting JMeter property: redis.cli=D:\MyProject\Soft_test\intelligent-scheduling-system\Dev\performance\jmeter\redis-cli-wrapper.cmd
+2026-06-02 15:00:52,496 INFO o.a.j.JMeter: Setting JMeter property: redis.host=127.0.0.1
+2026-06-02 15:00:52,496 INFO o.a.j.JMeter: Setting JMeter property: redis.port=6380
+2026-06-02 15:00:52,496 INFO o.a.j.JMeter: Setting JMeter property: redis.pass=12345678
+2026-06-02 15:00:52,506 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-06-02 15:00:52,506 INFO o.a.j.JMeter: Version 5.6.3
+2026-06-02 15:00:52,506 INFO o.a.j.JMeter: java.version=1.8.0_482
+2026-06-02 15:00:52,506 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-06-02 15:00:52,506 INFO o.a.j.JMeter: os.name=Windows 11
+2026-06-02 15:00:52,506 INFO o.a.j.JMeter: os.arch=amd64
+2026-06-02 15:00:52,506 INFO o.a.j.JMeter: os.version=10.0
+2026-06-02 15:00:52,506 INFO o.a.j.JMeter: file.encoding=GBK
+2026-06-02 15:00:52,506 INFO o.a.j.JMeter: java.awt.headless=true
+2026-06-02 15:00:52,506 INFO o.a.j.JMeter: Max memory     =1073741824
+2026-06-02 15:00:52,506 INFO o.a.j.JMeter: Available Processors =16
+2026-06-02 15:00:52,515 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-06-02 15:00:52,516 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-06-02 15:00:52,516 INFO o.a.j.JMeter: JMeterHome=D:\MyProject\Soft_test\intelligent-scheduling-system\.tools\apache-jmeter-5.6.3
+2026-06-02 15:00:52,516 INFO o.a.j.JMeter: user.dir  =D:\MyProject\Soft_test\intelligent-scheduling-system
+2026-06-02 15:00:52,517 INFO o.a.j.JMeter: PWD       =D:\MyProject\Soft_test\intelligent-scheduling-system
+2026-06-02 15:00:52,520 INFO o.a.j.JMeter: IP: 172.20.10.4 Name: baojiabin FullName: baojiabin
+2026-06-02 15:00:52,537 INFO o.a.j.s.FileServer: Default base='D:\MyProject\Soft_test\intelligent-scheduling-system'
+2026-06-02 15:00:52,538 INFO o.a.j.s.FileServer: Set new base='D:\MyProject\Soft_test\intelligent-scheduling-system\Dev\performance\jmeter\scripts'
+2026-06-02 15:00:52,679 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-06-02 15:00:52,704 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-06-02 15:00:52,709 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-06-02 15:00:52,716 INFO o.a.j.s.SaveService: Loading file: D:\MyProject\Soft_test\intelligent-scheduling-system\Dev\performance\jmeter\scripts\01-login-50threads.jmx
+2026-06-02 15:00:52,813 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-06-02 15:00:52,813 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-06-02 15:00:52,813 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-06-02 15:00:52,813 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-06-02 15:00:52,813 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-06-02 15:00:52,813 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-06-02 15:00:53,108 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-06-02 15:00:53,129 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-06-02 15:00:53,130 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-06-02 15:00:53,130 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-06-02 15:00:53,134 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-06-02 15:00:53,134 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-06-02 15:00:53,902 INFO o.a.j.JMeter: Running test (1780383653902)
+2026-06-02 15:00:53,940 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Login API threads=50 loops=100
+2026-06-02 15:00:53,940 INFO o.a.j.e.StandardJMeterEngine: Starting 50 threads for group Login API threads=50 loops=100.
+2026-06-02 15:00:53,940 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-06-02 15:00:53,940 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=50 ramp-up=5 delayedStart=false
+2026-06-02 15:00:53,968 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-1
+2026-06-02 15:00:53,972 INFO o.a.j.s.FileServer: Stored: D:\MyProject\Soft_test\intelligent-scheduling-system\Dev\performance\jmeter\test-data.csv
+2026-06-02 15:00:53,987 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-06-02 15:00:53,987 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-06-02 15:00:54,014 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-06-02 15:00:54,014 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-06-02 15:00:54,014 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-06-02 15:00:54,014 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-06-02 15:00:54,059 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-2
+2026-06-02 15:00:54,158 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-3
+2026-06-02 15:00:54,257 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-4
+2026-06-02 15:00:54,356 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-5
+2026-06-02 15:00:54,458 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-6
+2026-06-02 15:00:54,556 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-7
+2026-06-02 15:00:54,656 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-8
+2026-06-02 15:00:54,754 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-9
+2026-06-02 15:00:54,861 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-10
+2026-06-02 15:00:54,952 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-11
+2026-06-02 15:00:55,050 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-12
+2026-06-02 15:00:55,150 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-13
+2026-06-02 15:00:55,248 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-14
+2026-06-02 15:00:55,346 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-15
+2026-06-02 15:00:55,444 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-16
+2026-06-02 15:00:55,551 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-17
+2026-06-02 15:00:55,652 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-18
+2026-06-02 15:00:55,748 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-19
+2026-06-02 15:00:55,850 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-20
+2026-06-02 15:00:55,950 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-21
+2026-06-02 15:00:56,052 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-22
+2026-06-02 15:00:56,161 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-23
+2026-06-02 15:00:56,254 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-24
+2026-06-02 15:00:56,348 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-25
+2026-06-02 15:00:56,447 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-26
+2026-06-02 15:00:56,548 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-27
+2026-06-02 15:00:56,647 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-28
+2026-06-02 15:00:56,745 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-29
+2026-06-02 15:00:56,848 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-30
+2026-06-02 15:00:56,943 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-31
+2026-06-02 15:00:57,044 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-32
+2026-06-02 15:00:57,141 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-33
+2026-06-02 15:00:57,242 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-34
+2026-06-02 15:00:57,286 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = baojiabin
+2026-06-02 15:00:57,306 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-06-02 15:00:57,342 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-35
+2026-06-02 15:00:57,442 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-36
+2026-06-02 15:00:57,542 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-37
+2026-06-02 15:00:57,642 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-38
+2026-06-02 15:00:57,741 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-39
+2026-06-02 15:00:57,842 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-40
+2026-06-02 15:00:57,977 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-41
+2026-06-02 15:00:58,058 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-42
+2026-06-02 15:00:58,151 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-43
+2026-06-02 15:00:58,243 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-44
+2026-06-02 15:00:58,343 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-45
+2026-06-02 15:00:58,470 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-46
+2026-06-02 15:00:58,548 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-47
+2026-06-02 15:00:58,641 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-48
+2026-06-02 15:00:58,740 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-49
+2026-06-02 15:00:58,841 INFO o.a.j.t.JMeterThread: Thread started: Login API threads=50 loops=100 1-50
+2026-06-02 15:01:00,011 INFO o.a.j.r.Summariser: summary +    167 in 00:00:06 =   27.4/s Avg:   685 Min:     0 Max:  3058 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-06-02 15:01:30,024 INFO o.a.j.r.Summariser: summary +   1462 in 00:00:30 =   48.7/s Avg:  1008 Min:     0 Max:  5762 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-06-02 15:01:30,024 INFO o.a.j.r.Summariser: summary =   1629 in 00:00:36 =   45.1/s Avg:   975 Min:     0 Max:  5762 Err:     0 (0.00%)
+2026-06-02 15:02:00,093 INFO o.a.j.r.Summariser: summary +   1506 in 00:00:30 =   50.1/s Avg:   994 Min:     0 Max:  5649 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-06-02 15:02:00,094 INFO o.a.j.r.Summariser: summary =   3135 in 00:01:06 =   47.4/s Avg:   984 Min:     0 Max:  5762 Err:     0 (0.00%)
+2026-06-02 15:02:30,243 INFO o.a.j.r.Summariser: summary +   1419 in 00:00:30 =   47.1/s Avg:  1054 Min:     0 Max:  5988 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-06-02 15:02:30,243 INFO o.a.j.r.Summariser: summary =   4554 in 00:01:36 =   47.3/s Avg:  1006 Min:     0 Max:  5988 Err:     0 (0.00%)
+2026-06-02 15:03:00,037 INFO o.a.j.r.Summariser: summary +   1671 in 00:00:30 =   56.1/s Avg:   905 Min:     0 Max:  4698 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-06-02 15:03:00,037 INFO o.a.j.r.Summariser: summary =   6225 in 00:02:06 =   49.4/s Avg:   979 Min:     0 Max:  5988 Err:     0 (0.00%)
+2026-06-02 15:03:30,014 INFO o.a.j.r.Summariser: summary +   1471 in 00:00:30 =   49.1/s Avg:  1020 Min:     0 Max:  6426 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-06-02 15:03:30,014 INFO o.a.j.r.Summariser: summary =   7696 in 00:02:36 =   49.3/s Avg:   987 Min:     0 Max:  6426 Err:     0 (0.00%)
+2026-06-02 15:04:00,031 INFO o.a.j.r.Summariser: summary +   1733 in 00:00:30 =   57.7/s Avg:   871 Min:     0 Max:  5252 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-06-02 15:04:00,031 INFO o.a.j.r.Summariser: summary =   9429 in 00:03:06 =   50.7/s Avg:   965 Min:     0 Max:  6426 Err:     0 (0.00%)
+2026-06-02 15:04:30,026 INFO o.a.j.r.Summariser: summary +   1479 in 00:00:30 =   49.3/s Avg:   988 Min:     0 Max:  5739 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-06-02 15:04:30,026 INFO o.a.j.r.Summariser: summary =  10908 in 00:03:36 =   50.5/s Avg:   969 Min:     0 Max:  6426 Err:     0 (0.00%)
+2026-06-02 15:05:00,016 INFO o.a.j.r.Summariser: summary +   1494 in 00:00:30 =   49.8/s Avg:  1029 Min:     0 Max:  5934 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-06-02 15:05:00,017 INFO o.a.j.r.Summariser: summary =  12402 in 00:04:06 =   50.4/s Avg:   976 Min:     0 Max:  6426 Err:     0 (0.00%)
+2026-06-02 15:05:30,344 INFO o.a.j.r.Summariser: summary +   1620 in 00:00:30 =   53.4/s Avg:   920 Min:     0 Max:  5049 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+2026-06-02 15:05:30,345 INFO o.a.j.r.Summariser: summary =  14022 in 00:04:36 =   50.7/s Avg:   969 Min:     0 Max:  6426 Err:     0 (0.00%)
+2026-06-02 15:05:30,755 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-42
+2026-06-02 15:05:30,756 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-42
+2026-06-02 15:05:34,916 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-45
+2026-06-02 15:05:34,916 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-45
+2026-06-02 15:05:36,857 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-33
+2026-06-02 15:05:36,858 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-33
+2026-06-02 15:05:39,426 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-36
+2026-06-02 15:05:39,427 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-36
+2026-06-02 15:05:39,510 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-9
+2026-06-02 15:05:39,510 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-9
+2026-06-02 15:05:39,643 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-32
+2026-06-02 15:05:39,643 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-32
+2026-06-02 15:05:39,956 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-23
+2026-06-02 15:05:39,957 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-23
+2026-06-02 15:05:40,544 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-18
+2026-06-02 15:05:40,544 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-18
+2026-06-02 15:05:40,818 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-2
+2026-06-02 15:05:40,819 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-2
+2026-06-02 15:05:42,825 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-47
+2026-06-02 15:05:42,825 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-34
+2026-06-02 15:05:42,826 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-47
+2026-06-02 15:05:42,826 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-34
+2026-06-02 15:05:43,526 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-26
+2026-06-02 15:05:43,526 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-26
+2026-06-02 15:05:44,074 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-7
+2026-06-02 15:05:44,074 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-24
+2026-06-02 15:05:44,074 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-7
+2026-06-02 15:05:44,074 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-24
+2026-06-02 15:05:44,074 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-25
+2026-06-02 15:05:44,074 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-25
+2026-06-02 15:05:44,075 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-16
+2026-06-02 15:05:44,075 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-16
+2026-06-02 15:05:44,515 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-37
+2026-06-02 15:05:44,515 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-37
+2026-06-02 15:05:44,760 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-21
+2026-06-02 15:05:44,760 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-21
+2026-06-02 15:05:44,928 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-40
+2026-06-02 15:05:44,928 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-40
+2026-06-02 15:05:44,928 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-15
+2026-06-02 15:05:44,928 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-15
+2026-06-02 15:05:44,985 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-1
+2026-06-02 15:05:44,985 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-1
+2026-06-02 15:05:45,151 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-13
+2026-06-02 15:05:45,151 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-13
+2026-06-02 15:05:45,409 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-11
+2026-06-02 15:05:45,409 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-11
+2026-06-02 15:05:45,550 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-50
+2026-06-02 15:05:45,551 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-50
+2026-06-02 15:05:45,570 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-29
+2026-06-02 15:05:45,570 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-29
+2026-06-02 15:05:45,641 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-22
+2026-06-02 15:05:45,641 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-22
+2026-06-02 15:05:45,696 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-3
+2026-06-02 15:05:45,697 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-3
+2026-06-02 15:05:46,039 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-41
+2026-06-02 15:05:46,039 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-41
+2026-06-02 15:05:46,117 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-46
+2026-06-02 15:05:46,118 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-46
+2026-06-02 15:05:46,364 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-5
+2026-06-02 15:05:46,364 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-5
+2026-06-02 15:05:46,586 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-17
+2026-06-02 15:05:46,586 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-17
+2026-06-02 15:05:46,669 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-43
+2026-06-02 15:05:46,669 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-43
+2026-06-02 15:05:46,682 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-31
+2026-06-02 15:05:46,682 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-31
+2026-06-02 15:05:46,716 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-30
+2026-06-02 15:05:46,716 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-30
+2026-06-02 15:05:47,353 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-44
+2026-06-02 15:05:47,353 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-44
+2026-06-02 15:05:47,559 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-20
+2026-06-02 15:05:47,559 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-20
+2026-06-02 15:05:47,773 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-10
+2026-06-02 15:05:47,774 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-10
+2026-06-02 15:05:47,790 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-39
+2026-06-02 15:05:47,791 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-39
+2026-06-02 15:05:48,034 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-4
+2026-06-02 15:05:48,035 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-4
+2026-06-02 15:05:48,150 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-28
+2026-06-02 15:05:48,150 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-28
+2026-06-02 15:05:48,358 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-49
+2026-06-02 15:05:48,358 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-49
+2026-06-02 15:05:48,416 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-48
+2026-06-02 15:05:48,417 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-48
+2026-06-02 15:05:48,440 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-12
+2026-06-02 15:05:48,441 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-12
+2026-06-02 15:05:48,442 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-19
+2026-06-02 15:05:48,442 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-19
+2026-06-02 15:05:48,679 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-8
+2026-06-02 15:05:48,679 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-8
+2026-06-02 15:05:48,848 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-38
+2026-06-02 15:05:48,849 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-38
+2026-06-02 15:05:48,941 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-35
+2026-06-02 15:05:48,941 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-35
+2026-06-02 15:05:49,384 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-6
+2026-06-02 15:05:49,384 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-6
+2026-06-02 15:05:49,714 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-27
+2026-06-02 15:05:49,715 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-27
+2026-06-02 15:05:50,559 INFO o.a.j.t.JMeterThread: Thread is done: Login API threads=50 loops=100 1-14
+2026-06-02 15:05:50,559 INFO o.a.j.t.JMeterThread: Thread finished: Login API threads=50 loops=100 1-14
+2026-06-02 15:05:50,560 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-06-02 15:05:50,561 INFO o.a.j.s.FileServer: Close: D:\MyProject\Soft_test\intelligent-scheduling-system\Dev\performance\jmeter\test-data.csv
+2026-06-02 15:05:50,576 INFO o.a.j.r.Summariser: summary +    978 in 00:00:20 =   48.3/s Avg:   837 Min:     0 Max:  4710 Err:     0 (0.00%) Active: 0 Started: 50 Finished: 50
+2026-06-02 15:05:50,576 INFO o.a.j.r.Summariser: summary =  15000 in 00:04:57 =   50.6/s Avg:   961 Min:     0 Max:  6426 Err:     0 (0.00%)

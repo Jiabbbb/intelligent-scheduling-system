@@ -1,0 +1,215 @@
+2026-06-02 17:06:57,772 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-06-02 17:06:57,786 INFO o.a.j.JMeter: Loading user properties from: D:\MyProject\Soft_test\intelligent-scheduling-system\.tools\apache-jmeter-5.6.3\bin\user.properties
+2026-06-02 17:06:57,786 INFO o.a.j.JMeter: Loading system properties from: D:\MyProject\Soft_test\intelligent-scheduling-system\.tools\apache-jmeter-5.6.3\bin\system.properties
+2026-06-02 17:06:57,787 INFO o.a.j.JMeter: Setting JMeter property: gatewayProtocol=http
+2026-06-02 17:06:57,787 INFO o.a.j.JMeter: Setting JMeter property: gatewayHost=127.0.0.1
+2026-06-02 17:06:57,787 INFO o.a.j.JMeter: Setting JMeter property: gatewayPort=6010
+2026-06-02 17:06:57,787 INFO o.a.j.JMeter: Setting JMeter property: data.file=D:\MyProject\Soft_test\intelligent-scheduling-system\Dev\performance\jmeter\test-data.csv
+2026-06-02 17:06:57,787 INFO o.a.j.JMeter: Setting JMeter property: redis.cli=D:\MyProject\Soft_test\intelligent-scheduling-system\Dev\performance\jmeter\redis-cli-wrapper.cmd
+2026-06-02 17:06:57,787 INFO o.a.j.JMeter: Setting JMeter property: redis.host=127.0.0.1
+2026-06-02 17:06:57,787 INFO o.a.j.JMeter: Setting JMeter property: redis.port=6380
+2026-06-02 17:06:57,787 INFO o.a.j.JMeter: Setting JMeter property: redis.pass=12345678
+2026-06-02 17:06:57,794 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-06-02 17:06:57,794 INFO o.a.j.JMeter: Version 5.6.3
+2026-06-02 17:06:57,794 INFO o.a.j.JMeter: java.version=1.8.0_482
+2026-06-02 17:06:57,794 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-06-02 17:06:57,794 INFO o.a.j.JMeter: os.name=Windows 11
+2026-06-02 17:06:57,794 INFO o.a.j.JMeter: os.arch=amd64
+2026-06-02 17:06:57,794 INFO o.a.j.JMeter: os.version=10.0
+2026-06-02 17:06:57,794 INFO o.a.j.JMeter: file.encoding=GBK
+2026-06-02 17:06:57,794 INFO o.a.j.JMeter: java.awt.headless=true
+2026-06-02 17:06:57,794 INFO o.a.j.JMeter: Max memory     =1073741824
+2026-06-02 17:06:57,794 INFO o.a.j.JMeter: Available Processors =16
+2026-06-02 17:06:57,799 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-06-02 17:06:57,799 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-06-02 17:06:57,800 INFO o.a.j.JMeter: JMeterHome=D:\MyProject\Soft_test\intelligent-scheduling-system\.tools\apache-jmeter-5.6.3
+2026-06-02 17:06:57,800 INFO o.a.j.JMeter: user.dir  =D:\MyProject\Soft_test\intelligent-scheduling-system
+2026-06-02 17:06:57,800 INFO o.a.j.JMeter: PWD       =D:\MyProject\Soft_test\intelligent-scheduling-system
+2026-06-02 17:06:57,803 INFO o.a.j.JMeter: IP: 10.81.30.4 Name: baojiabin FullName: baojiabin
+2026-06-02 17:06:57,817 INFO o.a.j.s.FileServer: Default base='D:\MyProject\Soft_test\intelligent-scheduling-system'
+2026-06-02 17:06:57,819 INFO o.a.j.s.FileServer: Set new base='D:\MyProject\Soft_test\intelligent-scheduling-system\Dev\performance\jmeter\scripts'
+2026-06-02 17:06:57,938 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-06-02 17:06:57,961 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-06-02 17:06:57,965 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-06-02 17:06:57,970 INFO o.a.j.s.SaveService: Loading file: D:\MyProject\Soft_test\intelligent-scheduling-system\Dev\performance\jmeter\scripts\04-scheduling-result-50threads.jmx
+2026-06-02 17:06:58,070 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-06-02 17:06:58,070 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-06-02 17:06:58,070 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-06-02 17:06:58,070 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-06-02 17:06:58,070 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-06-02 17:06:58,070 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-06-02 17:06:58,458 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-06-02 17:06:58,484 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-06-02 17:06:58,487 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-06-02 17:06:58,487 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-06-02 17:06:58,495 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-06-02 17:06:58,495 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-06-02 17:06:59,120 INFO o.a.j.JMeter: Running test (1780391219120)
+2026-06-02 17:06:59,160 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Scheduling Result API threads=50 loops=100
+2026-06-02 17:06:59,161 INFO o.a.j.e.StandardJMeterEngine: Starting 50 threads for group Scheduling Result API threads=50 loops=100.
+2026-06-02 17:06:59,161 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-06-02 17:06:59,161 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=50 ramp-up=5 delayedStart=false
+2026-06-02 17:06:59,187 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-1
+2026-06-02 17:06:59,189 INFO o.a.j.s.FileServer: Stored: D:\MyProject\Soft_test\intelligent-scheduling-system\Dev\performance\jmeter\test-data.csv
+2026-06-02 17:06:59,207 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-06-02 17:06:59,207 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-06-02 17:06:59,220 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-06-02 17:06:59,220 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-06-02 17:06:59,220 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-06-02 17:06:59,220 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-06-02 17:06:59,280 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-2
+2026-06-02 17:06:59,378 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-3
+2026-06-02 17:06:59,478 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-4
+2026-06-02 17:06:59,579 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-5
+2026-06-02 17:06:59,677 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-6
+2026-06-02 17:06:59,774 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-7
+2026-06-02 17:06:59,874 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-8
+2026-06-02 17:06:59,974 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-9
+2026-06-02 17:07:00,074 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-10
+2026-06-02 17:07:00,171 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-11
+2026-06-02 17:07:00,270 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-12
+2026-06-02 17:07:00,359 INFO o.a.j.r.Summariser: summary +      1 in 00:00:01 =    0.8/s Avg:   877 Min:   877 Max:   877 Err:     0 (0.00%) Active: 12 Started: 12 Finished: 0
+2026-06-02 17:07:00,367 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-13
+2026-06-02 17:07:00,467 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-14
+2026-06-02 17:07:00,564 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-15
+2026-06-02 17:07:00,665 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-16
+2026-06-02 17:07:00,763 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-17
+2026-06-02 17:07:00,864 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-18
+2026-06-02 17:07:00,968 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-19
+2026-06-02 17:07:01,063 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-20
+2026-06-02 17:07:01,165 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-21
+2026-06-02 17:07:01,202 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = baojiabin
+2026-06-02 17:07:01,214 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-06-02 17:07:01,262 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-22
+2026-06-02 17:07:01,363 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-23
+2026-06-02 17:07:01,463 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-24
+2026-06-02 17:07:01,562 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-25
+2026-06-02 17:07:01,663 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-26
+2026-06-02 17:07:01,769 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-27
+2026-06-02 17:07:01,864 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-28
+2026-06-02 17:07:01,968 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-29
+2026-06-02 17:07:02,063 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-30
+2026-06-02 17:07:02,162 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-31
+2026-06-02 17:07:02,264 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-32
+2026-06-02 17:07:02,367 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-33
+2026-06-02 17:07:02,480 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-34
+2026-06-02 17:07:02,563 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-35
+2026-06-02 17:07:02,667 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-36
+2026-06-02 17:07:02,767 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-37
+2026-06-02 17:07:02,861 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-38
+2026-06-02 17:07:02,964 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-39
+2026-06-02 17:07:03,063 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-40
+2026-06-02 17:07:03,165 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-41
+2026-06-02 17:07:03,263 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-42
+2026-06-02 17:07:03,368 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-43
+2026-06-02 17:07:03,464 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-44
+2026-06-02 17:07:03,566 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-45
+2026-06-02 17:07:03,662 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-46
+2026-06-02 17:07:03,765 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-47
+2026-06-02 17:07:03,864 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-48
+2026-06-02 17:07:03,963 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-49
+2026-06-02 17:07:04,063 INFO o.a.j.t.JMeterThread: Thread started: Scheduling Result API threads=50 loops=100 1-50
+2026-06-02 17:07:14,562 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-20
+2026-06-02 17:07:14,562 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-20
+2026-06-02 17:07:14,618 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-12
+2026-06-02 17:07:14,618 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-12
+2026-06-02 17:07:14,707 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-2
+2026-06-02 17:07:14,707 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-2
+2026-06-02 17:07:14,739 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-4
+2026-06-02 17:07:14,739 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-4
+2026-06-02 17:07:14,810 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-14
+2026-06-02 17:07:14,810 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-14
+2026-06-02 17:07:14,823 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-1
+2026-06-02 17:07:14,824 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-1
+2026-06-02 17:07:14,829 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-16
+2026-06-02 17:07:14,829 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-16
+2026-06-02 17:07:14,855 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-17
+2026-06-02 17:07:14,855 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-17
+2026-06-02 17:07:14,880 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-22
+2026-06-02 17:07:14,881 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-22
+2026-06-02 17:07:14,915 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-9
+2026-06-02 17:07:14,915 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-9
+2026-06-02 17:07:14,925 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-10
+2026-06-02 17:07:14,925 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-10
+2026-06-02 17:07:14,957 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-13
+2026-06-02 17:07:14,957 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-13
+2026-06-02 17:07:14,992 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-24
+2026-06-02 17:07:14,992 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-24
+2026-06-02 17:07:15,047 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-26
+2026-06-02 17:07:15,047 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-26
+2026-06-02 17:07:15,054 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-21
+2026-06-02 17:07:15,054 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-21
+2026-06-02 17:07:15,104 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-19
+2026-06-02 17:07:15,104 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-19
+2026-06-02 17:07:15,124 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-29
+2026-06-02 17:07:15,124 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-29
+2026-06-02 17:07:15,239 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-31
+2026-06-02 17:07:15,239 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-31
+2026-06-02 17:07:15,242 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-27
+2026-06-02 17:07:15,242 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-27
+2026-06-02 17:07:15,270 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-6
+2026-06-02 17:07:15,271 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-6
+2026-06-02 17:07:15,295 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-7
+2026-06-02 17:07:15,295 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-7
+2026-06-02 17:07:15,361 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-11
+2026-06-02 17:07:15,361 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-11
+2026-06-02 17:07:15,381 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-34
+2026-06-02 17:07:15,381 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-34
+2026-06-02 17:07:15,403 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-39
+2026-06-02 17:07:15,403 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-39
+2026-06-02 17:07:15,478 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-36
+2026-06-02 17:07:15,478 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-36
+2026-06-02 17:07:15,493 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-32
+2026-06-02 17:07:15,493 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-32
+2026-06-02 17:07:15,507 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-30
+2026-06-02 17:07:15,507 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-30
+2026-06-02 17:07:15,517 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-35
+2026-06-02 17:07:15,518 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-35
+2026-06-02 17:07:15,528 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-3
+2026-06-02 17:07:15,529 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-3
+2026-06-02 17:07:15,538 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-25
+2026-06-02 17:07:15,538 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-25
+2026-06-02 17:07:15,544 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-43
+2026-06-02 17:07:15,544 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-43
+2026-06-02 17:07:15,548 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-41
+2026-06-02 17:07:15,548 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-41
+2026-06-02 17:07:15,581 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-38
+2026-06-02 17:07:15,581 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-38
+2026-06-02 17:07:15,595 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-45
+2026-06-02 17:07:15,595 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-45
+2026-06-02 17:07:15,605 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-49
+2026-06-02 17:07:15,605 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-49
+2026-06-02 17:07:15,622 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-48
+2026-06-02 17:07:15,622 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-48
+2026-06-02 17:07:15,632 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-46
+2026-06-02 17:07:15,632 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-46
+2026-06-02 17:07:15,638 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-47
+2026-06-02 17:07:15,638 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-47
+2026-06-02 17:07:15,650 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-33
+2026-06-02 17:07:15,650 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-33
+2026-06-02 17:07:15,666 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-8
+2026-06-02 17:07:15,666 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-8
+2026-06-02 17:07:15,677 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-18
+2026-06-02 17:07:15,677 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-18
+2026-06-02 17:07:15,703 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-23
+2026-06-02 17:07:15,703 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-23
+2026-06-02 17:07:15,779 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-40
+2026-06-02 17:07:15,779 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-40
+2026-06-02 17:07:15,815 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-15
+2026-06-02 17:07:15,815 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-15
+2026-06-02 17:07:15,827 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-28
+2026-06-02 17:07:15,827 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-28
+2026-06-02 17:07:15,841 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-5
+2026-06-02 17:07:15,841 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-5
+2026-06-02 17:07:15,879 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-50
+2026-06-02 17:07:15,879 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-50
+2026-06-02 17:07:15,925 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-42
+2026-06-02 17:07:15,925 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-42
+2026-06-02 17:07:15,979 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-37
+2026-06-02 17:07:15,979 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-37
+2026-06-02 17:07:16,084 INFO o.a.j.t.JMeterThread: Thread is done: Scheduling Result API threads=50 loops=100 1-44
+2026-06-02 17:07:16,084 INFO o.a.j.t.JMeterThread: Thread finished: Scheduling Result API threads=50 loops=100 1-44
+2026-06-02 17:07:16,084 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-06-02 17:07:16,084 INFO o.a.j.s.FileServer: Close: D:\MyProject\Soft_test\intelligent-scheduling-system\Dev\performance\jmeter\test-data.csv
+2026-06-02 17:07:16,087 INFO o.a.j.r.Summariser: summary +  15149 in 00:00:16 =  963.2/s Avg:    44 Min:     0 Max:  1343 Err:    74 (0.49%) Active: 0 Started: 50 Finished: 50
+2026-06-02 17:07:16,087 INFO o.a.j.r.Summariser: summary =  15150 in 00:00:17 =  892.9/s Avg:    44 Min:     0 Max:  1343 Err:    74 (0.49%)

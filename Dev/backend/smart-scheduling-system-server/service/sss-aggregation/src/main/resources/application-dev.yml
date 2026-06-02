@@ -1,13 +1,13 @@
 spring:
   datasource:
     driverClassName: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3308/smart_scheduling_system?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai
+    url: jdbc:mysql://localhost:3306/smart_scheduling_system?allowPublicKeyRetrieval=true&useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai
     username: root
-    password: 12345678
+    password: 123456
   redis:
     host: 127.0.0.1
     port: 6379
-    password: 12345678
+    password:
     database: 0
     timeout: 1800000
     jedis:
@@ -63,8 +63,8 @@ logging:
 # 线程池设置
 sss:
   thread:
-    core-size: 20
-    max-size: 200
+    core-size: 4
+    max-size: 16
     keep-alive-time: 10
 #微信登录（感谢尚硅谷的app_id和app_secret）
 wx:

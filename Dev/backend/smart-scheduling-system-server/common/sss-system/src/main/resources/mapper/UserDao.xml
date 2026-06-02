@@ -33,6 +33,7 @@
         FROM user
         WHERE (SELECT count(*) FROM user_position up WHERE up.user_id = user.id AND up.is_deleted = 0) = 0
           AND user.store_id = #{storeId}
+          AND user.is_deleted = 0
     </select>
     <select id="listAllMailByUserIdList" resultType="java.lang.String">
         select distinct mail from user where user.id in

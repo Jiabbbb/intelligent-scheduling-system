@@ -1,0 +1,26 @@
+[
+  {
+    "key": "ISS-13",
+    "issueType": "Task",
+    "summary": "门店管理员可直接访问菜单管理页面",
+    "priority": "High",
+    "status": "待办",
+    "labels": ["bug", "permission", "selenium", "system-test", "auto-rbac-17"],
+    "description": "第 6 章 Selenium 功能自动化测试中，AUTO-RBAC-17 用例发现门店管理员 two/123456 可直接访问 http://localhost:6090/#/authority/menu，并进入菜单管理页面。",
+    "expected": "门店管理员应被路由守卫或权限校验拦截，不能访问菜单管理页面。",
+    "actual": "页面进入菜单管理模块，并显示菜单树及添加、修改、删除等操作入口。",
+    "evidence": "Dev/performance/selenium/reports/20260601-222352/AUTO-RBAC-17_store_forbidden_menu_management-failed.png"
+  },
+  {
+    "key": "ISS-14",
+    "issueType": "Task",
+    "summary": "月午餐人数统计接口未返回 totalLunchNumList",
+    "priority": "Medium",
+    "status": "待办",
+    "labels": ["bug", "unit-test", "statistics", "scheduling", "pr-ut-001"],
+    "description": "第 4 章单元测试中，ShiftSchedulingStatisticsControllerMockMvcTest#getMonthTotalLunchNumAndDinnerNumShouldReturnLunchAndDinnerLists 发现 totalLunchNumList 返回为 null。",
+    "expected": "接口返回 totalLunchNumList[0]=12，并返回 totalDinnerNumList[0]=18。",
+    "actual": "totalLunchNumList 为 null，JSON 路径 $.totalLunchNumList[0] 取值失败。",
+    "evidence": "第4章单元测试完整用例表格版.md 中 PR-UT-001"
+  }
+]

@@ -1,0 +1,12 @@
+﻿"Key","Type","Status","Priority","Summary","Labels","Assignee"
+"ISS-4","任务","已完成","High","完成智能排班系统测试环境搭建","env,test-management","jiadejin Bao"
+"ISS-5","任务","已完成","High","执行 JUnit 单元测试和 Mock 高级单元测试","mockito,unit-test","jiadejin Bao"
+"ISS-6","任务","已完成","High","执行后端集成测试和 CI 式回归验证","ci,integration-test",
+"ISS-7","任务","已完成","High","执行系统功能测试","functional-test,system-test",
+"ISS-8","任务","已完成","Medium","执行 Selenium Web 自动化功能回放","automation,selenium,uft-replacement",
+"ISS-9","任务","已完成","Medium","执行 JMeter 性能测试","jmeter,performance",
+"ISS-10","任务","已完成","Medium","执行 JProfiler 资源使用分析","jprofiler,resource-analysis",
+"ISS-11","任务","已完成","Medium","listDateIdByPositionIdList 方法在部分情况下返回 null","bug,regression-closed,scheduling-result",
+"ISS-12","任务","已完成","High","完成缺陷回归和测试总结","jira,regression,report",
+"ISS-13","任务","待办","High","门店管理员可直接访问菜单管理页面","auto-rbac-17,bug,permission,selenium,system-test",
+"ISS-14","任务","待办","Medium","月午餐人数统计接口未返回 totalLunchNumList","bug,pr-ut-001,scheduling,statistics,unit-test",
