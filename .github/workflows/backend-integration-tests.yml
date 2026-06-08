@@ -1,4 +1,4 @@
-name: Backend Integration Tests
+name: Continuous Integration Tests
 
 on:
   push:
@@ -6,9 +6,42 @@ on:
       - main
       - master
   pull_request:
+  workflow_dispatch:
 
 jobs:
-  backend-integration-tests:
+  frontend-tests:
+    name: Frontend unit tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Dev/frontend/smart-scheduling-system-front
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 16
+        uses: actions/setup-node@v4
+        with:
+          node-version: '16'
+          cache: npm
+          cache-dependency-path: Dev/frontend/smart-scheduling-system-front/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm install
+
+      - name: Run frontend CI tests
+        run: npm run test:ci
+
+      - name: Upload frontend coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-unit-coverage
+          path: Dev/frontend/smart-scheduling-system-front/tests/unit/coverage
+
+  backend-integration-regression:
+    name: Backend integration regression
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -25,7 +58,7 @@ jobs:
           java-version: '8'
           cache: maven
 
-      - name: Run backend integration regression
+      - name: Run backend Spring and Mock integration tests
         run: >
           mvn
           -pl service/sss-system-server,service/sss-enterprise,service/shift-scheduling-calculate-service
@@ -35,7 +68,7 @@ jobs:
           -DfailIfNoTests=false
           test
 
-      - name: Upload Surefire reports
+      - name: Upload backend Surefire reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -43,3 +76,95 @@ jobs:
           path: |
             Dev/backend/smart-scheduling-system-server/**/target/surefire-reports
             Dev/backend/smart-scheduling-system-server/**/target/site/jacoco
+
+  backend-real-environment-it:
+    name: Backend real environment integration tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Dev/backend/smart-scheduling-system-server
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+          cache: maven
+
+      - name: Start real integration services
+        run: >
+          docker compose
+          -f docker/real-it/docker-compose.yml
+          -f docker/real-it/docker-compose.redis.yml
+          up -d
+
+      - name: Show real integration service status
+        run: >
+          docker compose
+          -f docker/real-it/docker-compose.yml
+          -f docker/real-it/docker-compose.redis.yml
+          ps
+
+      - name: Wait for real integration services
+        run: |
+          for container in sss-real-it-mysql sss-real-it-redis sss-real-it-rabbitmq; do
+            for i in {1..60}; do
+              status="$(docker inspect -f '{{.State.Health.Status}}' "$container" 2>/dev/null || echo starting)"
+              if [ "$status" = "healthy" ]; then
+                echo "$container is healthy"
+                break
+              fi
+              if [ "$i" = "60" ]; then
+                echo "$container is not healthy, last status: $status"
+                docker logs "$container" || true
+                exit 1
+              fi
+              sleep 5
+            done
+          done
+          curl --fail --retry 60 --retry-delay 5 --retry-all-errors \
+            http://127.0.0.1:8848/nacos/v1/ns/operator/metrics
+
+      - name: Run Failsafe real environment integration tests
+        env:
+          REAL_IT_MYSQL_URL: jdbc:mysql://127.0.0.1:3306/smart_scheduling_system_it?allowPublicKeyRetrieval=true&useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai
+          REAL_IT_MYSQL_USERNAME: root
+          REAL_IT_MYSQL_PASSWORD: 123456
+          REAL_IT_REDIS_HOST: 127.0.0.1
+          REAL_IT_REDIS_PORT: 6379
+          REAL_IT_NACOS_ADDR: 127.0.0.1:8848
+          REAL_IT_RABBIT_HOST: 127.0.0.1
+          REAL_IT_RABBIT_PORT: 5672
+          REAL_IT_RABBIT_USERNAME: guest
+          REAL_IT_RABBIT_PASSWORD: guest
+        run: >
+          mvn
+          -pl service/sss-system-server,service/sss-enterprise,service/shift-scheduling-calculate-service
+          -am
+          -Preal-it
+          -DskipTests=false
+          -Dmaven.test.skip=false
+          -DskipITs=false
+          -DfailIfNoTests=false
+          verify
+
+      - name: Upload backend Failsafe reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-failsafe-real-it-reports
+          path: |
+            Dev/backend/smart-scheduling-system-server/**/target/failsafe-reports
+            Dev/backend/smart-scheduling-system-server/**/target/site/jacoco
+
+      - name: Stop real integration services
+        if: always()
+        run: >
+          docker compose
+          -f docker/real-it/docker-compose.yml
+          -f docker/real-it/docker-compose.redis.yml
+          down -v
