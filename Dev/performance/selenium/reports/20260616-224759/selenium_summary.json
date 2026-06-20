@@ -1,0 +1,23 @@
+﻿{
+  "moduleSummary": {
+    "Selenium自动化覆盖类型": {
+      "total": 1,
+      "pass": 1,
+      "fail": 0
+    }
+  },
+  "results": [
+    {
+      "testId": "AUTO-COV-02",
+      "module": "Selenium自动化覆盖类型",
+      "title": "排班任务核心流转与状态切换检查",
+      "case": "AUTO-COV-02_business_logic_flow_checkpoint",
+      "status": "PASS",
+      "startTime": "2026-06-16T22:48:01",
+      "endTime": "2026-06-16T22:48:14",
+      "durationSeconds": 13.24,
+      "screenshot": "D:\\MyProject\\Soft_test\\intelligent-scheduling-system\\Dev\\performance\\selenium\\reports\\20260616-224759\\AUTO-COV-02_business_logic_flow_checkpoint.png",
+      "message": ""
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+﻿testId,module,title,case,status,startTime,endTime,durationSeconds,screenshot,message
+AUTO-SCH-04,排班规则任务与结果,新增排班任务表单,AUTO-SCH-04_add_scheduling_task,PASS,2026-06-10T15:35:51,2026-06-10T15:36:01,10.65,D:\MyProject\Soft_test\intelligent-scheduling-system\Dev\performance\selenium\reports\20260610-153549\AUTO-SCH-04_add_scheduling_task.png,

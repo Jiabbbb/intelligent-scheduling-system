@@ -15,6 +15,9 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+/**
+ * 测试说明：企业门店相关测试，覆盖企业、门店、岗位、节假日和消息等基础资料能力。
+ */
 @TestConfiguration
 public class IsolatedContainerTestConfig {
 

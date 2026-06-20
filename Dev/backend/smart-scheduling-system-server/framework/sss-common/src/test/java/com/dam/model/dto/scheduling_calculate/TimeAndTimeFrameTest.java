@@ -4,6 +4,9 @@ import org.junit.Test;
 
 import static org.junit.Assert.assertEquals;
 
+/**
+ * 测试说明：测试排班时间值对象，重点看时间格式化、比较、时间差和异常时间段。
+ */
 public class TimeAndTimeFrameTest {
 
     @Test

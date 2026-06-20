@@ -1,0 +1,23 @@
+﻿{
+  "moduleSummary": {
+    "用户角色权限管理": {
+      "total": 1,
+      "pass": 1,
+      "fail": 0
+    }
+  },
+  "results": [
+    {
+      "testId": "AUTO-RBAC-01",
+      "module": "用户角色权限管理",
+      "title": "用户管理页面访问",
+      "case": "AUTO-RBAC-01_user_management",
+      "status": "PASS",
+      "startTime": "2026-06-10T15:06:24",
+      "endTime": "2026-06-10T15:06:34",
+      "durationSeconds": 10.12,
+      "screenshot": "D:\\MyProject\\Soft_test\\intelligent-scheduling-system\\Dev\\performance\\selenium\\reports\\20260610-150622\\AUTO-RBAC-01_user_management.png",
+      "message": ""
+    }
+  ]
+}

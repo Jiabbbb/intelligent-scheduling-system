@@ -13,6 +13,9 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.function.Consumer;
 
+/**
+ * 测试说明：Service 参数化测试，用多组输入覆盖业务分支和边界情况。
+ */
 @RunWith(Parameterized.class)
 public class ShiftSchedulingAlgorithmServiceParameterizedTest {
 

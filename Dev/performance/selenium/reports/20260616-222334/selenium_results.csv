@@ -1,0 +1,2 @@
+﻿testId,module,title,case,status,startTime,endTime,durationSeconds,screenshot,message
+AUTO-AUTH-01,登录认证与首页个人中心,登录系统,AUTO-AUTH-01_login,PASS,2026-06-16T22:23:38,2026-06-16T22:24:05,26.94,D:\MyProject\Soft_test\intelligent-scheduling-system\Dev\performance\selenium\reports\20260616-222334\AUTO-AUTH-01_login.png,

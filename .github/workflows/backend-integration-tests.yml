@@ -68,6 +68,12 @@ jobs:
           -DfailIfNoTests=false
           test
 
+      - name: Generate failed test rerun suite
+        if: failure()
+        shell: pwsh
+        run: >
+          ./scripts/rerun-failed-tests.ps1
+
       - name: Upload backend Surefire reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -151,6 +157,13 @@ jobs:
           -DskipITs=false
           -DfailIfNoTests=false
           verify
+
+      - name: Generate failed real integration rerun suite
+        if: failure()
+        shell: pwsh
+        run: >
+          ./scripts/rerun-failed-tests.ps1
+          -IncludeFailsafe
 
       - name: Upload backend Failsafe reports
         if: always()

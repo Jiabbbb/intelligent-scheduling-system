@@ -1,0 +1,119 @@
+﻿{
+  "moduleSummary": {
+    "登录认证与首页个人中心": {
+      "total": 9,
+      "pass": 9,
+      "fail": 0
+    }
+  },
+  "results": [
+    {
+      "testId": "AUTO-AUTH-01",
+      "module": "登录认证与首页个人中心",
+      "title": "登录系统",
+      "case": "AUTO-AUTH-01_login",
+      "status": "PASS",
+      "startTime": "2026-06-10T15:02:20",
+      "endTime": "2026-06-10T15:02:29",
+      "durationSeconds": 9.26,
+      "screenshot": "D:\\MyProject\\Soft_test\\intelligent-scheduling-system\\Dev\\performance\\selenium\\reports\\20260610-150218\\AUTO-AUTH-01_login.png",
+      "message": ""
+    },
+    {
+      "testId": "AUTO-AUTH-05",
+      "module": "登录认证与首页个人中心",
+      "title": "空用户名登录校验",
+      "case": "AUTO-AUTH-05_login_empty_username",
+      "status": "PASS",
+      "startTime": "2026-06-10T15:02:29",
+      "endTime": "2026-06-10T15:02:39",
+      "durationSeconds": 9.98,
+      "screenshot": "D:\\MyProject\\Soft_test\\intelligent-scheduling-system\\Dev\\performance\\selenium\\reports\\20260610-150218\\AUTO-AUTH-05_login_empty_username.png",
+      "message": ""
+    },
+    {
+      "testId": "AUTO-AUTH-06",
+      "module": "登录认证与首页个人中心",
+      "title": "空密码登录校验",
+      "case": "AUTO-AUTH-06_login_empty_password",
+      "status": "PASS",
+      "startTime": "2026-06-10T15:02:39",
+      "endTime": "2026-06-10T15:02:49",
+      "durationSeconds": 10.17,
+      "screenshot": "D:\\MyProject\\Soft_test\\intelligent-scheduling-system\\Dev\\performance\\selenium\\reports\\20260610-150218\\AUTO-AUTH-06_login_empty_password.png",
+      "message": ""
+    },
+    {
+      "testId": "AUTO-AUTH-07",
+      "module": "登录认证与首页个人中心",
+      "title": "错误密码登录校验",
+      "case": "AUTO-AUTH-07_login_wrong_password",
+      "status": "PASS",
+      "startTime": "2026-06-10T15:02:49",
+      "endTime": "2026-06-10T15:02:58",
+      "durationSeconds": 9.41,
+      "screenshot": "D:\\MyProject\\Soft_test\\intelligent-scheduling-system\\Dev\\performance\\selenium\\reports\\20260610-150218\\AUTO-AUTH-07_login_wrong_password.png",
+      "message": ""
+    },
+    {
+      "testId": "AUTO-AUTH-08",
+      "module": "登录认证与首页个人中心",
+      "title": "错误验证码登录校验",
+      "case": "AUTO-AUTH-08_login_wrong_verification_code",
+      "status": "PASS",
+      "startTime": "2026-06-10T15:02:58",
+      "endTime": "2026-06-10T15:03:08",
+      "durationSeconds": 9.29,
+      "screenshot": "D:\\MyProject\\Soft_test\\intelligent-scheduling-system\\Dev\\performance\\selenium\\reports\\20260610-150218\\AUTO-AUTH-08_login_wrong_verification_code.png",
+      "message": ""
+    },
+    {
+      "testId": "AUTO-AUTH-09",
+      "module": "登录认证与首页个人中心",
+      "title": "未登录访问拦截",
+      "case": "AUTO-AUTH-09_unauthenticated_redirect",
+      "status": "PASS",
+      "startTime": "2026-06-10T15:03:08",
+      "endTime": "2026-06-10T15:03:14",
+      "durationSeconds": 6.82,
+      "screenshot": "D:\\MyProject\\Soft_test\\intelligent-scheduling-system\\Dev\\performance\\selenium\\reports\\20260610-150218\\AUTO-AUTH-09_unauthenticated_redirect.png",
+      "message": ""
+    },
+    {
+      "testId": "AUTO-AUTH-02",
+      "module": "登录认证与首页个人中心",
+      "title": "首页访问",
+      "case": "AUTO-AUTH-02_dashboard",
+      "status": "PASS",
+      "startTime": "2026-06-10T15:03:14",
+      "endTime": "2026-06-10T15:03:24",
+      "durationSeconds": 9.73,
+      "screenshot": "D:\\MyProject\\Soft_test\\intelligent-scheduling-system\\Dev\\performance\\selenium\\reports\\20260610-150218\\AUTO-AUTH-02_dashboard.png",
+      "message": ""
+    },
+    {
+      "testId": "AUTO-AUTH-10",
+      "module": "登录认证与首页个人中心",
+      "title": "系统管理员首页看板",
+      "case": "AUTO-AUTH-10_admin_dashboard",
+      "status": "PASS",
+      "startTime": "2026-06-10T15:03:24",
+      "endTime": "2026-06-10T15:03:35",
+      "durationSeconds": 10.36,
+      "screenshot": "D:\\MyProject\\Soft_test\\intelligent-scheduling-system\\Dev\\performance\\selenium\\reports\\20260610-150218\\AUTO-AUTH-10_admin_dashboard.png",
+      "message": ""
+    },
+    {
+      "testId": "AUTO-AUTH-11",
+      "module": "登录认证与首页个人中心",
+      "title": "企业管理员首页看板",
+      "case": "AUTO-AUTH-11_enterprise_dashboard",
+      "status": "PASS",
+      "startTime": "2026-06-10T15:03:35",
+      "endTime": "2026-06-10T15:03:44",
+      "durationSeconds": 9.68,
+      "screenshot": "D:\\MyProject\\Soft_test\\intelligent-scheduling-system\\Dev\\performance\\selenium\\reports\\20260610-150218\\AUTO-AUTH-11_enterprise_dashboard.png",
+      "message": ""
+    }
+  ]
+}

@@ -6,6 +6,9 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertNotNull;
 
+/**
+ * 测试说明：测试 JWT 生成和解析，重点看 token 中用户、企业、门店信息是否能正确取回。
+ */
 public class JwtUtilTest {
 
     @Test

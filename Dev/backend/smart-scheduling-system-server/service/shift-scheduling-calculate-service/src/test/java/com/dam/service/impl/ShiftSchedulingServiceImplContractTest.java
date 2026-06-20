@@ -13,6 +13,9 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+/**
+ * 测试说明：Service 契约测试，验证服务方法对外返回和关键业务约定。
+ */
 public class ShiftSchedulingServiceImplContractTest {
 
     private static final List<Class<?>> SERVICE_IMPLS = Arrays.asList(

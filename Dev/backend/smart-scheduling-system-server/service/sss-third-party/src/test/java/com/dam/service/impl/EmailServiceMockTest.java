@@ -20,6 +20,9 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.when;
 
+/**
+ * 测试说明：用 Mock 依赖验证邮件发送服务的成功和失败分支。
+ */
 public class EmailServiceMockTest {
 
     private JavaMailSenderImpl mailSender;

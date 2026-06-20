@@ -27,6 +27,9 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
+/**
+ * 测试说明：Mapper/DAO 测试，验证 SQL、实体字段和测试数据是否匹配。
+ */
 @RunWith(SpringRunner.class)
 @SpringBootTest(classes = UserDaoMapperTest.DaoTestApplication.class)
 @ActiveProfiles("test")

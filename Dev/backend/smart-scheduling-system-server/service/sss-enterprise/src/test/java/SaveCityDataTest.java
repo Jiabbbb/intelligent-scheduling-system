@@ -15,6 +15,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * 测试说明：企业门店相关测试，覆盖企业、门店、岗位、节假日和消息等基础资料能力。
+ */
 @Ignore("Manual data import utility that depends on a developer-local file path.")
 public class SaveCityDataTest {
     @Autowired

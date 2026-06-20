@@ -8,6 +8,9 @@ import java.util.Arrays;
 
 import static org.junit.Assert.assertEquals;
 
+/**
+ * 测试说明：Service 层单元测试，重点验证业务分支、数据组装和依赖调用。
+ */
 public class SchedulingShiftServiceImplTest {
 
     private final SchedulingShiftServiceImpl service = new SchedulingShiftServiceImpl();

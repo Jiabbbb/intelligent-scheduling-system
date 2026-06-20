@@ -1,0 +1,20 @@
+﻿Key,Type,Status,Priority,Summary,Labels,Assignee,Parent,FixVersions,Links,Created,Updated
+ISS-4,任务,已完成,High,完成智能排班系统测试环境搭建,"env,test-management",jiadejin Bao,,,,2026-06-01T14:00:34.901+0800,2026-06-02T19:49:50.982+0800
+ISS-5,任务,已完成,High,执行 JUnit 单元测试和 Mock 高级单元测试,"mockito,unit-test",jiadejin Bao,,,,2026-06-01T14:00:36.159+0800,2026-06-02T19:49:53.034+0800
+ISS-6,任务,已完成,High,执行后端集成测试和 CI 式回归验证,"ci,integration-test",,,,,2026-06-01T14:00:37.554+0800,2026-06-02T19:49:53.836+0800
+ISS-7,任务,已完成,High,执行系统功能测试,"functional-test,system-test",,,,,2026-06-01T14:00:38.876+0800,2026-06-02T19:49:54.511+0800
+ISS-8,任务,已完成,Medium,执行 Selenium Web 自动化功能回放,"automation,selenium,uft-replacement",,,,,2026-06-01T14:00:40.221+0800,2026-06-02T19:49:55.179+0800
+ISS-9,任务,已完成,Medium,执行 JMeter 性能测试,"jmeter,performance",,,,,2026-06-01T14:00:41.365+0800,2026-06-02T19:49:55.867+0800
+ISS-10,任务,已完成,Medium,执行 JProfiler 资源使用分析,"jprofiler,resource-analysis",,,,,2026-06-01T14:00:42.772+0800,2026-06-02T19:49:56.702+0800
+ISS-11,任务,已完成,Medium,listDateIdByPositionIdList 方法在部分情况下返回 null,"bug,regression-closed,scheduling-result",,,,,2026-06-01T14:02:36.302+0800,2026-06-02T19:49:57.373+0800
+ISS-12,任务,已完成,High,完成缺陷回归和测试总结,"jira,regression,report",成员1,,,,2026-06-01T14:02:39.193+0800,2026-06-08T00:47:58.168+0800
+ISS-13,任务,待办,High,门店管理员可直接访问菜单管理页面,"auto-rbac-17,bug,permission,selenium,system-test",,,,,2026-06-01T23:02:17.258+0800,2026-06-02T19:50:00.296+0800
+ISS-14,任务,待办,Medium,月午餐人数统计接口未返回 totalLunchNumList,"bug,pr-ut-001,scheduling,statistics,unit-test",,,,,2026-06-01T23:03:49.393+0800,2026-06-02T19:50:01.092+0800
+ISS-15,长篇故事,待办,High,JIRA完整测试管理闭环：智能排班系统质量保障,"jira-complete,test-management",jiadejin Bao,,ISS-Test-Fix-2026.06,,2026-06-08T02:52:20.735+0800,2026-06-08T03:03:54.776+0800
+ISS-16,故事,待办,High,作为测试负责人，需要在JIRA中跟踪完整软件测试流程,"jira-complete,kanban,story",jiadejin Bao,,ISS-Test-Fix-2026.06,Blocks<-ISS-17,2026-06-08T02:52:22.771+0800,2026-06-08T03:03:55.505+0800
+ISS-17,任务,已完成,Medium,记录JIRA账号注册与看板项目创建过程,"account-registration,jira-complete,kanban",jiadejin Bao,,ISS-Test-Fix-2026.06,Blocks->ISS-16,2026-06-08T02:52:23.876+0800,2026-06-08T03:03:56.230+0800
+ISS-18,任务,已完成,Medium,补充JIRA团队责任分配与经办人设置,"assignee,jira-complete,team",jiadejin Bao,,ISS-Test-Fix-2026.06,Blocks->ISS-19,2026-06-08T02:52:24.985+0800,2026-06-08T03:03:56.854+0800
+ISS-19,任务,已完成,Medium,查看JIRA看板与报告分析结果,"board,jira-complete,report",jiadejin Bao,,ISS-Test-Fix-2026.06,Blocks<-ISS-18;Blocks<-ISS-20;Blocks<-ISS-21,2026-06-08T02:52:26.378+0800,2026-06-08T03:03:57.700+0800
+ISS-20,任务,正在进行,High,Bug：门店管理员可直接访问菜单管理页面,"bug,jira-complete,permission,selenium",jiadejin Bao,,ISS-Test-Fix-2026.06,Blocks->ISS-19,2026-06-08T02:52:27.661+0800,2026-06-08T03:03:58.225+0800
+ISS-21,任务,正在进行,Medium,Bug：月午餐人数统计接口未返回totalLunchNumList,"bug,jira-complete,statistics,unit-test",jiadejin Bao,,ISS-Test-Fix-2026.06,Blocks->ISS-19,2026-06-08T02:52:28.665+0800,2026-06-08T03:03:58.928+0800
+ISS-22,Subtask,已完成,Medium,导出JIRA证据并写入测试报告,"jira-complete,report-evidence",jiadejin Bao,ISS-19,ISS-Test-Fix-2026.06,,2026-06-08T02:52:29.857+0800,2026-06-08T03:03:59.655+0800

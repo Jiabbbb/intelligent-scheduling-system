@@ -15,6 +15,9 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+/**
+ * 测试说明：排班计算相关测试，重点看任务、班次、员工和算法结果是否符合预期。
+ */
 @TestConfiguration
 public class IsolatedContainerTestConfig {
 

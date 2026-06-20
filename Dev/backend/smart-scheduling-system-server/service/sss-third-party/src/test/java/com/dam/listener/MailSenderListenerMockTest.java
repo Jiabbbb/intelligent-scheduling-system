@@ -14,6 +14,9 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+/**
+ * 测试说明：测试 RabbitMQ 邮件监听器收到消息后是否调用邮件发送逻辑。
+ */
 public class MailSenderListenerMockTest {
 
     private EmailService emailService;

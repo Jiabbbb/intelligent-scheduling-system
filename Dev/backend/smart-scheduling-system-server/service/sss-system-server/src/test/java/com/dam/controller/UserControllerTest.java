@@ -33,13 +33,27 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+/**
+ * UserController 的 Controller 单元测试。
+ *
+ * <p>调用逻辑：MockMvc 模拟用户接口请求
+ * -> UserController 执行用户名查重、密码加密、默认头像、角色关系等 Controller 逻辑
+ * -> 调用 mock UserService/UserRoleService/Feign
+ * -> 通过 jsonPath、verify、ArgumentCaptor 验证返回值和传给 Service 的对象。</p>
+ *
+ * <p>这里不查真实用户表，UserService 的行为由 Mockito 指定。
+ * 因此测试重点是 Controller 是否正确处理请求参数和组装保存对象。</p>
+ */
 @RunWith(MockitoJUnitRunner.class)
 public class UserControllerTest {
 
+    // 用户相关业务服务是 Mock，避免访问真实数据库。
     @Mock
     private UserService userService;
+    // 用户角色关系服务是 Mock，用来验证 directSave 是否补默认角色。
     @Mock
     private UserRoleService userRoleService;
+    // 排班服务 Feign 是 Mock，用来隔离跨服务调用。
     @Mock
     private ShiftSchedulingCalculateFeignService shiftSchedulingCalculateFeignService;
 
@@ -47,6 +61,7 @@ public class UserControllerTest {
 
     @Before
     public void setUp() {
+        // UserController 原代码使用字段注入，测试中通过 ReflectionTestUtils 塞入 Mock 依赖。
         UserController controller = new UserController();
         ReflectionTestUtils.setField(controller, "userService", userService);
         ReflectionTestUtils.setField(controller, "userRoleService", userRoleService);
@@ -56,6 +71,7 @@ public class UserControllerTest {
 
     @Test
     public void saveShouldRejectDuplicateUsername() throws Exception {
+        // 用户名重复分支：mock count 返回 1，表示数据库中已有同名用户。
         UserEntity user = buildUser("member6", "123456");
         when(userService.count(any())).thenReturn(1L);
 
@@ -66,11 +82,13 @@ public class UserControllerTest {
                 .andExpect(jsonPath("$.code", is(ResultCodeEnum.FAIL.getCode())))
                 .andExpect(jsonPath("$.message", is("该用户名已经存在，请更换用户名")));
 
+        // 重复用户名时不应继续调用 save。
         verify(userService, never()).save(any(UserEntity.class));
     }
 
     @Test
     public void saveShouldEncryptPasswordAndFillDefaultAvatar() throws Exception {
+        // 新用户保存分支：mock count 返回 0，表示用户名可用。
         UserEntity user = buildUser("fresh-user", "123456");
         when(userService.count(any())).thenReturn(0L);
 
@@ -80,6 +98,7 @@ public class UserControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.code", is(ResultCodeEnum.SUCCESS.getCode())));
 
+        // 捕获传给 Service 的 UserEntity，验证 Controller 已完成密码加密和默认头像填充。
         ArgumentCaptor<UserEntity> userCaptor = ArgumentCaptor.forClass(UserEntity.class);
         verify(userService).save(userCaptor.capture());
         UserEntity saved = userCaptor.getValue();
@@ -89,6 +108,7 @@ public class UserControllerTest {
 
     @Test
     public void directSaveShouldCreateDefaultRoleRelation() throws Exception {
+        // directSave 除了保存用户，还应该给新用户绑定默认门店角色 roleId=3。
         UserEntity user = buildUser("direct-user", "123456");
         user.setId(66L);
 
@@ -116,6 +136,7 @@ public class UserControllerTest {
 
     @Test
     public void getUserInfoVoByTokenShouldReturnBuiltUserInfo() throws Exception {
+        // token 中包含 username，Controller 应先解析 token，再查询用户并组装 UserInfoVo。
         String token = com.dam.utils.JwtUtil.createToken(6L, "member6", 100L, 200L, 1);
         UserEntity user = buildUser("member6", "123456");
         UserInfoVo userInfoVo = new UserInfoVo();

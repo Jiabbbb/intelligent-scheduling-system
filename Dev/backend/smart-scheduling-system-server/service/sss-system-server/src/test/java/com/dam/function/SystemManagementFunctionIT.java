@@ -44,6 +44,9 @@ import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyMap;
 import static org.mockito.Mockito.when;
 
+/**
+ * 测试说明：系统功能级后端测试，按真实业务流程验证接口、数据和权限链路。
+ */
 @RunWith(SpringRunner.class)
 @SpringBootTest(
         classes = SystemServerApplication.class,

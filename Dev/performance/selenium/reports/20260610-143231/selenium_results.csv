@@ -1,0 +1,5 @@
+﻿testId,module,title,case,status,startTime,endTime,durationSeconds,screenshot,message
+AUTO-AUTH-01,登录认证与首页个人中心,登录系统,AUTO-AUTH-01_login,PASS,2026-06-10T14:32:33,2026-06-10T14:32:49,16.71,D:\MyProject\Soft_test\intelligent-scheduling-system\Dev\performance\selenium\reports\20260610-143231\AUTO-AUTH-01_login.png,
+AUTO-AUTH-02,登录认证与首页个人中心,首页访问,AUTO-AUTH-02_dashboard,PASS,2026-06-10T14:32:49,2026-06-10T14:33:01,12.04,D:\MyProject\Soft_test\intelligent-scheduling-system\Dev\performance\selenium\reports\20260610-143231\AUTO-AUTH-02_dashboard.png,
+AUTO-SCH-03,排班规则任务与结果,查询排班任务,AUTO-SCH-03_query_scheduling_task,PASS,2026-06-10T14:33:01,2026-06-10T14:33:16,14.38,D:\MyProject\Soft_test\intelligent-scheduling-system\Dev\performance\selenium\reports\20260610-143231\AUTO-SCH-03_query_scheduling_task.png,
+AUTO-SCH-05,排班规则任务与结果,查看排班结果,AUTO-SCH-05_view_scheduling_result,PASS,2026-06-10T14:33:16,2026-06-10T14:33:28,12.59,D:\MyProject\Soft_test\intelligent-scheduling-system\Dev\performance\selenium\reports\20260610-143231\AUTO-SCH-05_view_scheduling_result.png,

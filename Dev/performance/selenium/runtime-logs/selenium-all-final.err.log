@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "D:\MyProject\Soft_test\intelligent-scheduling-system\Dev\performance\selenium\selenium_uft_replacement.py", line 119, in run_case
+    func()
+  File "D:\MyProject\Soft_test\intelligent-scheduling-system\Dev\performance\selenium\selenium_uft_replacement.py", line 883, in test_store_forbidden_menu_management
+    raise AssertionError(f"门店管理员不应直接访问菜单管理页面: {visible}")
+AssertionError: 门店管理员不应直接访问菜单管理页面: {'hasMenuRoot': True, 'hash': '#/authority/menu', 'text': '菜单管理\n搜索\n重置\n添加一级菜单\n展开/折叠\n菜单名称\t图标\t权限标识\t路由地址\t组件路径\t排序\t状态\t创建时间\t修改时间\t\n系统管理\n\t\n\t\n\t\nauthority\n\t\nLayout\n\t\n0\n\t\n正常\n\t\n2023-02-07 11:51:10\n\t\n2023-02-28 20:11:06\n\t\n\n企业管理\n\t\n\t\n\t\nenterprise\n\t\nLayout\n\t\n0\n\t\n正常\n\t\n2023-02-09 09:13:26\n\t\n2023-03-03 19:42:20\n\t\n\n计划排班\n\t\n\t\n\t\nscheduling\n\t\nLayout\n\t\n0\n\t\n正常\n\t\n2023-02-13 11:25:39\n\t\n2023-03-03 19:42:41\n\t\n\t\t\t\t\t\t\t\t\t操作\n\t\t\t\t\t\t\t\t\t\n添加子节点修改删除\n\n\t\t\t\t\t\t\t\t\t\n添加子节点修改删除\n\n\t\t\t\t\t\t\t\t\t\n添加子节点修改删除'}
+Traceback (most recent call last):
+  File "D:\MyProject\Soft_test\intelligent-scheduling-system\Dev\performance\selenium\selenium_uft_replacement.py", line 119, in run_case
+    func()
+  File "D:\MyProject\Soft_test\intelligent-scheduling-system\Dev\performance\selenium\selenium_uft_replacement.py", line 1253, in test_permission_security_checkpoint
+    raise AssertionError(f"store role should not see protected management pages: {violations}")
+AssertionError: store role should not see protected management pages: [{'route': 'menu_management', 'visible': {'hasRoot': True, 'hash': '#/authority/menu', 'text': '菜单管理\n搜索\n重置\n添加一级菜单\n展开/折叠\n菜单名称\t图标\t权限标识\t路由地址\t组件路径\t排序\t状态\t创建时间\t修改时间\t\n系统管理\n\t\n\t\n\t\nauthority\n\t\nLayout\n\t\n0\n\t\n正常\n\t\n2023-02-07 11:51:10\n\t\n2023-02-28 20:11:06\n\t\n\n企业管理\n\t\n\t\n\t\nenterprise\n\t\nLayout\n\t\n0\n\t\n正常\n\t\n2023-02-09 09:13:26\n\t\n2023-03-03 19:42:20\n\t\n\n计划排班\n\t\n\t\n\t\nscheduling\n\t\nLayout\n\t\n0\n\t\n正常\n\t\n2023-02-13 11:25:39\n\t'}}]

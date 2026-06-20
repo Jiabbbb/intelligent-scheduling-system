@@ -1,0 +1,2 @@
+﻿testId,module,title,case,status,startTime,endTime,durationSeconds,screenshot,message
+AUTO-RBAC-01,用户角色权限管理,用户管理页面访问,AUTO-RBAC-01_user_management,PASS,2026-06-10T15:06:24,2026-06-10T15:06:34,10.12,D:\MyProject\Soft_test\intelligent-scheduling-system\Dev\performance\selenium\reports\20260610-150622\AUTO-RBAC-01_user_management.png,

@@ -20,6 +20,9 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+/**
+ * 测试说明：Controller 契约测试，验证接口返回结构和关键字段是否符合约定。
+ */
 public class EnterpriseControllerContractTest {
 
     private static final List<Class<?>> CONTROLLERS = Arrays.asList(

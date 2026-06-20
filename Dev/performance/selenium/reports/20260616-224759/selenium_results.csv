@@ -1,0 +1,2 @@
+﻿testId,module,title,case,status,startTime,endTime,durationSeconds,screenshot,message
+AUTO-COV-02,Selenium自动化覆盖类型,排班任务核心流转与状态切换检查,AUTO-COV-02_business_logic_flow_checkpoint,PASS,2026-06-16T22:48:01,2026-06-16T22:48:14,13.24,D:\MyProject\Soft_test\intelligent-scheduling-system\Dev\performance\selenium\reports\20260616-224759\AUTO-COV-02_business_logic_flow_checkpoint.png,

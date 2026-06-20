@@ -31,9 +31,9 @@
       <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
       <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
         <boolProp name="LoopController.continue_forever">false</boolProp>
-        <stringProp name="LoopController.loops">100</stringProp>
+        <stringProp name="LoopController.loops">${__P(loops,100)}</stringProp>
       </elementProp>
-      <stringProp name="ThreadGroup.num_threads">20</stringProp>
+      <stringProp name="ThreadGroup.num_threads">${__P(threads,20)}</stringProp>
       <stringProp name="ThreadGroup.ramp_time">2</stringProp>
       <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
       <boolProp name="ThreadGroup.scheduler">false</boolProp>
@@ -44,7 +44,7 @@
       <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="test-data.csv" enabled="true">
         <stringProp name="delimiter">,</stringProp>
         <stringProp name="fileEncoding">UTF-8</stringProp>
-        <stringProp name="filename">${__P(data.file,../test-data.csv)}</stringProp>
+        <stringProp name="filename">${__P(data.file,D:/MyProject/Soft_test/intelligent-scheduling-system/Dev/performance/jmeter/test-data.csv)}</stringProp>
         <boolProp name="ignoreFirstLine">true</boolProp>
         <boolProp name="quotedData">false</boolProp>
         <boolProp name="recycle">true</boolProp>

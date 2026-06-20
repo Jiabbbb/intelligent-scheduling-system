@@ -1,0 +1,64 @@
+﻿{
+  "moduleSummary": {
+    "登录认证与首页个人中心": {
+      "total": 2,
+      "pass": 2,
+      "fail": 0
+    },
+    "排班规则任务与结果": {
+      "total": 2,
+      "pass": 2,
+      "fail": 0
+    }
+  },
+  "results": [
+    {
+      "testId": "AUTO-AUTH-01",
+      "module": "登录认证与首页个人中心",
+      "title": "登录系统",
+      "case": "AUTO-AUTH-01_login",
+      "status": "PASS",
+      "startTime": "2026-06-10T14:32:33",
+      "endTime": "2026-06-10T14:32:49",
+      "durationSeconds": 16.71,
+      "screenshot": "D:\\MyProject\\Soft_test\\intelligent-scheduling-system\\Dev\\performance\\selenium\\reports\\20260610-143231\\AUTO-AUTH-01_login.png",
+      "message": ""
+    },
+    {
+      "testId": "AUTO-AUTH-02",
+      "module": "登录认证与首页个人中心",
+      "title": "首页访问",
+      "case": "AUTO-AUTH-02_dashboard",
+      "status": "PASS",
+      "startTime": "2026-06-10T14:32:49",
+      "endTime": "2026-06-10T14:33:01",
+      "durationSeconds": 12.04,
+      "screenshot": "D:\\MyProject\\Soft_test\\intelligent-scheduling-system\\Dev\\performance\\selenium\\reports\\20260610-143231\\AUTO-AUTH-02_dashboard.png",
+      "message": ""
+    },
+    {
+      "testId": "AUTO-SCH-03",
+      "module": "排班规则任务与结果",
+      "title": "查询排班任务",
+      "case": "AUTO-SCH-03_query_scheduling_task",
+      "status": "PASS",
+      "startTime": "2026-06-10T14:33:01",
+      "endTime": "2026-06-10T14:33:16",
+      "durationSeconds": 14.38,
+      "screenshot": "D:\\MyProject\\Soft_test\\intelligent-scheduling-system\\Dev\\performance\\selenium\\reports\\20260610-143231\\AUTO-SCH-03_query_scheduling_task.png",
+      "message": ""
+    },
+    {
+      "testId": "AUTO-SCH-05",
+      "module": "排班规则任务与结果",
+      "title": "查看排班结果",
+      "case": "AUTO-SCH-05_view_scheduling_result",
+      "status": "PASS",
+      "startTime": "2026-06-10T14:33:16",
+      "endTime": "2026-06-10T14:33:28",
+      "durationSeconds": 12.59,
+      "screenshot": "D:\\MyProject\\Soft_test\\intelligent-scheduling-system\\Dev\\performance\\selenium\\reports\\20260610-143231\\AUTO-SCH-05_view_scheduling_result.png",
+      "message": ""
+    }
+  ]
+}

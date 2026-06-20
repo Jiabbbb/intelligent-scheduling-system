@@ -1,0 +1,23 @@
+{
+  "java.configuration.runtimes": [
+    {
+      "name": "JavaSE-1.8",
+      "path": "C:\\Program Files\\Eclipse Adoptium\\jdk-8.0.482.8-hotspot",
+      "default": true
+    }
+  ],
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.import.maven.enabled": true,
+  "java.import.gradle.enabled": false,
+  "maven.executable.path": "C:\\tools\\maven\\apache-maven-3.9.9\\bin\\mvn.cmd",
+  "java.project.resourceFilters": [
+    "node_modules",
+    ".git",
+    "target",
+    ".tools",
+    ".run-logs"
+  ],
+  "files.exclude": {
+    "**/target": true
+  }
+}

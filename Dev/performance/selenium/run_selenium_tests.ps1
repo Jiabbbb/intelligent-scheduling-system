@@ -92,7 +92,13 @@ param(
         "task_import_dialog",
         "result_week_view_switch",
         "result_staff_post_view_switch",
-        "result_calendar_view_switch"
+        "result_calendar_view_switch",
+        "ui_interaction_checkpoint",
+        "business_logic_flow_checkpoint",
+        "data_persistence_checkpoint",
+        "api_integration_contract_checkpoint",
+        "permission_security_checkpoint",
+        "fault_tolerance_checkpoint"
     )]
     [string]$Case = "all"
 )
@@ -111,5 +117,10 @@ if (-not (Test-Path $VenvPython)) {
 
 & $VenvPython -m pip install -r $Requirements
 
-& $VenvPython (Join-Path $Root "selenium_uft_replacement.py") --case $Case
+if (-not $env:ISS_REDIS_HOST) { $env:ISS_REDIS_HOST = "127.0.0.1" }
+if (-not $env:ISS_REDIS_PORT) { $env:ISS_REDIS_PORT = "6379" }
+if ($null -eq $env:ISS_REDIS_PASSWORD) { $env:ISS_REDIS_PASSWORD = "" }
+$env:PYTHONUNBUFFERED = "1"
+
+& $VenvPython -u (Join-Path $Root "selenium_uft_replacement.py") --case $Case
 exit $LASTEXITCODE

@@ -1,0 +1,193 @@
+﻿<?xml version='1.0' encoding='UTF-8'?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="03-scheduling-task-50threads" enabled="true">
+      <stringProp name="TestPlan.comments">Generated scripts for intelligent scheduling system performance testing.</stringProp>
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
+      <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+        <collectionProp name="Arguments.arguments">
+          <elementProp name="gatewayProtocol" elementType="Argument">
+            <stringProp name="Argument.name">gatewayProtocol</stringProp>
+            <stringProp name="Argument.value">${__P(gatewayProtocol,http)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="gatewayHost" elementType="Argument">
+            <stringProp name="Argument.name">gatewayHost</stringProp>
+            <stringProp name="Argument.value">${__P(gatewayHost,127.0.0.1)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="gatewayPort" elementType="Argument">
+            <stringProp name="Argument.name">gatewayPort</stringProp>
+            <stringProp name="Argument.value">${__P(gatewayPort,6001)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+        </collectionProp>
+      </elementProp>
+      <stringProp name="TestPlan.user_define_classpath" />
+    </TestPlan>
+    <hashTree>
+    <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Scheduling Task API threads=50 loops=100" enabled="true">
+      <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+      <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
+        <boolProp name="LoopController.continue_forever">false</boolProp>
+        <stringProp name="LoopController.loops">-1</stringProp>
+      </elementProp>
+      <stringProp name="ThreadGroup.num_threads">50</stringProp>
+      <stringProp name="ThreadGroup.ramp_time">${__P(ramp.up,30)}</stringProp>
+      <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+      <boolProp name="ThreadGroup.scheduler">true</boolProp>
+      <stringProp name="ThreadGroup.duration">${__P(test.duration,300)}</stringProp>
+      <stringProp name="ThreadGroup.delay" />
+    </ThreadGroup>
+    <hashTree>
+      <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="test-data.csv" enabled="true">
+        <stringProp name="delimiter">,</stringProp>
+        <stringProp name="fileEncoding">UTF-8</stringProp>
+        <stringProp name="filename">${__P(data.file,../test-data.csv)}</stringProp>
+        <boolProp name="ignoreFirstLine">true</boolProp>
+        <boolProp name="quotedData">false</boolProp>
+        <boolProp name="recycle">true</boolProp>
+        <stringProp name="shareMode">shareMode.all</stringProp>
+        <boolProp name="stopThread">false</boolProp>
+        <stringProp name="variableNames">username,password,taskId,dateId,startDate,endDate,verificationCode</stringProp>
+      </CSVDataSet>
+      <hashTree />
+      <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP headers" enabled="true">
+        <collectionProp name="HeaderManager.headers">
+          <elementProp name="" elementType="Header">
+            <stringProp name="Header.name">Content-Type</stringProp>
+            <stringProp name="Header.value">application/json;charset=UTF-8</stringProp>
+          </elementProp>
+          <elementProp name="" elementType="Header">
+            <stringProp name="Header.name">Accept</stringProp>
+            <stringProp name="Header.value">application/json, text/plain, */*</stringProp>
+          </elementProp>
+          <elementProp name="" elementType="Header">
+            <stringProp name="Header.name">token</stringProp>
+            <stringProp name="Header.value">${token}</stringProp>
+          </elementProp>
+        </collectionProp>
+      </HeaderManager>
+      <hashTree />
+      <OnceOnlyController guiclass="OnceOnlyControllerGui" testclass="OnceOnlyController" testname="Login once per thread" enabled="true" />
+      <hashTree>
+      <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="Generate local uuid" enabled="true">
+        <stringProp name="cacheKey">true</stringProp>
+        <stringProp name="filename" />
+        <stringProp name="parameters" />
+        <stringProp name="script">vars.put('uuid', java.util.UUID.randomUUID().toString().replace('-', ''))</stringProp>
+        <stringProp name="scriptLanguage">groovy</stringProp>
+      </JSR223Sampler>
+      <hashTree />
+
+      <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="SET captcha in Redis" enabled="true">
+        <stringProp name="cacheKey">true</stringProp>
+        <stringProp name="filename" />
+        <stringProp name="parameters" />
+        <stringProp name="script">def uuid = vars.get('uuid')
+if (uuid == null || uuid.trim().length() == 0 || uuid == 'UUID_NOT_FOUND') {
+    throw new IllegalStateException('uuid not found before writing captcha to Redis')
+}
+
+def redisCli = props.get('redis.cli') ?: 'C:/Program Files/Redis/redis-cli.exe'
+def redisHost = props.get('redis.host') ?: '127.0.0.1'
+def redisPort = props.get('redis.port') ?: '6379'
+def redisPass = props.get('redis.pass') ?: ''
+def keyPrefix = props.get('redis.key.prefix') ?: 'sss:login:verificationCode:'
+def code = vars.get('verificationCode') ?: '8888'
+
+def command = [redisCli, '-h', redisHost, '-p', redisPort]
+if (redisPass != null &amp;&amp; redisPass.trim().length() &gt; 0) {
+    command.add('-a')
+    command.add(redisPass)
+}
+command.add('SET')
+command.add(keyPrefix + uuid)
+command.add(code)
+command.add('EX')
+command.add('60')
+
+def process = new ProcessBuilder(command).redirectErrorStream(true).start()
+def output = process.inputStream.getText('UTF-8')
+def exitCode = process.waitFor()
+SampleResult.setResponseData(output, 'UTF-8')
+SampleResult.setResponseCode(exitCode == 0 ? '200' : '500')
+SampleResult.setResponseMessage(output)
+SampleResult.setSuccessful(exitCode == 0)
+if (exitCode != 0) {
+    throw new IllegalStateException('redis-cli failed: ' + output)
+}</stringProp>
+        <stringProp name="scriptLanguage">groovy</stringProp>
+      </JSR223Sampler>
+      <hashTree />
+      <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="POST login token" enabled="true">
+        <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+        <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" enabled="true">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{"username":"${username}","password":"${password}","uuid":"${uuid}","verificationCode":"${verificationCode}"}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+        </elementProp>
+        <stringProp name="HTTPSampler.domain">${gatewayHost}</stringProp>
+        <stringProp name="HTTPSampler.port">${gatewayPort}</stringProp>
+        <stringProp name="HTTPSampler.protocol">${gatewayProtocol}</stringProp>
+        <stringProp name="HTTPSampler.path">/system/login/login</stringProp>
+        <stringProp name="HTTPSampler.method">POST</stringProp>
+        <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+        <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+        <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+        <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+        <boolProp name="HTTPSampler.BROWSER_COMPATIBLE_MULTIPART">false</boolProp>
+      </HTTPSamplerProxy>
+      <hashTree>
+        <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Extract token" enabled="true">
+          <stringProp name="JSONPostProcessor.referenceNames">token</stringProp>
+          <stringProp name="JSONPostProcessor.jsonPathExprs">$.data.token</stringProp>
+          <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
+          <stringProp name="JSONPostProcessor.defaultValues">TOKEN_NOT_FOUND</stringProp>
+        </JSONPostProcessor>
+        <hashTree />
+      </hashTree>
+      </hashTree>
+      <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TARGET scheduling task list" enabled="true">
+        <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+        <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" enabled="true">
+            <collectionProp name="Arguments.arguments" />
+        </elementProp>
+        <stringProp name="HTTPSampler.domain">${gatewayHost}</stringProp>
+        <stringProp name="HTTPSampler.port">${gatewayPort}</stringProp>
+        <stringProp name="HTTPSampler.protocol">${gatewayProtocol}</stringProp>
+        <stringProp name="HTTPSampler.path">/scheduling/schedulingTask/list?page=1&amp;limit=10&amp;year=2023&amp;month=4</stringProp>
+        <stringProp name="HTTPSampler.method">GET</stringProp>
+        <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+        <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+        <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+        <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+        <boolProp name="HTTPSampler.BROWSER_COMPATIBLE_MULTIPART">false</boolProp>
+      </HTTPSamplerProxy>
+      <hashTree />
+      <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TARGET scheduling task info" enabled="true">
+        <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+        <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" enabled="true">
+            <collectionProp name="Arguments.arguments" />
+        </elementProp>
+        <stringProp name="HTTPSampler.domain">${gatewayHost}</stringProp>
+        <stringProp name="HTTPSampler.port">${gatewayPort}</stringProp>
+        <stringProp name="HTTPSampler.protocol">${gatewayProtocol}</stringProp>
+        <stringProp name="HTTPSampler.path">/scheduling/schedulingTask/info/${taskId}</stringProp>
+        <stringProp name="HTTPSampler.method">GET</stringProp>
+        <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+        <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+        <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+        <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+        <boolProp name="HTTPSampler.BROWSER_COMPATIBLE_MULTIPART">false</boolProp>
+      </HTTPSamplerProxy>
+      <hashTree />
+    </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>

@@ -14,6 +14,9 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
+/**
+ * 测试说明：排班计算相关测试，重点看任务、班次、员工和算法结果是否符合预期。
+ */
 public class PassengerFlowDataGenerate {
 
     @Test

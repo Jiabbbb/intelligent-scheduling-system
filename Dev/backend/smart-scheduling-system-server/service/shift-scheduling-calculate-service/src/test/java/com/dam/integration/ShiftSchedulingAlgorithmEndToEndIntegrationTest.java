@@ -32,6 +32,9 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.when;
 
+/**
+ * 测试说明：集成测试，验证 Controller、Service、Mapper 或外部组件组合后是否仍能按预期工作。
+ */
 @RunWith(SpringRunner.class)
 @SpringBootTest(
         classes = {ShiftSchedulingCalculateServerApplication.class, IsolatedContainerTestConfig.class},

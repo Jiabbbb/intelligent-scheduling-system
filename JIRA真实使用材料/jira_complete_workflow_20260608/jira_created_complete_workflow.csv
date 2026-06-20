@@ -1,0 +1,9 @@
+﻿Key,Url,Summary,Type
+ISS-15,https://jiabbb.atlassian.net/browse/ISS-15,JIRA完整测试管理闭环：智能排班系统质量保障,长篇故事
+ISS-16,https://jiabbb.atlassian.net/browse/ISS-16,作为测试负责人，需要在JIRA中跟踪完整软件测试流程,故事
+ISS-17,https://jiabbb.atlassian.net/browse/ISS-17,记录JIRA账号注册与看板项目创建过程,任务
+ISS-18,https://jiabbb.atlassian.net/browse/ISS-18,补充JIRA团队责任分配与经办人设置,任务
+ISS-19,https://jiabbb.atlassian.net/browse/ISS-19,查看JIRA看板与报告分析结果,任务
+ISS-20,https://jiabbb.atlassian.net/browse/ISS-20,Bug：门店管理员可直接访问菜单管理页面,任务
+ISS-21,https://jiabbb.atlassian.net/browse/ISS-21,Bug：月午餐人数统计接口未返回totalLunchNumList,任务
+ISS-22,https://jiabbb.atlassian.net/browse/ISS-22,导出JIRA证据并写入测试报告,Subtask

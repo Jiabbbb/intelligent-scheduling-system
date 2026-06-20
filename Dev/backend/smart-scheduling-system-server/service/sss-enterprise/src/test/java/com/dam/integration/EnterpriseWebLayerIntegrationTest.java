@@ -24,6 +24,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.setup.MockMvcBuilders.webAppContextSetup;
 
+/**
+ * 测试说明：集成测试，验证 Controller、Service、Mapper 或外部组件组合后是否仍能按预期工作。
+ */
 @RunWith(SpringRunner.class)
 @SpringBootTest(
         classes = {EnterpriseWebLayerIntegrationTest.EnterpriseIntegrationTestApplication.class, IsolatedContainerTestConfig.class},

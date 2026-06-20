@@ -3,6 +3,9 @@ package com.dam.dao;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
+/**
+ * 测试说明：Mapper/DAO 测试，验证 SQL、实体字段和测试数据是否匹配。
+ */
 public final class H2MysqlFunctions {
 
     private H2MysqlFunctions() {

@@ -44,9 +44,21 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+/**
+ * LoginController 的完整 Controller 单元测试。
+ *
+ * <p>调用逻辑：MockMvc 模拟登录相关 HTTP 请求
+ * -> LoginController 解析请求体、路径参数或 token
+ * -> 调用 mock LoginService/UserService/Redis/Feign/MQ
+ * -> 断言返回码、返回消息，或用 verify 检查依赖是否被正确调用。</p>
+ *
+ * <p>这个类覆盖注册、企业注册、token 信息、退出登录、用户名检查、邮件验证码等入口。
+ * 外部依赖全部 Mock，因此它只验证 Controller 的分支逻辑和参数传递，不验证数据库或 Redis 真实行为。</p>
+ */
 @RunWith(MockitoJUnitRunner.class)
 public class LoginControllerTest {
 
+    // 以下依赖全部是 Mock，用来隔离 Service、Redis、第三方邮件和 MQ。
     @Mock
     private UserService userService;
     @Mock
@@ -70,6 +82,7 @@ public class LoginControllerTest {
 
     @Before
     public void setUp() {
+        // 手动 new Controller 并注入 Mock 依赖，再用 standalone MockMvc 模拟接口调用。
         LoginController controller = new LoginController(
                 userService,
                 redisTemplate,
@@ -84,6 +97,7 @@ public class LoginControllerTest {
 
     @Test
     public void userRegisterShouldDelegateToLoginService() throws Exception {
+        // 注册成功路径：Controller 接收注册参数后，应把 RegistVo 转交给 LoginService。
         RegistVo registVo = new RegistVo();
         registVo.setUsername("member6");
         registVo.setPassword("123456");
@@ -100,6 +114,7 @@ public class LoginControllerTest {
 
     @Test
     public void enterpriseRegisterShouldRejectMissingName() throws Exception {
+        // 参数校验分支：企业名称为空时，Controller 应直接返回失败，不继续写 Redis。
         EnterpriseRegisterVo registerVo = new EnterpriseRegisterVo();
         registerVo.setDetail("test-detail");
         registerVo.setMail("enterprise@example.com");
@@ -116,6 +131,7 @@ public class LoginControllerTest {
 
     @Test
     public void enterpriseRegisterShouldStoreRequestWhenMailCodeMatches() throws Exception {
+        // 正常企业注册申请：验证码匹配后，注册申请会先缓存到 Redis hash 中等待审核。
         EnterpriseRegisterVo registerVo = new EnterpriseRegisterVo();
         registerVo.setName("星火科技");
         registerVo.setDetail("成员6企业测试");
@@ -136,6 +152,7 @@ public class LoginControllerTest {
         ArgumentCaptor<String> uuidCaptor = ArgumentCaptor.forClass(String.class);
         ArgumentCaptor<Object> payloadCaptor = ArgumentCaptor.forClass(Object.class);
         verify(boundHashOperations).put(uuidCaptor.capture(), payloadCaptor.capture());
+        // 捕获写入 Redis 的内容，确认 Controller 补充了 uuid 并保留了企业注册信息。
         assertNotNull(uuidCaptor.getValue());
         EnterpriseRegisterVo cached = JSON.parseObject(payloadCaptor.getValue().toString(), EnterpriseRegisterVo.class);
         assertEquals("星火科技", cached.getName());
@@ -152,6 +169,7 @@ public class LoginControllerTest {
 
     @Test
     public void logoutShouldDeleteCachedAuthoritiesByUsername() {
+        // 退出登录不需要 MockMvc，直接构造 request 并调用 Controller 方法即可。
         String token = JwtUtil.createToken(6L, "member6", 100L, 200L, 1);
         MockHttpServletRequest request = new MockHttpServletRequest();
         request.addHeader("token", token);
@@ -167,6 +185,7 @@ public class LoginControllerTest {
         ).logout(request);
 
         assertEquals(ResultCodeEnum.SUCCESS.getCode(), result.getCode());
+        // 验证退出时删除的是当前 token 对应用户名的权限缓存。
         verify(redisTemplate).delete(RedisConstant.AUTHORITY_PERMISSION + "member6");
     }
 
@@ -182,6 +201,7 @@ public class LoginControllerTest {
 
     @Test
     public void sendMailCodeShouldCacheGeneratedCodeAfterSuccessfulSend() throws Exception {
+        // 发送邮件验证码：先查 Redis 是否已有验证码，再调用第三方邮件服务，成功后缓存新验证码。
         Map<String, Object> requestBody = new HashMap<>();
         requestBody.put("mail", "member6@example.com");
         requestBody.put("type", 1);

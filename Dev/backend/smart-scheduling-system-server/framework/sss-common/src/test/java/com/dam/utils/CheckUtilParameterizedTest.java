@@ -10,6 +10,9 @@ import java.util.Collection;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.fail;
 
+/**
+ * 测试说明：用参数化用例集中验证密码校验的等价类和边界值。
+ */
 @RunWith(Parameterized.class)
 public class CheckUtilParameterizedTest {
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Enterprise Software Testing"
+  short_description: "Standards-based test planning and evidence."
+  default_prompt: "Use $enterprise-software-testing to produce an enterprise-grade test plan, cases, execution evidence, and risk-based report for this project."

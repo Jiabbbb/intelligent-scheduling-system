@@ -9,6 +9,9 @@ import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.junit4.SpringRunner;
 
 
+/**
+ * 测试说明：企业门店相关测试，覆盖企业、门店、岗位、节假日和消息等基础资料能力。
+ */
 @RunWith(SpringRunner.class)
 @ContextConfiguration(classes = {EnterpriseApplication.class})
 @SpringBootTest( webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)

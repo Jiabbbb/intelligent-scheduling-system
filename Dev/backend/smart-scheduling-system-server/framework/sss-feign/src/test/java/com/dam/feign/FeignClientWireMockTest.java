@@ -31,6 +31,9 @@ import static com.github.tomakehurst.wiremock.client.WireMock.urlPathEqualTo;
 import static com.github.tomakehurst.wiremock.client.WireMock.verify;
 import static org.junit.Assert.assertEquals;
 
+/**
+ * 测试说明：用 WireMock 模拟远程服务，验证 Feign 请求路径、参数和响应解析契约。
+ */
 @RunWith(SpringRunner.class)
 @SpringBootTest(
         classes = FeignClientWireMockTest.FeignClientTestApplication.class,

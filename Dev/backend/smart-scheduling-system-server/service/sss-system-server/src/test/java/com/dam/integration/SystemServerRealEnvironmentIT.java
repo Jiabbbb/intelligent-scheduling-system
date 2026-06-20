@@ -23,6 +23,9 @@ import org.springframework.web.client.RestTemplate;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
+/**
+ * 测试说明：真实环境集成测试，验证 HTTP、数据库和中间件等外部依赖能否协同工作。
+ */
 @RunWith(SpringRunner.class)
 @SpringBootTest(
         classes = SystemServerApplication.class,

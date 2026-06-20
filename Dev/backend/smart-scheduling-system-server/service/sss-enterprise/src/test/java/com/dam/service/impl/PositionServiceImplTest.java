@@ -17,6 +17,9 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+/**
+ * 测试说明：Service 层单元测试，重点验证业务分支、数据组装和依赖调用。
+ */
 public class PositionServiceImplTest {
 
     private PositionServiceImpl service;

@@ -28,6 +28,9 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+/**
+ * 测试说明：Service 层单元测试，重点验证业务分支、数据组装和依赖调用。
+ */
 public class MessageServiceImplTest {
 
     private MessageServiceImpl service;

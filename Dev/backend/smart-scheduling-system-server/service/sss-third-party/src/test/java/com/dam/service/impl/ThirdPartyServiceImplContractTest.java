@@ -13,6 +13,9 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+/**
+ * 测试说明：测试第三方服务实现类的接口契约和返回封装。
+ */
 public class ThirdPartyServiceImplContractTest {
 
     private static final List<Class<?>> SERVICE_IMPLS = Arrays.asList(

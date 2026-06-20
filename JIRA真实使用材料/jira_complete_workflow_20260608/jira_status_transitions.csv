@@ -1,0 +1,7 @@
+﻿"Key","FirstTransition","SecondTransition","FinalStatus","Summary"
+"ISS-17","正在进行","完成","已完成","Record Jira account registration and kanban project setup evidence"
+"ISS-18","正在进行","完成","已完成","Set project team responsibility and issue assignee evidence"
+"ISS-19","正在进行","完成","已完成","Review Jira board and report-analysis evidence"
+"ISS-22","正在进行","完成","已完成","Export Jira evidence and write it into the test report"
+"ISS-20","正在进行","","正在进行","Bug: store manager can access menu management directly"
+"ISS-21","正在进行","","正在进行","Bug: monthly lunch statistics API misses totalLunchNumList"

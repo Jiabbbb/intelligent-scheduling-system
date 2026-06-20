@@ -230,18 +230,22 @@ class SeleniumSuite:
                 item["fail"] += 1
         return summary
 
+    # 测试点：验证用户输入正确账号、密码和验证码后能够成功登录系统。
     def test_login(self):
         self.open_login()
         self.login()
         self.wait_until_logged_in()
         self.assert_page_contains_any(["首页", "排班", "任务", "个人中心"])
 
+    # 测试点：验证首页看板页面能够正常访问并完成基础加载。
     def test_dashboard(self):
         self.open_module("dashboard", ["首页", "统计", "排班", "门店"], ["首页"])
 
+    # 测试点：验证个人中心页面能够正常访问并显示个人信息相关内容。
     def test_user_center(self):
         self.open_module("user_center", ["个人中心", "用户", "邮箱", "密码"], ["个人中心"])
 
+    # 测试点：验证用户管理页面能够被指定角色正常打开，并展示列表区域。
     def test_user_management(self):
         self.open_module(
             "user_management",
@@ -252,6 +256,7 @@ class SeleniumSuite:
         )
         self.assert_table_or_list_visible()
 
+    # 测试点：验证角色管理页面能够正常访问，并加载角色列表或操作区。
     def test_role_management(self):
         self.open_module(
             "role_management",
@@ -262,6 +267,7 @@ class SeleniumSuite:
         )
         self.assert_table_or_list_visible()
 
+    # 测试点：验证菜单管理页面能够正常访问，并显示菜单/权限信息。
     def test_menu_management(self):
         self.open_module(
             "menu_management",
@@ -272,6 +278,7 @@ class SeleniumSuite:
         )
         self.assert_table_or_list_visible()
 
+    # 测试点：验证登录日志页面能够正常访问，并展示日志列表。
     def test_login_log(self):
         self.open_module(
             "login_log",
@@ -282,6 +289,7 @@ class SeleniumSuite:
         )
         self.assert_table_or_list_visible()
 
+    # 测试点：验证操作日志页面能够正常访问，并展示日志列表。
     def test_operation_log(self):
         self.open_module(
             "operation_log",
@@ -292,6 +300,7 @@ class SeleniumSuite:
         )
         self.assert_table_or_list_visible()
 
+    # 测试点：验证企业管理页面能够正常访问，并显示企业列表区域。
     def test_enterprise_management(self):
         self.open_module(
             "enterprise_management",
@@ -302,6 +311,7 @@ class SeleniumSuite:
         )
         self.assert_table_or_list_visible()
 
+    # 测试点：验证门店管理页面能够正常访问，并显示门店列表区域。
     def test_store_management(self):
         self.open_module(
             "store_management",
@@ -312,6 +322,7 @@ class SeleniumSuite:
         )
         self.assert_table_or_list_visible()
 
+    # 测试点：验证职位管理页面能够正常访问，并显示职位列表或树形区域。
     def test_position_management(self):
         self.open_module(
             "position_management",
@@ -322,6 +333,7 @@ class SeleniumSuite:
         )
         self.assert_table_or_list_visible()
 
+    # 测试点：验证排班规则页面能够正常访问，并显示规则列表区域。
     def test_rule_management(self):
         self.open_module(
             "rule_management",
@@ -332,6 +344,7 @@ class SeleniumSuite:
         )
         self.assert_table_or_list_visible()
 
+    # 测试点：验证节假日管理页面能够正常访问，并显示节假日列表。
     def test_festival_management(self):
         self.open_module(
             "festival_management",
@@ -342,6 +355,7 @@ class SeleniumSuite:
         )
         self.assert_table_or_list_visible()
 
+    # 测试点：验证门店员工管理页面能够正常访问，并显示员工列表。
     def test_store_user_management(self):
         self.open_module(
             "store_user_management",
@@ -352,6 +366,7 @@ class SeleniumSuite:
         )
         self.assert_table_or_list_visible()
 
+    # 测试点：验证消息管理页面能够正常访问，并显示消息列表。
     def test_message_management(self):
         self.open_module(
             "message_management",
@@ -362,12 +377,14 @@ class SeleniumSuite:
         )
         self.assert_table_or_list_visible()
 
+    # 测试点：验证排班结果页面入口能够正常访问，并加载结果视图区域。
     def test_scheduling_result_page(self):
         self.ensure_logged_in(self.s.enterprise_username, self.s.enterprise_password)
         self.driver.get(self.url(f"/#/{self.s.routes['scheduling_result'].strip('/')}"))
         self.wait_for_business_page(["排班", "日视图", "周视图", "职位", "员工"])
         self.assert_table_or_list_visible()
 
+    # 测试点：验证用户管理页的查询、重置、新增、编辑、删除取消等完整交互入口。
     def test_user_management_full(self):
         self.open_module(
             "user_management",
@@ -382,6 +399,7 @@ class SeleniumSuite:
             ["query", "reset", "add", "edit", "delete_cancel"],
         )
 
+    # 测试点：验证角色管理页的查询、重置、新增、编辑、删除取消等完整交互入口。
     def test_role_management_full(self):
         self.open_module(
             "role_management",
@@ -396,6 +414,7 @@ class SeleniumSuite:
             ["query", "reset", "add", "edit", "delete_cancel"],
         )
 
+    # 测试点：验证菜单管理页的查询、重置、新增、编辑、删除取消等完整交互入口。
     def test_menu_management_full(self):
         self.open_module(
             "menu_management",
@@ -410,6 +429,7 @@ class SeleniumSuite:
             ["query", "reset", "add", "edit", "delete_cancel"],
         )
 
+    # 测试点：验证登录日志与操作日志页面的查询、重置和删除取消等完整交互入口。
     def test_log_management_full(self):
         self.open_module(
             "login_log",
@@ -436,6 +456,7 @@ class SeleniumSuite:
             ["query", "reset", "delete_cancel"],
         )
 
+    # 测试点：验证企业管理页的查询、新增、编辑、删除取消等完整交互入口。
     def test_enterprise_management_full(self):
         self.open_module(
             "enterprise_management",
@@ -450,6 +471,7 @@ class SeleniumSuite:
             ["query", "add", "edit", "delete_cancel"],
         )
 
+    # 测试点：验证门店管理页的查询、新增、编辑、删除取消等完整交互入口。
     def test_store_management_full(self):
         self.open_module(
             "store_management",
@@ -464,6 +486,7 @@ class SeleniumSuite:
             ["query", "add", "edit", "delete_cancel"],
         )
 
+    # 测试点：验证职位管理页的查询、新增、编辑、删除取消等完整交互入口。
     def test_position_management_full(self):
         self.open_module(
             "position_management",
@@ -478,6 +501,7 @@ class SeleniumSuite:
             ["query", "add", "edit", "delete_cancel"],
         )
 
+    # 测试点：验证排班规则页的完整业务交互入口，包括规则查看和规则操作能力。
     def test_rule_management_full(self):
         self.open_module(
             "rule_management",
@@ -488,6 +512,7 @@ class SeleniumSuite:
         )
         self.exercise_rule_page()
 
+    # 测试点：验证节假日管理页的查询、重置、新增、编辑、删除取消等完整交互入口。
     def test_festival_management_full(self):
         self.open_module(
             "festival_management",
@@ -502,6 +527,7 @@ class SeleniumSuite:
             ["query", "reset", "add", "edit", "delete_cancel"],
         )
 
+    # 测试点：验证门店员工管理页的查询、重置、新增、编辑、删除取消等完整交互入口。
     def test_store_user_management_full(self):
         self.open_module(
             "store_user_management",
@@ -516,6 +542,7 @@ class SeleniumSuite:
             ["query", "reset", "add", "edit", "delete_cancel"],
         )
 
+    # 测试点：验证消息管理页的查询、重置、新增、编辑、删除取消等完整交互入口。
     def test_message_management_full(self):
         self.open_module(
             "message_management",
@@ -530,12 +557,14 @@ class SeleniumSuite:
             ["query", "reset", "add", "edit", "delete_cancel"],
         )
 
+    # 测试点：验证排班任务页面的完整业务交互入口能够正常触发。
     def test_scheduling_task_full(self):
         self.ensure_logged_in(self.s.enterprise_username, self.s.enterprise_password)
         self.open_task_page()
         self.wait_task_page_ready()
         self.exercise_task_page()
 
+    # 测试点：验证排班结果弹窗及视图切换相关的完整交互能力。
     def test_scheduling_result_full(self):
         self.ensure_logged_in(self.s.enterprise_username, self.s.enterprise_password)
         self.exercise_scheduling_result_dialog()
@@ -617,6 +646,7 @@ class SeleniumSuite:
         if not result or not result.get("ok"):
             raise AssertionError(f"排班日历视图切换失败: {result}")
 
+    # 测试点：验证排班任务查询流程能够执行，并返回任务列表结果。
     def test_query_scheduling_task(self):
         self.ensure_logged_in(self.s.enterprise_username, self.s.enterprise_password)
         self.open_task_page()
@@ -649,6 +679,7 @@ class SeleniumSuite:
             self.click_by_text(["搜索", "查询"])
         self.wait_for_task_table_rows()
 
+    # 测试点：验证新增排班任务表单能够打开、填充，并在需要时提交。
     def test_add_scheduling_task(self):
         self.ensure_logged_in(self.s.enterprise_username, self.s.enterprise_password)
         self.open_task_page()
@@ -708,7 +739,9 @@ class SeleniumSuite:
             if not committed:
                 self.click_by_text(["确定", "提交"])
             self.wait_for_message_or_table_refresh()
+            self.assert_added_task_visible(self.s.add_task_name)
 
+    # 测试点：验证通过排班任务页面能够打开排班结果查看弹窗或结果视图。
     def test_view_scheduling_result(self):
         self.ensure_logged_in(self.s.enterprise_username, self.s.enterprise_password)
         self.open_task_page()
@@ -736,6 +769,7 @@ class SeleniumSuite:
         )
         self.wait_for_any_text(["日视图", "周视图", "排班日历", "按职位", "按员工", "任务结果查看"])
 
+    # 测试点：验证用户执行退出登录后会返回登录页并清理登录态。
     def test_logout(self):
         self.ensure_logged_in()
         logged_out = self.driver.execute_script(
@@ -770,18 +804,23 @@ class SeleniumSuite:
 
         self.wait.until(lambda d: "/login" in d.current_url or "登录" in d.find_element(By.TAG_NAME, "body").text)
 
+    # 测试点：验证用户名为空时，系统应拒绝登录并停留在登录页。
     def test_login_empty_username(self):
         self.assert_login_rejected("", self.s.password, self.s.verification_code, self.s.verification_code)
 
+    # 测试点：验证密码为空时，系统应拒绝登录并停留在登录页。
     def test_login_empty_password(self):
         self.assert_login_rejected(self.s.admin_username, "", self.s.verification_code, self.s.verification_code)
 
+    # 测试点：验证密码错误时，系统应拒绝登录并停留在登录页。
     def test_login_wrong_password(self):
         self.assert_login_rejected(self.s.admin_username, "wrong-password", self.s.verification_code, self.s.verification_code)
 
+    # 测试点：验证验证码错误时，系统应拒绝登录并停留在登录页。
     def test_login_wrong_verification_code(self):
         self.assert_login_rejected(self.s.admin_username, self.s.admin_password, "0000", self.s.verification_code)
 
+    # 测试点：验证未登录状态下访问受保护页面会被重定向到登录页。
     def test_unauthenticated_redirect(self):
         self.clear_login_state()
         self.driver.get(self.url(f"/#/{self.s.routes['user_management'].strip('/')}"))
@@ -791,6 +830,7 @@ class SeleniumSuite:
             or "登录" in d.find_element(By.TAG_NAME, "body").text
         )
 
+    # 测试点：验证系统管理员登录后能够看到管理员首页看板。
     def test_admin_dashboard(self):
         self.open_module(
             "dashboard",
@@ -801,6 +841,7 @@ class SeleniumSuite:
         )
         self.assert_dashboard_visible()
 
+    # 测试点：验证企业管理员登录后能够看到企业侧首页看板。
     def test_enterprise_dashboard(self):
         self.open_module(
             "dashboard",
@@ -811,6 +852,7 @@ class SeleniumSuite:
         )
         self.assert_dashboard_visible()
 
+    # 测试点：验证门店管理员登录后能够看到门店侧首页看板。
     def test_store_dashboard(self):
         self.open_module(
             "dashboard",
@@ -821,6 +863,7 @@ class SeleniumSuite:
         )
         self.assert_dashboard_visible()
 
+    # 测试点：验证门店管理员不能越权直接访问菜单管理页面。
     def test_store_forbidden_menu_management(self):
         self.force_login(self.s.store_username, self.s.store_password)
         self.driver.get(self.url(f"/#/{self.s.routes['menu_management'].strip('/')}"))
@@ -839,151 +882,399 @@ class SeleniumSuite:
         if visible.get("hasMenuRoot") and "菜单管理" in visible.get("text", ""):
             raise AssertionError(f"门店管理员不应直接访问菜单管理页面: {visible}")
 
+    # 测试点：验证用户管理页的查询与重置入口能够正常触发。
     def test_user_query_reset(self):
         self.open_user_module_and_exercise("用户查询重置", ["query", "reset"])
 
+    # 测试点：验证用户新增表单能够打开，并触发表单校验逻辑。
     def test_user_form_validation(self):
         self.open_user_module()
         self.exercise_add_dialog_validation("用户新增表单校验", ["fetchData", "add", "edit"])
 
+    # 测试点：验证用户角色分配弹窗能够正常打开。
     def test_user_assign_role_dialog(self):
         self.open_user_module()
         self.exercise_assignment_dialog("用户角色分配弹窗", ["fetchData", "showAssignRole"], ["showAssignRole"])
 
+    # 测试点：验证用户门店分配弹窗能够正常打开。
     def test_user_assign_store_dialog(self):
         self.open_user_module()
         self.exercise_assignment_dialog("用户门店分配弹窗", ["fetchData", "showAssignStore"], ["showAssignStore"])
 
+    # 测试点：验证角色管理页的查询与重置入口能够正常触发。
     def test_role_query_reset(self):
         self.open_role_module_and_exercise("角色查询重置", ["query", "reset"])
 
+    # 测试点：验证角色新增表单能够打开，并触发表单校验逻辑。
     def test_role_form_validation(self):
         self.open_role_module()
         self.exercise_add_dialog_validation("角色新增表单校验", ["fetchData", "add", "edit"])
 
+    # 测试点：验证角色菜单权限分配弹窗能够正常打开。
     def test_role_assign_auth_dialog(self):
         self.open_role_module()
         self.exercise_assignment_dialog("角色菜单权限分配弹窗", ["fetchData", "showAssignAuth"], ["showAssignAuth"])
 
+    # 测试点：验证菜单管理页的查询与重置入口能够正常触发。
     def test_menu_query_reset(self):
         self.open_menu_module_and_exercise("菜单查询重置", ["query", "reset"])
 
+    # 测试点：验证菜单新增表单能够打开，并触发表单校验逻辑。
     def test_menu_form_validation(self):
         self.open_menu_module()
         self.exercise_add_dialog_validation("菜单新增表单校验", ["fetchData", "handleQuery", "add", "edit"])
 
+    # 测试点：验证菜单删除确认框能够弹出，并支持取消操作。
     def test_menu_delete_cancel(self):
         self.open_menu_module_and_exercise("菜单删除取消", ["delete_cancel"])
 
+    # 测试点：验证登录日志页面按用户名筛选的查询入口能够正常触发。
     def test_login_log_username_filter(self):
         self.open_login_log_module()
         self.exercise_vue_page("登录日志用户名筛选", ["getDataList", "resetQuery"], ["query", "reset"])
 
+    # 测试点：验证登录日志页面按状态筛选的查询入口能够正常触发。
     def test_login_log_status_filter(self):
         self.open_login_log_module()
         self.exercise_status_filter("登录日志状态筛选", ["getDataList", "resetQuery"])
 
+    # 测试点：验证操作日志页面按模块筛选的查询入口能够正常触发。
     def test_operation_log_module_filter(self):
         self.open_operation_log_module()
         self.exercise_vue_page("操作日志模块筛选", ["getDataList", "resetQuery"], ["query", "reset"])
 
+    # 测试点：验证操作日志删除确认框能够弹出，并支持取消操作。
     def test_operation_log_delete_cancel(self):
         self.open_operation_log_module()
         self.exercise_vue_page("操作日志删除取消", ["getDataList", "deleteHandle"], ["delete_cancel"])
 
+    # 测试点：验证企业管理页的查询入口能够正常触发。
     def test_enterprise_query_reset(self):
         self.open_enterprise_module()
         self.exercise_vue_page("企业查询筛选", ["getDataList", "addOrUpdateHandle"], ["query"])
 
+    # 测试点：验证企业新增表单能够打开，并触发表单校验逻辑。
     def test_enterprise_form_validation(self):
         self.open_enterprise_module()
         self.exercise_add_dialog_validation("企业新增表单校验", ["getDataList", "addOrUpdateHandle"])
 
+    # 测试点：验证门店管理页的查询入口能够正常触发。
     def test_store_query_reset(self):
         self.open_store_module()
         self.exercise_vue_page("门店查询筛选", ["getDataList", "addOrUpdateHandle"], ["query"])
 
+    # 测试点：验证门店新增表单能够打开，并触发表单校验逻辑。
     def test_store_form_validation(self):
         self.open_store_module()
         self.exercise_add_dialog_validation("门店新增表单校验", ["getDataList", "addOrUpdateHandle"])
 
+    # 测试点：验证职位树查询与选择入口能够正常触发。
     def test_position_tree_query(self):
         self.open_position_module()
         self.exercise_vue_page("职位树查询与选择", ["findNodes", "add", "edit", "removeDataById"], ["query"])
 
+    # 测试点：验证职位新增表单能够打开，并触发表单校验逻辑。
     def test_position_form_validation(self):
         self.open_position_module()
         self.exercise_add_dialog_validation("职位新增表单校验", ["findNodes", "add", "edit"])
 
+    # 测试点：验证节假日管理页的查询与重置入口能够正常触发。
     def test_festival_query_reset(self):
         self.open_festival_module()
         self.exercise_vue_page("节假日查询重置", ["getDataList", "resetQuery"], ["query", "reset"])
 
+    # 测试点：验证节假日新增表单能够打开，并触发表单校验逻辑。
     def test_festival_form_validation(self):
         self.open_festival_module()
         self.exercise_add_dialog_validation("节假日新增表单校验", ["getDataList", "addOrUpdateHandle"])
 
+    # 测试点：验证门店员工管理页的查询与重置入口能够正常触发。
     def test_store_user_query_reset(self):
         self.open_store_user_module()
         self.exercise_vue_page("门店员工查询重置", ["fetchData", "resetData"], ["query", "reset"])
 
+    # 测试点：验证门店员工角色分配弹窗能够正常打开。
     def test_store_user_assign_role_dialog(self):
         self.open_store_user_module()
         self.exercise_assignment_dialog("门店员工角色分配弹窗", ["fetchData", "showAssignRole"], ["showAssignRole"])
 
+    # 测试点：验证门店员工门店分配弹窗能够正常打开。
     def test_store_user_assign_store_dialog(self):
         self.open_store_user_module()
         self.exercise_assignment_dialog("门店员工门店分配弹窗", ["fetchData", "showAssignStore"], ["showAssignStore"])
 
+    # 测试点：验证消息管理页的查询与重置入口能够正常触发。
     def test_message_query_reset(self):
         self.open_message_module()
         self.exercise_vue_page("消息查询重置", ["getDataList", "resetQuery"], ["query", "reset"])
 
+    # 测试点：验证消息新增表单能够打开，并触发表单校验逻辑。
     def test_message_form_validation(self):
         self.open_message_module()
         self.exercise_add_dialog_validation("消息新增表单校验", ["getDataList", "addOrUpdateHandle"])
 
+    # 测试点：验证消息发布入口能够打开，并支持取消操作。
     def test_message_publish_cancel(self):
         self.open_message_module()
         self.exercise_message_publish_entry("消息发布入口")
 
+    # 测试点：验证排班规则中的职位选择弹窗或相关入口能够正常触发。
     def test_rule_position_dialog(self):
         self.open_rule_module()
         self.exercise_rule_page()
 
+    # 测试点：验证排班规则表单能够打开，并触发表单校验逻辑。
     def test_rule_form_validation(self):
         self.open_rule_module()
         self.exercise_rule_form_validation("排班规则表单校验")
 
+    # 测试点：验证排班任务日期边界输入能够触发日期合法性校验。
     def test_task_invalid_date_validation(self):
         self.ensure_logged_in(self.s.enterprise_username, self.s.enterprise_password)
         self.open_task_page()
         self.wait_task_page_ready()
         self.exercise_task_invalid_date("排班任务日期边界校验")
 
+    # 测试点：验证排班任务的工作日设置弹窗能够正常打开。
     def test_task_workday_dialog(self):
         self.ensure_logged_in(self.s.enterprise_username, self.s.enterprise_password)
         self.open_task_page()
         self.wait_task_page_ready()
         self.exercise_task_dialog_method("排班任务工作日设置弹窗", "workDaySet", "workDaySetDialogVisible")
 
+    # 测试点：验证排班任务的客流量导入弹窗能够正常打开。
     def test_task_import_dialog(self):
         self.ensure_logged_in(self.s.enterprise_username, self.s.enterprise_password)
         self.open_task_page()
         self.wait_task_page_ready()
         self.exercise_task_dialog_method("客流量导入弹窗", "passengerFlowImport", "passengerFlowImportDialogVisible")
 
+    # 测试点：验证排班结果能够切换到周视图。
     def test_result_week_view_switch(self):
         self.ensure_logged_in(self.s.enterprise_username, self.s.enterprise_password)
         self.exercise_result_view_switch("排班结果周视图切换", ["selectWeekView"])
 
+    # 测试点：验证排班结果能够在员工视图与岗位视图之间切换。
     def test_result_staff_post_view_switch(self):
         self.ensure_logged_in(self.s.enterprise_username, self.s.enterprise_password)
         self.exercise_result_view_switch("排班结果员工岗位视图切换", ["selectStaffView", "selectPostView"])
 
+    # 测试点：验证排班结果能够切换到月历视图。
     def test_result_calendar_view_switch(self):
         self.ensure_logged_in(self.s.enterprise_username, self.s.enterprise_password)
         self.exercise_result_view_switch("排班结果月视图切换", ["selectMonthView"])
+
+    def test_ui_interaction_checkpoint(self):
+        self.ensure_logged_in(self.s.enterprise_username, self.s.enterprise_password)
+        self.open_task_page()
+        self.wait_task_page_ready()
+        result = self.driver.execute_async_script(
+            self.task_vm_script()
+            + """
+            const done = arguments[arguments.length - 1];
+            function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+            (async () => {
+              const vm = findTaskVm();
+              if (!vm) {
+                done({ ok: false, error: 'task vm not found', actions: [] });
+                return;
+              }
+              const actions = [];
+              const visibleButtons = Array.from(document.querySelectorAll('button,.el-button'))
+                .filter(node => node.offsetParent !== null).length;
+              const visibleInputs = Array.from(document.querySelectorAll('input,.el-input__inner'))
+                .filter(node => node.offsetParent !== null).length;
+              if (vm.queryParams) {
+                vm.queryParams = Object.assign({}, vm.queryParams, { taskName: 'selenium-ui' });
+                actions.push('input_echo');
+              }
+              if (typeof vm.handleQuery === 'function') {
+                vm.handleQuery();
+                actions.push('query');
+                await sleep(700);
+              }
+              if (typeof vm.resetQuery === 'function') {
+                vm.resetQuery();
+                actions.push('reset');
+                await sleep(500);
+              }
+              if (typeof vm.handleAdd === 'function') {
+                vm.handleAdd();
+                await sleep(700);
+                if (vm.open === true || document.querySelector('.el-dialog__wrapper:not([style*="display: none"])')) {
+                  actions.push('dialog_open');
+                }
+                vm.open = false;
+                actions.push('dialog_close');
+              }
+              if (typeof vm.$forceUpdate === 'function') vm.$forceUpdate();
+              const required = ['input_echo', 'query', 'reset', 'dialog_open', 'dialog_close'];
+              done({
+                ok: visibleButtons > 0 && visibleInputs > 0 && required.every(action => actions.includes(action)),
+                actions,
+                visibleButtons,
+                visibleInputs
+              });
+            })().catch(error => done({ ok: false, error: error.stack || error.message || String(error), actions: [] }));
+            """
+        )
+        if not result or not result.get("ok"):
+            raise AssertionError(f"UI interaction checkpoint failed: {result}")
+
+    def test_business_logic_flow_checkpoint(self):
+        self.ensure_logged_in(self.s.enterprise_username, self.s.enterprise_password)
+        self.open_task_page()
+        self.wait_task_page_ready()
+        self.wait_for_task_table_rows()
+        result = self.driver.execute_async_script(
+            self.task_vm_script()
+            + """
+            const done = arguments[arguments.length - 1];
+            function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+            (async () => {
+              const vm = findTaskVm();
+              if (!vm) {
+                done({ ok: false, error: 'task vm not found', actions: [] });
+                return;
+              }
+              const row = Array.isArray(vm.taskList) ? vm.taskList.find(item => item && item.id !== undefined) : null;
+              if (!row) {
+                done({ ok: false, error: 'task row not found', actions: [] });
+                return;
+              }
+              const actions = [];
+              if (typeof vm.openWorkDaySetDialog === 'function') {
+                vm.openWorkDaySetDialog(row.id);
+                await sleep(500);
+                if (vm.workDaySetDialogVisible === true) actions.push('workday_open');
+                vm.workDaySetDialogVisible = false;
+                actions.push('workday_close');
+              }
+              if (typeof vm.openPassengerFlowImportDialog === 'function') {
+                vm.openPassengerFlowImportDialog(row);
+                await sleep(500);
+                if (vm.passengerFlowImportDialogVisible === true) actions.push('import_open');
+                vm.passengerFlowImportDialogVisible = false;
+                actions.push('import_close');
+              }
+              if (typeof vm.viewResultOftask === 'function') {
+                vm.viewResultOftask(row.id);
+                await sleep(500);
+                if (vm.taskResultVisible === true || document.querySelector('.el-dialog__wrapper:not([style*="display: none"])')) {
+                  actions.push('result_open');
+                }
+                vm.taskResultVisible = false;
+                actions.push('result_close');
+              }
+              if (typeof vm.$forceUpdate === 'function') vm.$forceUpdate();
+              const required = ['result_open', 'result_close'];
+              done({
+                ok: required.every(action => actions.includes(action)),
+                actions,
+                optionalActions: actions.filter(action => action.indexOf('workday_') === 0 || action.indexOf('import_') === 0),
+                taskId: row.id
+              });
+            })().catch(error => done({ ok: false, error: error.stack || error.message || String(error), actions: [] }));
+            """
+        )
+        if not result or not result.get("ok"):
+            raise AssertionError(f"business flow checkpoint failed: {result}")
+
+    def test_data_persistence_checkpoint(self):
+        self.ensure_logged_in(self.s.enterprise_username, self.s.enterprise_password)
+        self.open_task_page()
+        self.wait_task_page_ready()
+        self.wait_for_task_table_rows()
+        before = self.execute_on_task_vm(
+            """
+            const row = Array.isArray(vm.taskList) ? vm.taskList.find(item => item && item.id !== undefined) : null;
+            return {
+              id: row ? String(row.id) : '',
+              name: row ? String(row.name || row.taskName || '') : '',
+              total: vm.total || 0
+            };
+            """
+        )
+        if not before or not before.get("id"):
+            raise AssertionError(f"task persistence baseline row was not found: {before}")
+        self.driver.refresh()
+        self.wait_task_page_ready()
+        self.wait_for_task_table_rows()
+        after = self.execute_on_task_vm(
+            """
+            const rows = Array.isArray(vm.taskList) ? vm.taskList : [];
+            const same = rows.find(item => item && String(item.id) === arguments[0]);
+            return {
+              found: !!same,
+              id: same ? String(same.id) : '',
+              name: same ? String(same.name || same.taskName || '') : '',
+              total: vm.total || 0
+            };
+            """,
+            before["id"],
+        )
+        if not after or not after.get("found"):
+            raise AssertionError(f"task list changed after refresh, before={before}, after={after}")
+
+    def test_api_integration_contract_checkpoint(self):
+        self.ensure_logged_in(self.s.enterprise_username, self.s.enterprise_password)
+        result = self.browser_fetch_json("/dev-api/scheduling/schedulingTask/list?page=1&limit=10")
+        data = result.get("json") or {}
+        page = data.get("page") or {}
+        if result.get("status") != 200 or data.get("code") != 200 or "list" not in page:
+            raise AssertionError(f"unexpected scheduling task API contract: {result}")
+
+    def test_permission_security_checkpoint(self):
+        self.force_login(self.s.store_username, self.s.store_password)
+        checks = [
+            ("menu_management", ".menuContainer"),
+            ("user_management", ".userContainer"),
+        ]
+        violations = []
+        for route_key, selector in checks:
+            route = self.s.routes[route_key].strip("/")
+            self.driver.get(self.url(f"/#/{route}"))
+            time.sleep(2)
+            visible = self.driver.execute_script(
+                """
+                const main = document.querySelector('.app-main');
+                const root = main ? main.querySelector(arguments[0]) : document.querySelector(arguments[0]);
+                return {
+                  hash: location.hash || '',
+                  hasRoot: !!root,
+                  text: main ? (main.innerText || '').slice(0, 300) : (document.body.innerText || '').slice(0, 300)
+                };
+                """,
+                selector,
+            )
+            if visible.get("hasRoot"):
+                violations.append({"route": route_key, "visible": visible})
+        if violations:
+            raise AssertionError(f"store role should not see protected management pages: {violations}")
+
+    def test_fault_tolerance_checkpoint(self):
+        self.ensure_logged_in(self.s.enterprise_username, self.s.enterprise_password)
+        self.open_task_page()
+        self.wait_task_page_ready()
+        probe = self.browser_fetch("/dev-api/__selenium_fault_probe__", timeout_ms=3000)
+        if probe.get("status") == 200 and probe.get("json", {}).get("code") == 200:
+            raise AssertionError(f"fault probe unexpectedly returned a successful business response: {probe}")
+        still_working = self.execute_on_task_vm(
+            """
+            if (typeof vm.getList === 'function') {
+              vm.getList();
+              return true;
+            }
+            if (typeof vm.handleQuery === 'function') {
+              vm.handleQuery();
+              return true;
+            }
+            return Array.isArray(vm.taskList);
+            """
+        )
+        if not still_working:
+            raise AssertionError(f"page did not recover after failed API probe: {probe}")
+        self.wait_for_task_table_rows()
 
     def assert_login_rejected(self, username, password, input_code, redis_code):
         self.clear_login_state()
@@ -2352,6 +2643,39 @@ class SeleniumSuite:
             )
         )
 
+    def assert_added_task_visible(self, task_name):
+        self.wait_until_task_js(
+            """
+            const vm = findTaskVm();
+            if (!vm) return false;
+            if (vm.queryParams) {
+              vm.queryParams = Object.assign({}, vm.queryParams, { taskName: arguments[0] });
+            }
+            if (typeof vm.getList === 'function') {
+              vm.getList();
+            }
+            return true;
+            """,
+            task_name,
+        )
+        self.wait.until(
+            lambda d: d.execute_script(
+                self.task_vm_script()
+                + """
+                const taskName = arguments[0];
+                const vm = findTaskVm();
+                if (vm && Array.isArray(vm.taskList)) {
+                  if (vm.taskList.some(row => String(row.name || row.taskName || '').includes(taskName))) {
+                    return true;
+                  }
+                }
+                const main = document.querySelector('.app-main') || document.body;
+                return !!main && (main.innerText || '').includes(taskName);
+                """,
+                task_name,
+            )
+        )
+
     def wait_for_uuid(self):
         script = """
         const nodes = Array.from(document.querySelectorAll('*'));
@@ -2560,6 +2884,65 @@ class SeleniumSuite:
         """
         return self.driver.execute_script(script, *args)
 
+    def browser_fetch(self, path, timeout_ms=8000):
+        result = self.driver.execute_async_script(
+            """
+            const path = arguments[0];
+            const timeoutMs = arguments[1];
+            const done = arguments[arguments.length - 1];
+            const tokenCookie = (document.cookie || '')
+              .split('; ')
+              .find(item => item.indexOf('sss_token=') === 0);
+            const headers = {};
+            if (tokenCookie) {
+              headers.token = decodeURIComponent(tokenCookie.split('=').slice(1).join('='));
+            }
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+            fetch(path, {
+              method: 'GET',
+              headers,
+              credentials: 'same-origin',
+              signal: controller.signal
+            }).then(async response => {
+              clearTimeout(timer);
+              const text = await response.text();
+              let json = null;
+              try {
+                json = JSON.parse(text);
+              } catch (error) {
+                json = null;
+              }
+              done({
+                ok: response.ok,
+                status: response.status,
+                json,
+                text: text.slice(0, 500)
+              });
+            }).catch(error => {
+              clearTimeout(timer);
+              done({
+                ok: false,
+                error: error.name || String(error),
+                message: error.message || String(error)
+              });
+            });
+            """,
+            path,
+            timeout_ms,
+        )
+        if not result:
+            raise AssertionError(f"browser fetch returned empty result for {path}")
+        return result
+
+    def browser_fetch_json(self, path, timeout_ms=8000):
+        result = self.browser_fetch(path, timeout_ms)
+        if result.get("error"):
+            raise AssertionError(f"browser fetch failed for {path}: {result}")
+        if result.get("json") is None:
+            raise AssertionError(f"browser fetch did not return JSON for {path}: {result}")
+        return result
+
     def url(self, path):
         return self.s.frontend_url.rstrip("/") + path
 
@@ -2735,6 +3118,12 @@ def parse_args():
             "result_week_view_switch",
             "result_staff_post_view_switch",
             "result_calendar_view_switch",
+            "ui_interaction_checkpoint",
+            "business_logic_flow_checkpoint",
+            "data_persistence_checkpoint",
+            "api_integration_contract_checkpoint",
+            "permission_security_checkpoint",
+            "fault_tolerance_checkpoint",
         ],
         default="all",
         help="case or group to execute",
@@ -2829,6 +3218,12 @@ def selected_cases(case_name, cases):
         "result_week_view_switch",
         "result_staff_post_view_switch",
         "result_calendar_view_switch",
+        "ui_interaction_checkpoint",
+        "business_logic_flow_checkpoint",
+        "data_persistence_checkpoint",
+        "api_integration_contract_checkpoint",
+        "permission_security_checkpoint",
+        "fault_tolerance_checkpoint",
         "rule_management_full",
         "scheduling_task_full",
         "scheduling_result_full",
@@ -2992,6 +3387,12 @@ def main():
         "result_week_view_switch": selenium_case("AUTO-SCH-14", "排班规则任务与结果", "排班结果周视图切换", "AUTO-SCH-14_result_week_view_switch", suite.test_result_week_view_switch),
         "result_staff_post_view_switch": selenium_case("AUTO-SCH-15", "排班规则任务与结果", "排班结果员工岗位视图切换", "AUTO-SCH-15_result_staff_post_view_switch", suite.test_result_staff_post_view_switch),
         "result_calendar_view_switch": selenium_case("AUTO-SCH-16", "排班规则任务与结果", "排班结果月视图切换", "AUTO-SCH-16_result_calendar_view_switch", suite.test_result_calendar_view_switch),
+        "ui_interaction_checkpoint": selenium_case("AUTO-COV-01", "Selenium自动化覆盖类型", "UI交互、页面跳转与弹窗联动检查", "AUTO-COV-01_ui_interaction_checkpoint", suite.test_ui_interaction_checkpoint),
+        "business_logic_flow_checkpoint": selenium_case("AUTO-COV-02", "Selenium自动化覆盖类型", "排班任务核心流转与状态切换检查", "AUTO-COV-02_business_logic_flow_checkpoint", suite.test_business_logic_flow_checkpoint),
+        "data_persistence_checkpoint": selenium_case("AUTO-COV-03", "Selenium自动化覆盖类型", "排班任务列表刷新后一致性检查", "AUTO-COV-03_data_persistence_checkpoint", suite.test_data_persistence_checkpoint),
+        "api_integration_contract_checkpoint": selenium_case("AUTO-COV-04", "Selenium自动化覆盖类型", "前端到后端API协议与数据传递检查", "AUTO-COV-04_api_integration_contract_checkpoint", suite.test_api_integration_contract_checkpoint),
+        "permission_security_checkpoint": selenium_case("AUTO-COV-05", "Selenium自动化覆盖类型", "角色菜单与越权访问检查", "AUTO-COV-05_permission_security_checkpoint", suite.test_permission_security_checkpoint),
+        "fault_tolerance_checkpoint": selenium_case("AUTO-COV-06", "Selenium自动化覆盖类型", "异常接口响应后的页面恢复检查", "AUTO-COV-06_fault_tolerance_checkpoint", suite.test_fault_tolerance_checkpoint),
     }
 
     print(f"frontend={settings.frontend_url}")

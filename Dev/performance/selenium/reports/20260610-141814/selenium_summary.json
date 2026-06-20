@@ -1,0 +1,52 @@
+﻿{
+  "moduleSummary": {
+    "登录认证与首页个人中心": {
+      "total": 2,
+      "pass": 0,
+      "fail": 2
+    },
+    "排班规则任务与结果": {
+      "total": 1,
+      "pass": 0,
+      "fail": 1
+    }
+  },
+  "results": [
+    {
+      "testId": "AUTO-AUTH-01",
+      "module": "登录认证与首页个人中心",
+      "title": "登录系统",
+      "case": "AUTO-AUTH-01_login",
+      "status": "FAIL",
+      "startTime": "2026-06-10T14:19:08",
+      "endTime": "2026-06-10T14:20:19",
+      "durationSeconds": 71.46,
+      "screenshot": "D:\\MyProject\\Soft_test\\intelligent-scheduling-system\\Dev\\performance\\selenium\\reports\\20260610-141814\\AUTO-AUTH-01_login-failed.png",
+      "message": "TimeoutException: Message: login page uuid was not found\n | browserLog=INFO:webpack-internal:///./node_modules/vue/dist/vue.runtime.esm.js 8411:46 \"Download the Vue Devtools extension for a better development experience:\\nhttps://github.com/vuejs/vue-devtools\" || DEBUG:http://localhost:6090/#/login - [DOM] Input elements should have autocomplete attributes (suggested: \"current-password\"): (More info: https://goo.gl/9p2vKq) || SEVERE:http://localhost:6090/#/login - Access to XMLHttpRequest at 'http://localhost:6001/system/login/generateVerificationCode' from origin 'http://localhost:6090' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. || SEVERE:http://localhost:6001/system/login/generateVerificationCode - Failed to load resource: net::ERR_FAILED || SEVERE:webpack-internal:///./node_modules/axios/lib/core/createError.js 15:14 Uncaught Error: Network Error"
+    },
+    {
+      "testId": "AUTO-AUTH-02",
+      "module": "登录认证与首页个人中心",
+      "title": "首页访问",
+      "case": "AUTO-AUTH-02_dashboard",
+      "status": "FAIL",
+      "startTime": "2026-06-10T14:20:19",
+      "endTime": "2026-06-10T14:21:31",
+      "durationSeconds": 71.82,
+      "screenshot": "D:\\MyProject\\Soft_test\\intelligent-scheduling-system\\Dev\\performance\\selenium\\reports\\20260610-141814\\AUTO-AUTH-02_dashboard-failed.png",
+      "message": "TimeoutException: Message: login page uuid was not found\n | browserLog=INFO:webpack-internal:///./node_modules/vue/dist/vue.runtime.esm.js 8411:46 \"Download the Vue Devtools extension for a better development experience:\\nhttps://github.com/vuejs/vue-devtools\" || DEBUG:http://localhost:6090/#/login - [DOM] Input elements should have autocomplete attributes (suggested: \"current-password\"): (More info: https://goo.gl/9p2vKq) || SEVERE:http://localhost:6090/#/login - Access to XMLHttpRequest at 'http://localhost:6001/system/login/generateVerificationCode' from origin 'http://localhost:6090' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. || SEVERE:http://localhost:6001/system/login/generateVerificationCode - Failed to load resource: net::ERR_FAILED || SEVERE:webpack-internal:///./node_modules/axios/lib/core/createError.js 15:14 Uncaught Error: Network Error"
+    },
+    {
+      "testId": "AUTO-SCH-03",
+      "module": "排班规则任务与结果",
+      "title": "查询排班任务",
+      "case": "AUTO-SCH-03_query_scheduling_task",
+      "status": "FAIL",
+      "startTime": "2026-06-10T14:21:31",
+      "endTime": "2026-06-10T14:22:43",
+      "durationSeconds": 71.6,
+      "screenshot": "D:\\MyProject\\Soft_test\\intelligent-scheduling-system\\Dev\\performance\\selenium\\reports\\20260610-141814\\AUTO-SCH-03_query_scheduling_task-failed.png",
+      "message": "TimeoutException: Message: login page uuid was not found\n | browserLog=INFO:webpack-internal:///./node_modules/vue/dist/vue.runtime.esm.js 8411:46 \"Download the Vue Devtools extension for a better development experience:\\nhttps://github.com/vuejs/vue-devtools\" || DEBUG:http://localhost:6090/#/login - [DOM] Input elements should have autocomplete attributes (suggested: \"current-password\"): (More info: https://goo.gl/9p2vKq) || SEVERE:http://localhost:6090/#/login - Access to XMLHttpRequest at 'http://localhost:6001/system/login/generateVerificationCode' from origin 'http://localhost:6090' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. || SEVERE:http://localhost:6001/system/login/generateVerificationCode - Failed to load resource: net::ERR_FAILED || SEVERE:webpack-internal:///./node_modules/axios/lib/core/createError.js 15:14 Uncaught Error: Network Error"
+    }
+  ]
+}

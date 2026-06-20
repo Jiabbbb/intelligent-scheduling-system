@@ -40,6 +40,9 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+/**
+ * 测试说明：Controller 层单元测试，主要验证参数处理、返回封装和 Service 交互。
+ */
 @RunWith(MockitoJUnitRunner.class)
 public class EnterpriseControllerTest {
 

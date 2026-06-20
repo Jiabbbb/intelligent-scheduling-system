@@ -32,6 +32,9 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
+/**
+ * 测试说明：系统功能级后端测试，按真实业务流程验证接口、数据和权限链路。
+ */
 @RunWith(SpringRunner.class)
 @SpringBootTest(
         classes = EnterpriseApplication.class,

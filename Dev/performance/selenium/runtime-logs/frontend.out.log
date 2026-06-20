@@ -1,0 +1,36 @@
+
+> vue-admin-template@4.4.0 dev
+> vue-cli-service serve
+
+[dotenv][DEBUG] did not match key and value when parsing line 1: # just a flag
+[dotenv][DEBUG] did not match key and value when parsing line 2: 
+[dotenv][DEBUG] did not match key and value when parsing line 4: 
+[dotenv][DEBUG] did not match key and value when parsing line 5: 
+[dotenv][DEBUG] did not match key and value when parsing line 6: 
+[dotenv][DEBUG] did not match key and value when parsing line 7: # 后端网关的地址
+[dotenv][DEBUG] did not match key and value when parsing line 8: 
+[dotenv][DEBUG] did not match key and value when parsing line 10: 
+[dotenv][DEBUG] did not match key and value when parsing line 12: # 最大请求时间(ms)
+[dotenv][DEBUG] did not match key and value when parsing line 13: 
+[dotenv][DEBUG] did not match key and value when parsing line 15: 
+[dotenv][DEBUG] did not match key and value when parsing line 16: # 前端项目地址
+[dotenv][DEBUG] did not match key and value when parsing line 17: 
+[dotenv][DEBUG] did not match key and value when parsing line 19: 
+[dotenv][DEBUG] did not match key and value when parsing line 21: 
+[dotenv][DEBUG] did not match key and value when parsing line 22: # OSS仓库（换成你们自己的地址）
+[dotenv][DEBUG] did not match key and value when parsing line 23: 
+[dotenv][DEBUG] did not match key and value when parsing line 25: 
+[dotenv][DEBUG] did not match key and value when parsing line 26: 
+[dotenv][DEBUG] did not match key and value when parsing line 27: 
+[dotenv][DEBUG] did not match key and value when parsing line 28: 
+ INFO  Starting development server...
+ DONE  Compiled successfully in 89939ms22:20:17
+
+
+  App running at:
+  - Local:   http://localhost:6090 
+  - Network: http://172.20.10.4:6090
+
+  Note that the development build is not optimized.
+  To create a production build, run npm run build.
+

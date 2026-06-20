@@ -16,6 +16,9 @@ import org.springframework.web.socket.server.standard.ServerEndpointExporter;
 
 import static org.junit.Assert.assertNotNull;
 
+/**
+ * 测试说明：验证 Spring Boot 测试容器能否启动，重点看核心 Bean 是否能被正确装配。
+ */
 @RunWith(SpringRunner.class)
 @SpringBootTest(
         classes = {ShiftSchedulingCalculateServerApplication.class, IsolatedContainerTestConfig.class},

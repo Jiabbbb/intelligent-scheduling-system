@@ -5,6 +5,9 @@ import org.junit.Test;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+/**
+ * 测试说明：测试密码校验工具的长度边界和合法/非法输入。
+ */
 public class CheckUtilTest {
 
     @Test
