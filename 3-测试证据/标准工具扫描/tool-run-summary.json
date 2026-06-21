@@ -1,0 +1,12 @@
+﻿[
+    {
+        "Tool":  "Trivy",
+        "Target":  "backend",
+        "ExitCode":  0
+    },
+    {
+        "Tool":  "Trivy",
+        "Target":  "frontend",
+        "ExitCode":  0
+    }
+]
